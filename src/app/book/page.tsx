@@ -4,7 +4,7 @@ import { FAQ, MAIN_ACTION, PHONE_DISPLAY, PHONE_TEL, VISIT_CHARGE, WHATSAPP } fr
 
 export const metadata: Metadata = {
   title: "Request a home fitting | Dononman",
-  description: "Tell us your name, area and what you need. We reply by phone or WhatsApp to confirm a day and a time. A ₹700 master-visit charge is adjusted against your final invoice.",
+  description: "Tell us your name, area and what you need. We reply by phone or WhatsApp to confirm a day and a time.",
   alternates: { canonical: "/book/" },
 };
 
@@ -15,9 +15,9 @@ export default function BookPage() {
         label="Book a fitting"
         title="Book custom suit tailoring at your door in Mumbai"
         lead="A tailor comes to your home or office with fabric samples and takes your measurements. Tell us where you are and what you need."
-        image={{ src: "/stock/6766284.jpg", alt: "A tailor holding a tape measure against a suit jacket on a mannequin", pos: "50% 40%" }}
+        image={{ src: "/stock/6764997.jpg", alt: "A tailor taking a client's measurements beside blue linen curtains", pos: "50% 35%" }}
         primaryHref="#request"
-        facts={[["Reply", "By phone or WhatsApp"], ["Where", "Mumbai, Thane, Navi Mumbai"], ["Home visit", "₹700, adjusted"]]}
+        facts={[["Reply", "By phone or WhatsApp"], ["Where", "Mumbai, Thane, Navi Mumbai"], ["Fitting", "At your door"]]}
       />
       <section className="sec" id="request" aria-labelledby="request-h">
         <div className="wrap g12 split">

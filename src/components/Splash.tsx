@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-/** Loading screen: the logo alone fades in on a plain ground, then flies into the navbar. Once per session. */
+/** Loading screen: the logo alone fades in on a plain ground, then flies into the navbar. */
 export function Splash() {
   const screen = useRef<HTMLDivElement>(null);
   const logo = useRef<HTMLDivElement>(null);
@@ -12,7 +12,6 @@ export function Splash() {
     const overlay = screen.current;
     const mark = logo.current;
     if (!html.classList.contains("splash") || !overlay || !mark) return;
-    try { sessionStorage.setItem("dm-splash", "1"); } catch { /* private mode */ }
 
     const finish = () => { html.classList.remove("splash"); overlay.remove(); };
     const timers: number[] = [];
@@ -37,7 +36,7 @@ export function Splash() {
         html.classList.add("splash-landed");
         timers.push(window.setTimeout(finish, 120));
       };
-    }, 1600));
+    }, 1300));
     return () => timers.forEach(window.clearTimeout);
   }, []);
 

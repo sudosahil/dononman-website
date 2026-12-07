@@ -8,7 +8,7 @@ import { SmoothScroll } from "@/components/SmoothScroll";
 
 const TITLE = "Dononman: custom suit tailoring at your door in Mumbai";
 const DESCRIPTION =
-  "A tailor measures you at home or in your office, and Dononman makes your suit, tuxedo or shirt in its workshop. Stitching from ₹1,250.";
+  "A tailor measures you at home or in your office, and Dononman makes your suit, tuxedo or shirt in its workshop.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dononman.com"),
@@ -26,9 +26,9 @@ export const viewport: Viewport = {
   themeColor: "#0a0a0a",
 };
 
-// Shows the splash once per browser session. ?nosplash skips it, ?splash replays it.
+// Shows the logo splash on every load of the home page. ?nosplash skips it.
 const SPLASH_GUARD =
-  "try{var q=location.search;if(q.indexOf('splash')>-1&&q.indexOf('nosplash')<0)sessionStorage.removeItem('dm-splash');if(q.indexOf('nosplash')<0&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('dm-splash')){document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},6000)}}catch(e){}";
+  "try{var q=location.search;if(q.indexOf('nosplash')<0&&location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},6000)}}catch(e){}";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

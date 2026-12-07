@@ -18,7 +18,11 @@ export function ReviewCarousel({ reviews }: { reviews: ReadonlyArray<Review> }) 
   useEffect(() => {
     const el = track.current;
     if (!el) return;
-    const onScroll = () => setIndex(Math.round(el.scrollLeft / el.clientWidth));
+    const onScroll = () => {
+      const slides = Array.from(el.children) as HTMLElement[];
+      const at = slides.reduce((best, s, i) => (Math.abs(s.offsetLeft - el.offsetLeft - el.scrollLeft) < Math.abs(slides[best].offsetLeft - el.offsetLeft - el.scrollLeft) ? i : best), 0);
+      setIndex(el.scrollLeft + el.clientWidth >= el.scrollWidth - 4 ? slides.length - 1 : at);
+    };
     el.addEventListener("scroll", onScroll, { passive: true });
     return () => el.removeEventListener("scroll", onScroll);
   }, []);
@@ -27,7 +31,8 @@ export function ReviewCarousel({ reviews }: { reviews: ReadonlyArray<Review> }) 
     const el = track.current;
     if (!el) return;
     const next = (to + reviews.length) % reviews.length;
-    el.scrollTo({ left: next * el.clientWidth, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    const slide = el.children[next] as HTMLElement;
+    el.scrollTo({ left: slide.offsetLeft - el.offsetLeft, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }, [reviews.length]);
 
   return (

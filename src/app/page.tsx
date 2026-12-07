@@ -1,19 +1,18 @@
 import { Arrow } from "@/components/Arrow";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
-import { JacketViewer } from "@/components/JacketViewer";
 import { Statement } from "@/components/Statement";
 import { MAIN_ACTION, REVIEWS, STEPS, STEP_PICS, TAILORING } from "@/lib/site";
 
 export default function Home() {
   return (
     <main id="top">
-      <section className="hero hero--stage on-ink" aria-labelledby="hero-h">
-        <div className="hero__pic"><JacketViewer /></div>
+      <section className="hero on-ink" aria-labelledby="hero-h">
+        <div className="hero__pic"><img src="/stock/6766284.jpg" alt="A tailor's hand holding a tape measure along the lapel of a dark jacket on a mannequin" style={{ objectPosition: "60% 40%" }} /></div>
         <div className="wrap hero__inner">
           <div className="hero__text">
             <p className="label">Custom tailoring · Mumbai</p>
             <h1 id="hero-h" className="h-xxl">Custom suit tailoring at your door</h1>
-            <p className="lede">A tailor measures you at home or in your office. We make your suit, tuxedo or shirt in our workshop and deliver it. Stitching from ₹1,250, fabric priced separately.</p>
+            <p className="lede">A tailor measures you at home or in your office. We make your suit, tuxedo or shirt in our workshop and deliver it.</p>
             <div className="btn-row">
               <a className="btn btn--brass" href="/book/">{MAIN_ACTION}<Arrow /></a>
               <a className="btn" href="/how-it-works/">How it works</a>
@@ -22,8 +21,8 @@ export default function Home() {
         </div>
         <dl className="facts">
           <div><dt>Where</dt><dd>Mumbai, Thane, Navi Mumbai</dd></div>
+          <div><dt>Fitting</dt><dd>At your home or office</dd></div>
           <div><dt>Delivery</dt><dd>7 to 10 days</dd></div>
-          <div><dt>Stitching from</dt><dd>₹1,250</dd></div>
           <div><dt>Alterations</dt><dd>Free</dd></div>
         </dl>
       </section>
@@ -56,7 +55,6 @@ export default function Home() {
                 <div className="cat__cap">
                   <span className="cat__n">{String(i + 1).padStart(2, "0")}</span>
                   <span className="cat__name">{item.name}</span>
-                  <span className="cat__price">{item.from}</span>
                 </div>
               </a>
             ))}

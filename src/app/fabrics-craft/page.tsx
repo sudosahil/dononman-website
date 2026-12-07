@@ -4,7 +4,7 @@ import { CONSTRUCTION } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Fabrics and craft: how a Dononman jacket is built | Dononman",
-  description: "Choose how the jacket is built, from Classic at ₹6,500 to full bespoke at ₹35,000, then the cloth: shirting from ₹1,100 a metre, suiting from ₹1,200 a metre.",
+  description: "Choose how the jacket is built, from Classic to full bespoke, then the cloth. Bring your own fabric or choose from our collection at the visit.",
   alternates: { canonical: "/fabrics-craft/" },
 };
 
@@ -14,10 +14,10 @@ export default function FabricsCraftPage() {
       <PageHead
         label="Fabrics and craft"
         title="Fabrics and construction for every suit"
-        lead="Choose how the jacket is built, then the cloth. Bring your own fabric or choose from our collection at the visit. Shirting from ₹1,100 a metre."
+        lead="Choose how the jacket is built, then the cloth. Bring your own fabric or choose from our collection at the visit."
         image={{ src: "/stock/8817549.jpg", alt: "Close view of dark blue wool cloth with a diagonal weave", pos: "50% 50%" }}
         secondary={{ href: "/pricing/", label: "See pricing" }}
-        facts={[["Shirting", "₹1,100–₹4,500 a metre"], ["Suiting", "₹1,200–₹13,000 a metre"], ["Blazer construction", "₹6,500–₹35,000"], ["Your own fabric", "Accepted"]]}
+        facts={[["Cloth", "Chosen at your visit"], ["Construction", "Classic to full bespoke"], ["Your own fabric", "Welcome"], ["Alterations", "Free"]]}
       />
       <section className="sec on-ink" aria-labelledby="construction-h">
         <div className="wrap">
