@@ -12,7 +12,6 @@ export default function HowItWorksPage() {
   return (
     <main id="top">
       <PageHead
-        label="How it works"
         title="How custom suit tailoring at your door works"
         lead="The first step is a message. Send your name, area and what you need by form, call or WhatsApp, and we confirm a day and a time. Standard orders take 7 to 10 days."
         image={{ src: "/stock/6766375.jpg", alt: "A tailor adjusting a client's collar in a bright room with a mannequin behind", pos: "50% 40%" }}

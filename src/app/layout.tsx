@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { Splash } from "@/components/Splash";
 import { SiteMotion } from "@/components/SiteMotion";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { HeroExpand } from "@/components/HeroExpand";
 
 const TITLE = "Dononman: custom suit tailoring at your door in Mumbai";
 const DESCRIPTION =
@@ -23,7 +24,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0a0a0a",
+  themeColor: "#121110",
 };
 
 // Shows the logo splash on every load of the home page. ?nosplash skips it.
@@ -49,6 +50,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteFooter />
         <SiteMotion />
         <SmoothScroll />
+        <HeroExpand />
       </body>
     </html>
   );

@@ -13,7 +13,6 @@ export default function ClientStoriesPage() {
   return (
     <main id="top">
       <PageHead
-        label="Client stories"
         title="Custom suit tailoring client stories"
         lead="Read 3 Google reviews about being measured at home, the trials and the delivery."
         image={{ src: "/stock/6765658.jpg", alt: "A tailor and a client in waistcoats at a fitting beside a mannequin", pos: "50% 40%" }}
@@ -22,7 +21,7 @@ export default function ClientStoriesPage() {
       <section className="sec" aria-labelledby="reviews-h">
         <div className="wrap g12 duo">
           <div className="duo__text" style={{ gridColumn: "1 / span 7", paddingLeft: 0, paddingRight: "var(--s4)", alignContent: "start" }}>
-            <h2 id="reviews-h" className="label">Client reviews</h2>
+            <h2 id="reviews-h" className="sr-only">Client reviews</h2>
             <ReviewCarousel reviews={REVIEWS} />
             <a className="link" href="https://www.google.com/search?q=Dononman+men%27s+tailor+reviews">Read more reviews on Google</a>
           </div>

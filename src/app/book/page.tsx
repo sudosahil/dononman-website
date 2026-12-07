@@ -12,7 +12,6 @@ export default function BookPage() {
   return (
     <main id="top">
       <PageHead
-        label="Book a fitting"
         title="Book custom suit tailoring at your door in Mumbai"
         lead="A tailor comes to your home or office with fabric samples and takes your measurements. Tell us where you are and what you need."
         image={{ src: "/stock/6764997.jpg", alt: "A tailor taking a client's measurements beside blue linen curtains", pos: "50% 35%" }}
@@ -22,7 +21,6 @@ export default function BookPage() {
       <section className="sec" id="request" aria-labelledby="request-h">
         <div className="wrap g12 split">
           <div className="split__text">
-            <p className="label">Request a fitting</p>
             <h2 id="request-h" className="h-lg">Tell us where and when</h2>
             <p className="lede">We reply by phone or WhatsApp to confirm a day and a time. {VISIT_CHARGE}</p>
             <div className="contact-lines">
@@ -43,7 +41,6 @@ export default function BookPage() {
       <section className="sec on-white" id="faq" aria-labelledby="faq-h">
         <div className="wrap g12 split">
           <div className="split__text">
-            <p className="label">Questions</p>
             <h2 id="faq-h" className="h-lg">Before the first visit</h2>
             <p className="lede">What clients ask before we come to their door.</p>
             <a className="link" href={WHATSAPP}>Ask on WhatsApp</a>

@@ -10,7 +10,6 @@ export default function Home() {
         <div className="hero__pic"><img src="/stock/6766284.jpg" alt="A tailor's hand holding a tape measure along the lapel of a dark jacket on a mannequin" style={{ objectPosition: "60% 40%" }} /></div>
         <div className="wrap hero__inner">
           <div className="hero__text">
-            <p className="label">Custom tailoring · Mumbai</p>
             <h1 id="hero-h" className="h-xxl">Custom suit tailoring at your door</h1>
             <p className="lede">A tailor measures you at home or in your office. We make your suit, tuxedo or shirt in our workshop and deliver it.</p>
             <div className="btn-row">
@@ -19,32 +18,26 @@ export default function Home() {
             </div>
           </div>
         </div>
-        <dl className="facts">
-          <div><dt>Where</dt><dd>Mumbai, Thane, Navi Mumbai</dd></div>
-          <div><dt>Fitting</dt><dd>At your home or office</dd></div>
-          <div><dt>Delivery</dt><dd>7 to 10 days</dd></div>
-          <div><dt>Alterations</dt><dd>Free</dd></div>
-        </dl>
       </section>
+      <dl className="facts">
+        <div><dt>Where</dt><dd>Mumbai, Thane, Navi Mumbai</dd></div>
+        <div><dt>Fitting</dt><dd>At your home or office</dd></div>
+        <div><dt>Delivery</dt><dd>7 to 10 days</dd></div>
+        <div><dt>Alterations</dt><dd>Free</dd></div>
+      </dl>
 
       <section className="sec statement" aria-labelledby="intro-h">
         <div className="wrap">
-          <p className="label">How it works</p>
           <h2 id="intro-h" className="sr-only">No store. The tailor comes to you.</h2>
           <Statement text="No store. The tailor comes to you. A tailor brings fabric samples to your home or office, measures you and agrees the design with you, then we make the garment in our own workshop and bring it back to your door." />
           <a className="link" href="/how-it-works/">The home fitting process</a>
-          <dl className="stats">
-            <div><b>7–10 days</b><span>Standard delivery</span></div>
-            <div><b>3 days</b><span>Express, select garments</span></div>
-            <div><b>Free</b><span>Alterations on every order</span></div>
-          </dl>
         </div>
       </section>
 
       <section className="sec sec--flush on-white" id="tailoring" aria-labelledby="tailoring-h">
         <div className="wrap">
           <div className="shead">
-            <div className="shead__lead"><p className="label">The collection</p><h2 id="tailoring-h" className="h-lg">Made to your measurements</h2></div>
+            <div className="shead__lead"><h2 id="tailoring-h" className="h-lg">Made to your measurements</h2></div>
             <a className="link" href="/tailoring/">All tailoring</a>
           </div>
         </div>
@@ -64,7 +57,7 @@ export default function Home() {
       <section className="sec on-ink" id="process" aria-labelledby="process-h">
         <div className="wrap">
           <div className="shead">
-            <div className="shead__lead"><p className="label">The home fitting</p><h2 id="process-h" className="h-lg">Four steps, from message to your door</h2></div>
+            <div className="shead__lead"><h2 id="process-h" className="h-lg">Four steps, from message to your door</h2></div>
             <a className="link" href="/how-it-works/">See the full process</a>
           </div>
           <ol className="steps">
@@ -83,7 +76,7 @@ export default function Home() {
       <section className="sec" id="clients" aria-labelledby="clients-h">
         <div className="wrap">
           <div className="shead">
-            <div className="shead__lead"><p className="label">Google reviews</p><h2 id="clients-h" className="h-lg">What clients say</h2></div>
+            <div className="shead__lead"><h2 id="clients-h" className="h-lg">What clients say</h2></div>
             <a className="link" href="/client-stories/">Read all client stories</a>
           </div>
           <ReviewCarousel reviews={REVIEWS} />

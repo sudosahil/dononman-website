@@ -12,7 +12,6 @@ export default function TailoringPage() {
   return (
     <main id="top">
       <PageHead
-        label="Tailoring"
         title="Suits, tuxedos and shirts made to measure"
         lead="Every garment is cut to measurements taken by a tailor at your home or office, then stitched in our workshop."
         image={{ src: "/stock/6765514.jpg", alt: "A tailor measuring a client's shoulder beside a mannequin wearing a camel coat", pos: "50% 35%" }}

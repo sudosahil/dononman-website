@@ -12,7 +12,6 @@ export default function PricingPage() {
   return (
     <main id="top">
       <PageHead
-        label="Pricing"
         title="Custom suit tailoring prices"
         lead="Stitching charge plus the fabric you choose is your quotation. Shirts from ₹1,250, suits from ₹8,000. Any extras are confirmed with you before you order."
         image={{ src: "/stock/34563855.jpg", alt: "A tailor sewing at a long table in a workshop with shelves of thread", pos: "50% 50%" }}
@@ -21,7 +20,7 @@ export default function PricingPage() {
       <section className="sec" aria-labelledby="rates-h">
         <div className="wrap">
           <div className="shead">
-            <div className="shead__lead"><p className="label">Rate card</p><h2 id="rates-h" className="h-lg">Stitching charges</h2></div>
+            <div className="shead__lead"><h2 id="rates-h" className="h-lg">Stitching charges</h2></div>
             <p className="lede">By garment and tier, including GST.</p>
           </div>
           <table className="rate">
@@ -46,7 +45,6 @@ export default function PricingPage() {
         <div className="wrap g12 duo duo--rev">
           <div className="duo__pic"><img src="/stock/6766373.jpg" alt="A tailor's tape measure across a client's grey check waistcoat" loading="lazy" style={{ objectPosition: "50% 40%" }} /></div>
           <div className="duo__text">
-            <p className="label">The terms</p>
             <h2 id="terms-h" className="h-lg">What the price covers</h2>
             <ul className="lines" style={{ width: "100%" }}>
               <li><b>GST</b><p>Prices include GST.</p></li>
