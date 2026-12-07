@@ -49,7 +49,7 @@ export function SiteHeader() {
           <a className="nav__logo logo" href="/" aria-label="Dononman, home" />
           <nav className="nav__side nav__side--mid" aria-label="Main">{[...LEFT, ...RIGHT].map(link)}</nav>
           <div className="nav__side nav__side--right">
-            <a className="btn" href="/book/">Book a fitting</a>
+            <a className="btn nav__cta" href="/book/">Book a fitting</a>
           </div>
           <button className="nav__toggle" type="button" aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>
             <i /><i />

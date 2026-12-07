@@ -1,6 +1,7 @@
 import { Arrow } from "@/components/Arrow";
 import { ReviewCarousel } from "@/components/ReviewCarousel";
 import { JacketViewer } from "@/components/JacketViewer";
+import { Statement } from "@/components/Statement";
 import { MAIN_ACTION, REVIEWS, STEPS, STEP_PICS, TAILORING } from "@/lib/site";
 
 export default function Home() {
@@ -27,13 +28,12 @@ export default function Home() {
         </dl>
       </section>
 
-      <section className="sec" aria-labelledby="intro-h">
-        <div className="wrap g12 intro">
-          <h2 id="intro-h" className="h-xl intro__title">No store. The tailor comes to you.</h2>
-          <div className="intro__body">
-            <p className="lede">A tailor brings fabric samples to your home or office, measures you and agrees the design with you. We make the garment in our own workshop and bring it back to your door.</p>
-            <a className="link" href="/how-it-works/">The home fitting process</a>
-          </div>
+      <section className="sec statement" aria-labelledby="intro-h">
+        <div className="wrap">
+          <p className="label">How it works</p>
+          <h2 id="intro-h" className="sr-only">No store. The tailor comes to you.</h2>
+          <Statement text="No store. The tailor comes to you. A tailor brings fabric samples to your home or office, measures you and agrees the design with you, then we make the garment in our own workshop and bring it back to your door." />
+          <a className="link" href="/how-it-works/">The home fitting process</a>
           <dl className="stats">
             <div><b>7–10 days</b><span>Standard delivery</span></div>
             <div><b>3 days</b><span>Express, select garments</span></div>
@@ -42,13 +42,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="sec on-white" id="tailoring" aria-labelledby="tailoring-h">
+      <section className="sec sec--flush on-white" id="tailoring" aria-labelledby="tailoring-h">
         <div className="wrap">
           <div className="shead">
             <div className="shead__lead"><p className="label">The collection</p><h2 id="tailoring-h" className="h-lg">Made to your measurements</h2></div>
             <a className="link" href="/tailoring/">All tailoring</a>
           </div>
-          <div className="cats">
+        </div>
+        <div className="cats">
             {TAILORING.map((item, i) => (
               <a key={item.key} className="cat" href="/tailoring/">
                 <div className="cat__img"><img src={item.src} alt={item.alt} loading="lazy" style={{ objectPosition: item.pos }} /></div>
@@ -59,7 +60,6 @@ export default function Home() {
                 </div>
               </a>
             ))}
-          </div>
         </div>
       </section>
 
