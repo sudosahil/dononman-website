@@ -1,69 +1,96 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { Arrow } from "@/components/Arrow";
+import { ReviewCarousel } from "@/components/ReviewCarousel";
+import { JacketViewer } from "@/components/JacketViewer";
+import { MAIN_ACTION, REVIEWS, STEPS, STEP_PICS, TAILORING } from "@/lib/site";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className={styles.intro}>
-          <h1>
-            To get started, edit the{" "}
-            <code className={styles.code}>page.tsx</code> file.
-          </h1>
-          <p>
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main id="top">
+      <section className="hero hero--stage on-ink" aria-labelledby="hero-h">
+        <div className="hero__pic"><JacketViewer /></div>
+        <div className="wrap hero__inner">
+          <div className="hero__text">
+            <p className="label">Custom tailoring · Mumbai</p>
+            <h1 id="hero-h" className="h-xxl">Custom suit tailoring at your door</h1>
+            <p className="lede">A tailor measures you at home or in your office. We make your suit, tuxedo or shirt in our workshop and deliver it. Stitching from ₹1,250, fabric priced separately.</p>
+            <div className="btn-row">
+              <a className="btn btn--brass" href="/book/">{MAIN_ACTION}<Arrow /></a>
+              <a className="btn" href="/how-it-works/">How it works</a>
+            </div>
+          </div>
         </div>
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className={styles.secondary}
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <dl className="facts">
+          <div><dt>Where</dt><dd>Mumbai, Thane, Navi Mumbai</dd></div>
+          <div><dt>Delivery</dt><dd>7 to 10 days</dd></div>
+          <div><dt>Stitching from</dt><dd>₹1,250</dd></div>
+          <div><dt>Alterations</dt><dd>Free</dd></div>
+        </dl>
+      </section>
+
+      <section className="sec" aria-labelledby="intro-h">
+        <div className="wrap g12 intro">
+          <h2 id="intro-h" className="h-xl intro__title">No store. The tailor comes to you.</h2>
+          <div className="intro__body">
+            <p className="lede">A tailor brings fabric samples to your home or office, measures you and agrees the design with you. We make the garment in our own workshop and bring it back to your door.</p>
+            <a className="link" href="/how-it-works/">The home fitting process</a>
+          </div>
+          <dl className="stats">
+            <div><b>7–10 days</b><span>Standard delivery</span></div>
+            <div><b>3 days</b><span>Express, select garments</span></div>
+            <div><b>Free</b><span>Alterations on every order</span></div>
+          </dl>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="sec on-white" id="tailoring" aria-labelledby="tailoring-h">
+        <div className="wrap">
+          <div className="shead">
+            <div className="shead__lead"><p className="label">The collection</p><h2 id="tailoring-h" className="h-lg">Made to your measurements</h2></div>
+            <a className="link" href="/tailoring/">All tailoring</a>
+          </div>
+          <div className="cats">
+            {TAILORING.map((item, i) => (
+              <a key={item.key} className="cat" href="/tailoring/">
+                <div className="cat__img"><img src={item.src} alt={item.alt} loading="lazy" style={{ objectPosition: item.pos }} /></div>
+                <div className="cat__cap">
+                  <span className="cat__n">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="cat__name">{item.name}</span>
+                  <span className="cat__price">{item.from}</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec on-ink" id="process" aria-labelledby="process-h">
+        <div className="wrap">
+          <div className="shead">
+            <div className="shead__lead"><p className="label">The home fitting</p><h2 id="process-h" className="h-lg">Four steps, from message to your door</h2></div>
+            <a className="link" href="/how-it-works/">See the full process</a>
+          </div>
+          <ol className="steps">
+            {STEPS.map((step, i) => (
+              <li key={step.title} className="step">
+                <div className="step__img"><img src={STEP_PICS[i].src} alt={STEP_PICS[i].alt} loading="lazy" style={{ objectPosition: STEP_PICS[i].pos }} /></div>
+                <span className="step__n">{String(i + 1).padStart(2, "0")}</span>
+                <h3>{step.title}</h3>
+                <p>{step.text}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="sec" id="clients" aria-labelledby="clients-h">
+        <div className="wrap">
+          <div className="shead">
+            <div className="shead__lead"><p className="label">Google reviews</p><h2 id="clients-h" className="h-lg">What clients say</h2></div>
+            <a className="link" href="/client-stories/">Read all client stories</a>
+          </div>
+          <ReviewCarousel reviews={REVIEWS} />
+        </div>
+      </section>
+    </main>
   );
 }

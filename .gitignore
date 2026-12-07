@@ -39,3 +39,18 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+# Playwright CLI output (may contain credentials)
+.playwright-cli/
+
+# local working files
+/shots/
+/stock-cand/
+/.playwright/
+/.taste-skill/
+/.agents/
+/.claude/
+/skills-lock.json
+# client briefing documents (private)
+/Dononman_Website_Direction.pdf
+/Dononman_Website_Review_Prachi_Adhav.docx
+/public/assets/
