@@ -48,6 +48,10 @@ export const STOCK = {
   shirt: { src: "/stock/cat-shirt.webp", alt: "A man in a crisp white dress shirt, looking to the side", w: 900, h: 1200, standIn: true },
   occasion: { src: "/stock/cat-occ.webp", alt: "A man in a navy Jodhpuri suit with gold buttons and a red pocket square", w: 900, h: 1200, standIn: true },
   measuring: { src: "/stock/6766375.webp", alt: "A tailor adjusting a client's collar in a bright room with a mannequin behind", w: 1800, h: 1200, standIn: true },
+  waistcoat: { src: "/stock/6766373.webp", alt: "A tailor's tape measure across a client's grey check waistcoat", w: 1800, h: 2700, standIn: true },
+  swatches: { src: "/stock/7147552.webp", alt: "Fabric swatches and paper samples on a wooden table", w: 1800, h: 2700, standIn: true },
+  sleeve: { src: "/stock/6766286.webp", alt: "A tailor measuring a client's sleeve with a tape", w: 1800, h: 1200, standIn: true },
+  fitting: { src: "/stock/6765658.webp", alt: "A tailor checking the fit of a waistcoat on a client", w: 1800, h: 1200, standIn: true },
   workshop: { src: "/stock/34563855.webp", alt: "A tailor sewing at a long table in a workshop with shelves of thread", w: 1800, h: 1013, standIn: true },
 } satisfies Record<string, Photo>;
 
@@ -60,10 +64,10 @@ export const TAILORING = [
 ] as const;
 
 export const STEPS = [
-  { title: "Booking the home fitting", text: "Send your name, area and what you need by form, call or WhatsApp. We confirm a day and a time." },
-  { title: "Fabric and measurements at your door", text: "The tailor comes to your home or office with fabric samples, takes your measurements and agrees the design with you." },
-  { title: "Tailoring in our workshop", text: "Your garment is cut and stitched in our workshop. Standard orders take 7 to 10 days; express takes 3 days for select garments." }, // TODO(client): express days, garments, charge (question 2)
-  { title: "Fitting and delivery", text: "We bring the finished garment to your door on the agreed date. If the fit needs adjusting, the alterations are free." },
+  { title: "Send a request by form, call or WhatsApp", text: "Send your name, area and what you need by form, call or WhatsApp. We confirm a day and a time." },
+  { title: "Choose the fabric and be measured at home", text: "The tailor comes to your home or office with fabric samples, takes your measurements and agrees the design with you." },
+  { title: "Cut and stitched in our workshop", text: "Your garment is cut and stitched in our workshop. Standard orders take 7 to 10 days; express takes 3 days for select garments." }, // TODO(client): express days, garments, charge (question 2)
+  { title: "Fitting and delivery at your door", text: "We bring the finished garment to your door on the agreed date. If the fit needs adjusting, the alterations are free." },
 ] as const;
 
 export const CONSTRUCTION = [
@@ -103,9 +107,22 @@ export const FAQ = [
 
 export const NAV = [
   { href: "/tailoring/", label: "Tailoring" },
-  { href: "/how-it-works/", label: "How it works" },
-  { href: "/fabrics-craft/", label: "Fabrics and craft" },
+  { href: "/how-it-works/", label: "Process" },
+  { href: "/fabrics-craft/", label: "Fabrics" },
   { href: "/pricing/", label: "Pricing" },
-  { href: "/client-stories/", label: "Client stories" },
+  { href: "/client-stories/", label: "Reviews" },
   { href: "/about-dononman/", label: "About" },
 ] as const;
+
+// Facts still to come from Dononman (report, open questions). Each is used only when it is filled in;
+// until then the site shows nothing in its place, never a guess.
+export const PENDING = {
+  openingHours: null as string | null,      // question 7
+  streetAddress: null as string | null,     // question 7: printed with Sewri, Mumbai 400015 once given
+  replyTime: null as string | null,         // question 6, e.g. "We reply within two hours, 10:00 to 20:00"
+  foreignPayment: null as string | null,    // question 5
+  expressDetails: null as string | null,    // question 2
+  founderStory: null as string | null,      // question 8
+  team: [] as { name: string; role: string; photo: string }[], // question 8, portraits with permission
+  gaId: process.env.NEXT_PUBLIC_GA_ID ?? null,
+};

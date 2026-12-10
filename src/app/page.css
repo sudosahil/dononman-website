@@ -1,0 +1,60 @@
+/* Page CSS: only what the kit lacks (system.md). Everything else is the kit's system.css, cards.css,
+   motion.css and layout.css, loaded in the layout. */
+
+/* the client's own logo in the nav and the footer (a real logo keeps its colours) */
+.logo-img { display: inline-flex; align-items: center; }
+.nav .logo-img img { display: block; height: 22px; width: auto; }
+.closing .logo-img img { display: block; height: 56px; width: auto; }
+@media (max-width: 639px) { .nav .logo-img img { height: 17px; } .closing .logo-img img { height: 44px; } }
+
+/* a second line inside a row's name */
+.rows .rows__name small { display: block; font-weight: 400; color: var(--muted); font-size: var(--t-small); }
+
+/* picture-develops: the section's one photograph on the split's right column, as tall as the text beside it */
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(600px, var(--ly-fit, 600px)); }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+
+/* quotes merged under the questions (a quote without a face merges into the section above) */
+.quotes { display: grid; gap: var(--s-5); }
+.quotes blockquote { margin: 0; font-family: var(--font-display); font-size: var(--t-card); line-height: 1.35; }
+.quotes figure { margin: 0; }
+.quotes figcaption { margin-top: var(--s-2); font-size: var(--t-small); color: var(--muted); }
+
+/* the rate card as a table on the kit's rows look */
+.rate { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.rate th, .rate td { text-align: left; padding: 12px 12px 12px 0; border-bottom: 1px solid var(--line); font-weight: 400; }
+.rate thead th { font-size: var(--t-small); color: var(--muted); }
+.rate tbody th { font-weight: 500; }
+.rate .none { color: var(--muted); }
+
+/* the booking form's card, on the alt ground (booking-form recipe) */
+.form-card { background: var(--surface); padding: var(--s-7); border-radius: var(--r-lg); }
+@media (max-width: 639px) { .form-card { padding: var(--s-5); } }
+.form__thanks { display: grid; gap: var(--s-4); justify-items: start; }
+
+/* the workshop pair: two photographs at one ratio (photo-pair) */
+.frame.pair { aspect-ratio: 4 / 3; }
+
+/* the peek list's photograph frame takes a height once it stacks under the list */
+@media (max-width: 1023px) { .section .frame--fill { aspect-ratio: 4 / 5; height: auto; } }
+
+/* phone: the four steps at rest show the first step's picture only, so the section fits its screen */
+@media (max-width: 639px) { #process .mo-pc__step:not(:first-child) .mo-pc__visual { display: none; } }
+/* phone: the price list drops its grey second lines and the developing photograph turns wide, so the section fits its screen */
+@media (max-width: 639px) {
+  #prices .rows__name small { display: none; }
+  #prices .develop { aspect-ratio: 16 / 9; margin-top: var(--s-5); }
+}
+
+/* pricing: the notes beside the rate card; contact rows that may hold a long address */
+.rate-notes p { font-size: var(--t-body); }
+.contact-rows .rows__value a { overflow-wrap: anywhere; }
+.book-pic { aspect-ratio: 16 / 9; width: 100%; }
+@media (max-width: 1023px) { .book-pic { aspect-ratio: 4 / 5; } }
+
+/* tailoring: six tiles two-up below 1024, so the garments stay within two screens */
+@media (max-width: 1023px) { #garments .tile { grid-column: span 6; } }
+@media (max-width: 1023px) { #garments .tile .frame { aspect-ratio: 16 / 9 !important; } #garments .tile > p:not(.t-small) { display: none; } }
+/* book: the request section is two screens on a tablet, where the form and the photograph stack */
+@media (min-width: 640px) and (max-width: 1023px) { #request { --h: 2; } }

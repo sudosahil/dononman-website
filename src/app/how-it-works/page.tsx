@@ -1,49 +1,52 @@
 import type { Metadata } from "next";
-import { PageHead } from "@/components/PageHead";
-import { Pic } from "@/components/Pic";
-import { AREAS, PHOTO, STEPS, STOCK } from "@/lib/site";
+import { Hero, Nav, SplitSection } from "@/components/kit";
+import { JsonLd } from "@/components/JsonLd";
+import { AREAS, FAQ, PHOTO, STEPS, STOCK } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "How a home fitting works",
   description: "Request a fitting, be measured at home, and receive your finished garment at your door. Standard orders take 7 to 10 days. Free alterations.",
   alternates: { canonical: "/how-it-works/" },
+  openGraph: { title: "How a Dononman home fitting works", description: "Four steps from your message to the garment at your door." },
 };
 
 export default function HowItWorksPage() {
   return (
-    <main id="top">
-      <PageHead title="How custom suit tailoring at your door works" lead="The first step is a message. Send your name, area and what you need by form, call or WhatsApp, and we confirm a day and a time." image={STOCK.measuring} secondary={{ href: "/pricing/", label: "See pricing" }} />
-      <section className="sec" aria-labelledby="steps-h">
-        <div className="wrap">
-          <div className="shead"><h2 id="steps-h" className="h2">The four steps</h2></div>
-          <ol className="steps steps--4">
-            {STEPS.map((step, i) => (
-              <li key={step.title} className="step">
-                <span className="step__n" aria-hidden="true">{i + 1}</span>
-                <h3 className="h3">{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
+    <>
+      <Nav current="/how-it-works/" />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
+      <main id="top">
+        <Hero title="How custom tailoring at your door works" lead="Send your name, area and what you need. A tailor comes to your home or office with fabric samples, and the garment comes back to your door in 7 to 10 days." photo={STOCK.measuring} secondary={{ href: "/pricing/", label: "See the prices" }} />
+        <SplitSection id="steps" title="A home fitting in 4 steps" photo={STOCK.swatches}>
+          <ol className="rows">
+            {STEPS.map((s, i) => (
+              <li key={s.title}><span className="rows__name">{i + 1}. {s.title}<small>{s.text}</small></span></li>
             ))}
           </ol>
-        </div>
-      </section>
-      <section className="sec sec--sand" id="visitors" aria-labelledby="visitors-h">
-        <div className="wrap split">
-          <div className="stack">
-            <h2 id="visitors-h" className="h2">Fittings for visitors and expats</h2>
-            <p className="lede">Visiting Mumbai for a few days? Tell us your dates when you request a fitting.</p>
-            <ul className="lines">
-              <li><b>Where</b><p>{AREAS}.</p></li>
-              <li><b>Fitting</b><p>The tailor comes to your home or office with fabric samples. No store visit.</p></li>
-              <li><b>Timing</b><p>Standard orders take 7 to 10 days. If the fit needs adjusting, the alterations are free.</p></li>
-              <li><b>Price</b><p>In rupees, including GST. The home visit costs ₹700, adjusted against your final invoice.</p></li>
-              <li><b>Contact</b><p>Phone, WhatsApp or email.</p></li>
-            </ul>
-            {/* TODO(client): hotels, shipping abroad, express service, payment methods for foreign clients (questions 1, 2, 5) */}
+        </SplitSection>
+        <section className="section" id="questions" aria-labelledby="questions-h">
+          <div className="wrap grid grid--top">
+            <div className="span-5 stack-6">
+              <div className="section-head"><h2 id="questions-h">Questions before the first visit</h2><p>What clients ask before we come to their door.</p></div>
+              <a className="link" href="/book/">Request a home fitting</a>
+            </div>
+            <div className="faq span-6 start-7">
+              {FAQ.map((f) => <div className="faq__item" key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>)}
+            </div>
           </div>
-          <div className="pic"><Pic photo={PHOTO.blazerAngle} /></div>
-        </div>
-      </section>
-    </main>
+        </section>
+        <SplitSection id="visitors" title="Fittings for visitors and expats" photo={PHOTO.liningLabel} ground="surface">
+          <p>Visiting Mumbai for a few days? Tell us your dates when you request a fitting.</p>
+          <ul className="rows">
+            <li><span className="rows__name">Where</span><span className="rows__value">{AREAS}</span></li>
+            <li><span className="rows__name">Fitting</span><span className="rows__value">At your home or office</span></li>
+            <li><span className="rows__name">Standard orders</span><span className="rows__value">7 to 10 days</span></li>
+            <li><span className="rows__name">Alterations</span><span className="rows__value">Free</span></li>
+            <li><span className="rows__name">Prices</span><span className="rows__value">In rupees, with GST</span></li>
+          </ul>
+          {/* TODO(client): hotel fittings, shipping abroad, express details, payment for foreign clients (questions 1, 2, 5) */}
+        </SplitSection>
+      </main>
+    </>
   );
 }

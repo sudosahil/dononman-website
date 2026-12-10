@@ -53,7 +53,7 @@ next-env.d.ts
 # client briefing documents (private)
 /Dononman_Website_Direction.pdf
 /Dononman_Website_Review_Prachi_Adhav.docx
-/public/assets/
+# /public/assets/ is the taste-skill kit the site loads: committed
 
 .vercel
 # client originals and private source documents (the manifest is kept)

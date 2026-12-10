@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
-import { PageHead } from "@/components/PageHead";
+import { Hero, Nav } from "@/components/kit";
+import { PHOTO } from "@/lib/site";
 
 export const metadata: Metadata = { title: "Page not found", robots: { index: false, follow: false }, alternates: { canonical: null } };
 
 export default function NotFound() {
   return (
-    <main id="top">
-      <PageHead title="This page does not exist" lead="The link may be old. Go to the home page or request a home fitting." primaryHref="/book/" secondary={{ href: "/", label: "Home page" }} />
-    </main>
+    <>
+      <Nav />
+      <main id="top">
+        <Hero title="This page does not exist" lead="The link may be from our old website. Start from the home page, or request a home fitting." photo={PHOTO.heroBlazer} secondary={{ href: "/", label: "See the home page" }} />
+      </main>
+    </>
   );
 }

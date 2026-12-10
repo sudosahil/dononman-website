@@ -1,127 +1,112 @@
-import { Arrow } from "@/components/Arrow";
+import { Hero, Nav } from "@/components/kit";
 import { Pic } from "@/components/Pic";
-import { KitMoments } from "@/components/KitMoments";
-import { AREAS, GOOGLE_REVIEWS, MAIN_ACTION, PHOTO, REVIEWS, STEPS, STOCK, TAILORING } from "@/lib/site";
+import { GOOGLE_REVIEWS, PHOTO, REVIEWS, STOCK, TAILORING, type Photo } from "@/lib/site";
+
+const STEPS: { title: string; text: string; photo: Photo }[] = [
+  { title: "Booking the home fitting", text: "Tell us your name, area and what you need. We confirm a day and a time for the home fitting.", photo: STOCK.swatches },
+  { title: "Choose the fabric and be measured at home", text: "The tailor brings fabric samples to your home or office, takes your measurements and agrees the design with you.", photo: STOCK.sleeve },
+  { title: "Tailoring in our workshop", text: "Standard orders take 7 to 10 days. Express takes 3 days for select garments.", photo: PHOTO.blazerAngle },
+  { title: "Fitting and delivery at your door", text: "We bring the garment on the agreed date. If the fit needs adjusting, the alterations are free.", photo: STOCK.fitting },
+];
 
 export default function Home() {
   return (
-    <main id="top">
-      <KitMoments />
-      <section className="hero" data-enter aria-labelledby="hero-h">
-        <div className="wrap split">
-          <div className="stack hero-text">
-            <h1 id="hero-h" className="h1">Custom suit tailoring at your door in Mumbai</h1>
-            <p className="lede">A tailor measures you at home or in your office. We make your suit, tuxedo or shirt in our workshop and bring it back to you.</p>
-            <a className="btn" href="/book/">{MAIN_ACTION}<Arrow /></a>
-            <p className="hero__fact small muted">The home visit costs ₹700, adjusted against your final invoice.</p>
-          </div>
-          <div className="pic"><Pic photo={PHOTO.heroBlazer} priority /></div>
-        </div>
-      </section>
+    <>
+      <Nav />
+      <main id="top">
+        <Hero
+          title="Custom suit tailoring at your door in Mumbai"
+          lead="A tailor measures you at home or in your office. We make your suit, tuxedo or shirt in our workshop and deliver it in 7 to 10 days."
+          photo={PHOTO.heroBlazer}
+          secondary={{ href: "/pricing/", label: "See the prices" }}
+          float={{ row: ["Home visit", "₹700"], title: "Adjusted against your final invoice" }}
+        />
 
-      <section className="sec" data-moment="word-highlight" aria-labelledby="intro-h">
-        <div className="wrap split">
-          <div className="stack">
-            <h2 id="intro-h" className="h2">Tailoring without a store</h2>
-            {/* screen readers read the plain copy; the lit-up copy is drawn for the eye only */}
-            <p className="sr-only">No store. The tailor comes to you with fabric samples, measures you and agrees the design. We make the garment in our own workshop and bring it back to your door.</p>
-            <p className="mo-wh__text statement" aria-hidden="true"><strong>No store.</strong> The tailor comes to you with fabric samples, measures you and agrees the design. We make the garment in our own workshop and bring it back to your door.</p>
-            <dl className="facts">
-              <div><dt>Where</dt><dd>Mumbai, Thane, Navi Mumbai</dd></div>
-              <div><dt>Fitting</dt><dd>At your home or office</dd></div>
-              <div><dt>Delivery</dt><dd>7 to 10 days</dd></div>
-              <div><dt>Alterations</dt><dd>Free</dd></div>
-            </dl>
-          </div>
-          <div className="pic"><Pic photo={PHOTO.tweedOpen} /></div>
-        </div>
-      </section>
-
-      <section className="sec sec--sand" id="tailoring" aria-labelledby="tailoring-h">
-        <div className="wrap">
-          <div className="shead">
-            <h2 id="tailoring-h" className="h2">Garments made to your measurements</h2>
-            <a className="link" href="/tailoring/">See all tailoring</a>
-          </div>
-          <div className="cats">
-            {TAILORING.map((item) => (
-              <a key={item.key} className="cat" href="/tailoring/">
-                <div className="cat__img"><Pic photo={item.photo} sizes="(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 30vw" /></div>
-                <div className="cat__cap">
-                  <span className="cat__name">{item.name}</span>
-                  <span className="cat__from">{item.from}</span>
-                </div>
-              </a>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="sec" id="process" aria-labelledby="process-h">
-        <div className="wrap split">
-          <div className="stack">
-            <h2 id="process-h" className="h2">The home fitting in four steps</h2>
-            <ol className="steps">
-              {STEPS.map((step, i) => (
-                <li key={step.title} className="step">
-                  <span className="step__n" aria-hidden="true">{i + 1}</span>
-                  <h3 className="h3">{step.title}</h3>
-                  <p>{step.text}</p>
-                </li>
-              ))}
-            </ol>
-            <a className="link" href="/how-it-works/">See the full process</a>
-          </div>
-          <div className="pic"><Pic photo={STOCK.measuring} /></div>
-        </div>
-      </section>
-
-      <section className="sec sec--sand" aria-labelledby="craft-h">
-        <div className="wrap split">
-          <div className="stack">
-            <h2 id="craft-h" className="h2">The Dononman workshop</h2>
-            <p className="lede">Every garment is cut and stitched in our own workshop, and every jacket carries the Dononman label inside. Choose how it is built, from Classic to a fully handmade jacket, then the cloth.</p>
-            <a className="link" href="/fabrics-craft/">See fabrics and craft</a>
-          </div>
-          <div className="pic"><Pic photo={PHOTO.liningLabel} /></div>
-        </div>
-      </section>
-
-      <section className="sec" aria-labelledby="visit-h">
-        <div className="wrap split">
-          <div className="stack">
-            <h2 id="visit-h" className="h2">Fittings for visitors to Mumbai</h2>
-            <p className="lede">Send your dates. We confirm a day and a time for the fitting in {AREAS}.</p>
-            {/* TODO(client): hotel fittings, shipping abroad and express service are unconfirmed (questions 1 and 2) */}
-            <ul className="lines">
-              <li><b>Fitting</b><p>The tailor comes to your home or office with fabric samples.</p></li>
-              <li><b>Timing</b><p>Standard orders take 7 to 10 days.</p></li>
-              <li><b>Alterations</b><p>Free if the fit needs adjusting.</p></li>
-              <li><b>Price</b><p>In rupees, including GST.</p></li>
-            </ul>
-            <a className="link" href="/pricing/">See the rate card</a>
-          </div>
-          <div className="pic"><Pic photo={PHOTO.blazerSide} /></div>
-        </div>
-      </section>
-
-      <section className="sec sec--sand" id="clients" aria-labelledby="clients-h">
-        <div className="wrap split">
-          <div className="stack">
-            <h2 id="clients-h" className="h2">Client reviews on Google</h2>
-            <div className="quotes">
-              {REVIEWS.map((r) => (
-                <figure key={r.name} className="review">
-                  <blockquote>{r.quote}</blockquote>
-                  <figcaption>{r.name}</figcaption>
-                </figure>
-              ))}
+        <section className="section" id="garments" aria-labelledby="garments-h" style={{ "--hm": 2 } as React.CSSProperties}>
+          <div className="wrap">
+            <div className="section-head"><h2 id="garments-h">Garments made to your measurements</h2><p>Stitching prices include GST. Bring your own fabric or choose ours at the visit.</p></div>
+            <div className="grid grid--top fill" data-peek>
+              <ul className="rows span-6">
+                {TAILORING.map((t) => (
+                  <li key={t.key} data-peek-to={t.key} tabIndex={0}>
+                    <span className="rows__name">{t.name}</span>
+                    <p>{t.line}</p>
+                    <span className="rows__value">{t.from}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="frame frame--photo frame--fill span-6 start-7">
+                {TAILORING.map((t, i) => (
+                  <img key={t.key} className="frame__img" data-peek-for={t.key} src={t.photo.src.replace(/\.webp$/, "-800.webp")} alt={t.photo.alt} width={t.photo.w} height={t.photo.h} hidden={i > 0} loading="lazy" style={{ objectPosition: ("pos" in t.photo ? t.photo.pos : undefined) ?? "50% 30%" }} />
+                ))}
+              </div>
             </div>
-            <a className="link" href={GOOGLE_REVIEWS}>Read more reviews on Google</a>
           </div>
-          <div className="pic"><Pic photo={PHOTO.tweedLabel} /></div>
-        </div>
-      </section>
-    </main>
+        </section>
+
+        <section className="section" id="work" aria-labelledby="work-h">
+          <div className="wrap">
+            <div className="section-head"><h2 id="work-h">Made in our own workshop</h2><p>Every jacket is cut and stitched by our tailors and carries the Dononman label inside.</p></div>
+            <div className="grid">
+              <div className="frame frame--photo span-6 pair"><Pic className="frame__img" photo={PHOTO.liningLabel} /></div>
+              <div className="frame frame--photo span-6 pair"><Pic className="frame__img" photo={PHOTO.tweedOpen} /></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section" id="process" style={{ "--h": 2, "--hm": 2 } as React.CSSProperties} data-moment="pinned-chapters" aria-labelledby="process-h">
+          <div className="wrap mo-pc__grid">
+            <div className="mo-pc__text">
+              <h2 id="process-h">A home fitting in 4 steps</h2>
+              <ol className="mo-pc__steps">
+                {STEPS.map((s) => (
+                  <li className="mo-pc__step" key={s.title}>
+                    <h3>{s.title}</h3>
+                    <p>{s.text}</p>
+                    <figure className="mo-pc__visual"><Pic photo={s.photo} sizes="(max-width: 1023px) 100vw, 50vw" /></figure>
+                  </li>
+                ))}
+              </ol>
+            </div>
+            <div className="mo-pc__visuals frame" />
+          </div>
+        </section>
+
+        <section className="section" id="prices" aria-labelledby="prices-h">
+          <div className="wrap grid grid--top">
+            <div className="span-6">
+              <div className="section-head"><h2 id="prices-h">Prices for a made-to-measure suit</h2><p>The stitching charge plus the fabric you choose is your quotation. Prices include GST.</p></div>
+              <ul className="rows">
+                <li><span className="rows__name">Home visit<small>Adjusted against your final invoice</small></span><span className="rows__value">₹700</span></li>
+                <li><span className="rows__name">Shirt<small>Classic stitching</small></span><span className="rows__value">from ₹1,250</span></li>
+                <li><span className="rows__name">Blazer<small>Classic stitching</small></span><span className="rows__value">from ₹6,500</span></li>
+                <li><span className="rows__name">Two-piece suit<small>Classic stitching</small></span><span className="rows__value">from ₹8,000</span></li>
+                <li><span className="rows__name">Suiting fabric<small>Chosen at the visit</small></span><span className="rows__value">₹1,200 to ₹13,000 a metre</span></li>
+              </ul>
+              <p style={{ marginTop: "var(--s-6)" }}><a className="link" href="/pricing/">See the full rate card</a></p>
+            </div>
+            <figure className="develop span-6 start-7" data-moment="picture-develops">
+              <Pic photo={PHOTO.tweedLabel} sizes="(max-width: 1023px) 100vw, 50vw" />
+            </figure>
+          </div>
+        </section>
+
+        <section className="section" id="reviews" aria-labelledby="reviews-h">
+          <div className="wrap grid grid--top">
+            <div className="span-6 stack-6">
+              <div className="section-head"><h2 id="reviews-h">Client reviews on Google</h2><p>Three reviews of our home fittings, in the clients&rsquo; words.</p></div>
+              <div className="quotes">
+                {REVIEWS.map((r) => (
+                  <figure key={r.name}><blockquote>&ldquo;{r.quote}&rdquo;</blockquote><figcaption>{r.name}, on Google</figcaption></figure>
+                ))}
+              </div>
+              <a className="link" href={GOOGLE_REVIEWS}>Read the reviews on Google</a>
+            </div>
+            <div className="frame frame--photo frame--square span-6 start-7"><Pic className="frame__img" photo={PHOTO.blazerSide} /></div>
+          </div>
+        </section>
+
+      </main>
+    </>
   );
 }

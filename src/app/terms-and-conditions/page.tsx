@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageHead } from "@/components/PageHead";
+import { Nav } from "@/components/kit";
 import { EMAIL, PHONE_DISPLAY, PHONE_TEL, VISIT_CHARGE } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -10,11 +10,13 @@ export const metadata: Metadata = {
 
 export default function TermsPage() {
   return (
+    <>
+    <Nav />
     <main id="top">
-      <PageHead title="Terms and conditions" lead="What we confirm today. The full terms from the previous website are being moved over." noAction />
+      <section className="section" aria-labelledby="page-h"><div className="wrap stack-4"><h1 id="page-h">Terms and conditions</h1><p className="t-lead">What we confirm today. The full terms from the previous website are being moved over.</p></div></section>
       {/* TODO(client): migrate the full terms text from the old site. Nothing here is invented. */}
-      <section className="sec sec--sand">
-        <div className="wrap prose">
+      <section className="section">
+        <div className="wrap"><div className="stack-4" style={{ maxWidth: "62ch" }}>
           <h2 className="h3">Prices</h2>
           <p>Prices are in rupees and include GST. The quotation is the stitching charge plus the fabric you choose.</p>
           <h2 className="h3">Home visit</h2>
@@ -24,8 +26,9 @@ export default function TermsPage() {
           <h2 className="h3">Payment</h2>
           <p>Cash, UPI or online transfer. Premium fabrics and bulk orders may need a partial advance.</p>
           <p>Questions: <a className="link" href={PHONE_TEL}>{PHONE_DISPLAY}</a> or <a className="link" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
-        </div>
+        </div></div>
       </section>
     </main>
+    </>
   );
 }

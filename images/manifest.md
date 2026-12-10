@@ -7,6 +7,12 @@ Numbers (#) are the order of the distinct files sorted by filename. File names a
 ## Verdict in one paragraph
 The album is a working record of hotel fittings, not a photo shoot. Only **6 photos show a finished garment on a mannequin** and one is a lining/label close-up. These are the only ones safe to use on the page. Almost everything else shows recognisable clients in hotel rooms, with chalk marks and basting stitches, and permission to show them is **not confirmed** (brief section 8). The photos are portrait (max 1200 x 1600), so a full-bleed landscape hero would need upscaling. The home hero must use a framed or split layout, or a different slot.
 
+## Logo (added 10 Dec 2026, 23:31)
+`dononman logo.jpeg` (4096x1954): the navy wordmark (the M drawn with a bow tie) and the burgundy script line "You Deserve A Better You!". Cut from its white ground into `public/logo/dononman-wordmark.png` (nav), `public/logo/dononman-logo.png` (footer, with the tagline) and `public/icon.png` (the bow tie, favicon). Colours read from it: navy #0D204B, burgundy #82153C.
+
+## Drive folder
+Sahil confirmed (11 Dec 2026) that the Drive folder "Dononman Images" holds the same photographs as this album.
+
 ## Used (processed to `public/photos/`)
 | File (`public/photos/`) | Source # | Size | Shows | Slot | Alt text |
 |---|---|---|---|---|---|

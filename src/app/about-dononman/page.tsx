@@ -1,32 +1,30 @@
 import type { Metadata } from "next";
-import { PageHead } from "@/components/PageHead";
-import { Pic } from "@/components/Pic";
-import { AREAS, PHOTO } from "@/lib/site";
+import { Hero, Nav, SplitSection } from "@/components/kit";
+import { AREAS, PENDING, PHOTO } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "About Dononman",
-  description: "Dononman is a doorstep bespoke tailoring service in Sewri, Mumbai. A tailor comes to you, and the garment is made in our own workshop.",
+  description: "Dononman is a doorstep tailoring service in Sewri, Mumbai. A tailor comes to you, and the garment is made in our own workshop.",
   alternates: { canonical: "/about-dononman/" },
+  openGraph: { title: "About Dononman", description: "A doorstep tailoring service in Sewri, Mumbai." },
 };
 
 export default function AboutPage() {
   return (
-    <main id="top">
-      <PageHead title="About Dononman" lead="Dononman is a doorstep tailoring service based in Sewri, Mumbai. There is no store. The tailor comes to you." image={PHOTO.blazerBeige} />
-      {/* TODO(client): founder story, team names and photos, start year, client count only if truthful (question 8). Owner: Abhishek Jain. */}
-      <section className="sec sec--sand" aria-labelledby="what-h">
-        <div className="wrap split">
-          <div className="stack">
-            <h2 id="what-h" className="h2">What Dononman does</h2>
-            <div className="prose">
-              <p>A tailor visits your home or office with fabric samples, takes your measurements and agrees the design with you. Your garment is cut and stitched in our own workshop and delivered to your door. If the fit needs adjusting, the alterations are free.</p>
-              <p>We work in {AREAS}. We make suits, tuxedos, blazers, shirts, trousers, waistcoats, Nehru jackets, and Jodhpuri and Prince suits.</p>
-            </div>
-            <a className="link" href="/how-it-works/">See how a home fitting works</a>
-          </div>
-          <div className="pic"><Pic photo={PHOTO.tweedOpen} /></div>
-        </div>
-      </section>
-    </main>
+    <>
+      <Nav current="/about-dononman/" />
+      <main id="top">
+        <Hero title="About Dononman, custom tailoring in Sewri, Mumbai" lead="Dononman is a doorstep tailoring service. There is no store: the tailor comes to your home or office, and the garment is made in our own workshop." photo={PHOTO.blazerBeige} />
+        <SplitSection id="what" title="What Dononman makes" photo={PHOTO.tweedOpen}>
+          <p>Suits, tuxedos, blazers, shirts, trousers, waistcoats, Nehru jackets, and Jodhpuri and Prince suits, for clients in {AREAS}.</p>
+          {/* Placeholder: the founder story and the team appear here once Dononman sends them (question 8). */}
+          {PENDING.founderStory ? <p>{PENDING.founderStory}</p> : null}
+          {PENDING.team.length ? (
+            <ul className="rows">{PENDING.team.map((m) => <li key={m.name}><span className="rows__name">{m.name}</span><span className="rows__value">{m.role}</span></li>)}</ul>
+          ) : null}
+          <a className="link" href="/how-it-works/">See how a home fitting works</a>
+        </SplitSection>
+      </main>
+    </>
   );
 }
