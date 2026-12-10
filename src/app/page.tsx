@@ -1,4 +1,5 @@
-import { Hero, Nav } from "@/components/kit";
+import { Nav } from "@/components/kit";
+import { HeroGrow } from "@/components/HeroGrow";
 import { Pic } from "@/components/Pic";
 import { GOOGLE_REVIEWS, PHOTO, REVIEWS, STOCK, TAILORING, type Photo } from "@/lib/site";
 
@@ -14,13 +15,7 @@ export default function Home() {
     <>
       <Nav />
       <main id="top">
-        <Hero
-          title="Custom suit tailoring at your door in Mumbai"
-          lead="A tailor measures you at home or in your office. We make your suit, tuxedo or shirt in our workshop and deliver it in 7 to 10 days."
-          photo={PHOTO.heroBlazer}
-          secondary={{ href: "/pricing/", label: "See the prices" }}
-          float={{ row: ["Home visit", "₹700"], title: "Adjusted against your final invoice" }}
-        />
+        <HeroGrow />
 
         <section className="section" id="garments" aria-labelledby="garments-h" style={{ "--hm": 2 } as React.CSSProperties}>
           <div className="wrap">
