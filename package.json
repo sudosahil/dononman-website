@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "deploy:preview": "next build && node -e \"require('fs').copyFileSync('vercel.json','out/vercel.json')\" && vercel deploy out --prod --yes"
   },
   "dependencies": {
     "next": "16.5.0",

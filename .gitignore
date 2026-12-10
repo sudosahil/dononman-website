@@ -60,3 +60,5 @@ next-env.d.ts
 /images/*.jpeg
 /images/*.mp4
 /updates/sources/
+
+.env*
