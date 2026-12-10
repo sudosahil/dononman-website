@@ -1,0 +1,58 @@
+# Image manifest: Dononman WhatsApp album (9 Dec 2026)
+
+Reviewed 10 Dec 2026. 87 JPEG files, 75 distinct after hashing (MD5): 12 exact duplicates (the `(1)`/`(3)` copies). Two MP4 videos, **not reviewed** (no video tool here; see the end).
+Originals stay untouched in `images/`. Processed web copies are in `public/photos/` (WebP, EXIF-rotated, never upscaled).
+Numbers (#) are the order of the distinct files sorted by filename. File names are `WhatsApp Image 2026-12-09 at 4.10.xx PM (n).jpeg`.
+
+## Verdict in one paragraph
+The album is a working record of hotel fittings, not a photo shoot. Only **6 photos show a finished garment on a mannequin** and one is a lining/label close-up. These are the only ones safe to use on the page. Almost everything else shows recognisable clients in hotel rooms, with chalk marks and basting stitches, and permission to show them is **not confirmed** (brief section 8). The photos are portrait (max 1200 x 1600), so a full-bleed landscape hero would need upscaling. The home hero must use a framed or split layout, or a different slot.
+
+## Used (processed to `public/photos/`)
+| File (`public/photos/`) | Source # | Size | Shows | Slot | Alt text |
+|---|---|---|---|---|---|
+| `blazer-green-pinstripe-front.webp` | 2 (4.10.37 PM (1)) | 899x1599 | Bottle-green wool blazer with cream pinstripes, front, on a mannequin against white marble | Hero or blazers category | A bottle-green pinstriped wool blazer on a tailor's mannequin, seen from the front |
+| `blazer-green-pinstripe-angle.webp` | 1 (4.10.36 PM) | 899x1599 | Same blazer, three-quarter view, shows lapel and flap pockets | Craft or category | The same green pinstriped blazer from the side, showing the notch lapel and flap pockets |
+| `blazer-green-pinstripe-side.webp` | 4 (4.10.37 PM) | 899x1599 | Same blazer, other angle, two buttons, sleeve buttons | Craft | The green pinstriped blazer turned to show the sleeve buttons and the line of the back |
+| `blazer-navy-tweed-lining-open.webp` | 3 (4.10.37 PM (2)) | 899x1599 | Navy herringbone tweed jacket opened to show half-lined interior, inside pocket | Craft (construction) | A navy herringbone tweed jacket with the front opened to show the lining and inside pocket |
+| `blazer-navy-tweed-lining-label.webp` | 8 (4.10.38 PM) | 899x1599 | Same jacket, lining with the Dononman label | Craft / brand proof | The inside of a navy tweed jacket with a Dononman label sewn into the lining |
+| `blazer-beige-front.webp` | 29 (4.10.45 PM (1)) | 1200x1600 | Beige textured blazer on a mannequin, tag still attached | Blazers category | A beige textured blazer on a mannequin |
+| `lining-label-closeup.webp` | 28 (4.10.44 PM (2)) | 1200x1600 | Gold paisley lining with the Dononman label, beige jacket | Craft band | A gold paisley jacket lining with the Dononman label |
+| `fabric-swatches-hotel-table.webp` | 14 (4.10.40 PM (3)) | 1600x1200 | Fabric swatch books and samples on a glass table in a hotel suite. People are partly in frame | Fabric / how-it-works. **Needs a crop to the table** | Fabric swatch books and samples laid out on a table during a hotel fitting |
+
+Slot quality: #1, 2, 4, 3, 8 are 899 px wide, so keep them under about 600 CSS px wide on desktop (2x on phones is fine). #29 and #28 are 1200 px wide.
+
+## Not used: reasons
+Group A, finished garments on a person (recognisable clients; permission **TODO(client)**, question 9):
+- #5, 6, 7 (4.10.38 PM (1)-(3)): large bearded man in a grey check jacket, red jacket, black suit, hotel room. Good colour, strong garments, but a recognisable client.
+- #20, 21, 22 (4.10.42 PM): navy/grey tweed check jacket over jeans, front, side, back.
+- #23, 24, 25, 26, 27 (4.10.43-44 PM): grey jackets, a blue-grey check jacket, same client.
+- #40, 41, 42, 43 (4.10.51 PM, 4.10.51 (1)-(3)): charcoal tweed blazer with a red pocket square (brass-coloured buttons).
+- #60, 61, 62, 63, 64, 68 (4.10.57-58 PM): blue textured linen blazer; 62/63 are mid-fitting (basted, chalk).
+- #66, 67, 71, 73 (4.10.59 PM): blue suit on a bearded client, front/side/back. #72, 75 (4.11.01 PM): light-grey suit and the blue suit, #75 with a second man.
+- #30 (4.10.45 PM (2)): man in a patterned shirt, no garment of ours visible.
+- #35, 36, 37, 38 (4.10.48-50 PM): grey blazer being pinned; striped shirt; side view in polo.
+- #44, 45, 46 (4.10.52 PM): white shirt, back, side, front.
+
+Group B, mid-fitting or measuring (basting stitches, chalk, no value as a finished product shot): #9, 10, 11 (black suit, young man), #31, 32 (black suit, barefoot, flat), #33, 34 (navy waistcoat/vest basted; **#34 shows a tailor in a kurta with a tape measure beside the client: the best "tailor at work" frame in the set, but the client's face is partly visible**), #47, 48, 49 (navy suit, basted), #54 and #59 (black jacket basted, front and side).
+- #51, 53, 55 (4.10.54-55 PM): client in a white short-sleeve shirt, back, side and front (#50 is the same client with a second man, Group C).
+- #16, 17, 18 (4.10.41 PM): client in a polo and jeans, side/front/back: plain measuring poses.
+
+Group C, selfies and group portraits with the owner and clients (identity and consent **TODO(client)**): #12, #50 (selfie in a hotel suite with swatches on the table), #39, #50, #58, #64. The man with glasses who appears in #12, #39, #50, #58, #64 and #69 is probably the owner Abhishek Jain; **not confirmed**. #13, #15, #19: wide shots of a hotel-suite consultation with several people and swatch books; people in frame, poor focus.
+
+Group D, screenshots and posters:
+- #52 (Google review screenshot, Navin Khianey), #56 (Google review, John Tootell), #57 (LinkedIn post, John Tootell), #65 (Google review, Ron Nevis). Real third-party reviews. They are screenshots of a phone UI and not three of the reviews in `site.ts`. Use their words only if Dononman confirms; never as screenshots. The text mentions delivery to Pune (relevant to open question 1) and "within 8 days". **TODO(client)**: confirm permission to quote and that Pune delivery is offered.
+- #69, #70, #74 (4.11.00 PM (1), (2); 4.11.01 PM): Dononman's own social posters naming "Mr. Lionel Aingimea, the Honourable Vice President of Nauru". Branded, text baked in, a named public figure. Not usable without his written permission and Dononman's go-ahead. (#69, #70, #74 are 1080x1350.)
+
+## Stand-ins still in use
+No real photo exists for: suits, tuxedos, shirts, Jodhpuri/Prince suits (as garments without a person), a tailor measuring at a client's door, a hero landscape. These slots keep their Pexels stand-ins in `public/stock/` and the footer credit line stays. Listed again in the report.
+
+## Videos (not reviewed)
+- `WhatsApp Video 2026-12-09 at 4.10.53 PM.mp4` (8.1 MB)
+- `WhatsApp Video 2026-12-09 at 4.11.01 PM.mp4` (2.7 MB)
+No ffmpeg, OpenCV or similar is installed, so I could not take a poster frame or judge them. Next step: play them in Chrome, then decide on a hero loop with poster, or leave them out.
+
+## Open questions for Dononman (from this review)
+1. Which clients agreed to be shown? Photos from Group A and C are the strongest social proof available.
+2. Is the man with glasses in the selfies Abhishek Jain? (About page.)
+3. Can we quote the Google and LinkedIn reviews (#52, #56, #57, #65)? Is Pune a service area?
+4. The Drive folder "Dononman Images" may hold clean product shots in landscape, which the site needs for a wide hero.

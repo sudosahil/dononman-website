@@ -1,40 +1,44 @@
 import { Arrow } from "./Arrow";
-import { MAIN_ACTION, PHONE_DISPLAY, PHONE_TEL, VISIT_CHARGE, WHATSAPP } from "@/lib/site";
+import { ADDRESS_LINE, AREAS, EMAIL, MAIN_ACTION, NAV, PHONE_DISPLAY, PHONE_TEL, SISTER_SITES, VISIT_CHARGE, WHATSAPP } from "@/lib/site";
 
 export function SiteFooter() {
   return (
-    <footer id="contact">
-      <section className="closing on-ink" aria-labelledby="closing-h">
-        <div className="wrap g12 closing__grid">
-          <h2 id="closing-h" className="h-xxl closing__title">A fitting at your door</h2>
-          <div className="closing__side">
+    <footer id="contact" className="closing">
+      <div className="wrap">
+        <div className="closing__call">
+        <div className="split">
+          <h2 className="h1">A fitting at your door</h2>
+          <div className="stack">
             <p className="lede">{VISIT_CHARGE}</p>
-            <a className="btn btn--brass" href="/book/">{MAIN_ACTION}<Arrow /></a>
+            <a className="btn btn--bone" href="/book/">{MAIN_ACTION}<Arrow /></a>
           </div>
         </div>
-      </section>
-      <div className="footer">
-        <div className="wrap g12 footer__cols">
-          <div className="footer__brand">
-            <span className="logo" role="img" aria-label="Dononman" />
-            <p>Custom suit tailoring in Mumbai, Thane and Navi Mumbai.</p>
+        <div className="footer__cols">
+          <div className="footer__col">
+            <h3>Dononman</h3>
+            <p>Custom suit tailoring at your door in {AREAS}.</p>
+            <p>{ADDRESS_LINE}</p>
           </div>
           <nav className="footer__col" aria-label="Pages">
-            <h2>Pages</h2>
-            <a href="/tailoring/">Tailoring</a>
-            <a href="/how-it-works/">How it works</a>
-            <a href="/fabrics-craft/">Fabrics &amp; craft</a>
-            <a href="/pricing/">Pricing</a>
-            <a href="/client-stories/">Client stories</a>
+            <h3>Pages</h3>
+            {NAV.map((item) => <a key={item.href} href={item.href}>{item.label}</a>)}
           </nav>
           <div className="footer__col">
-            <h2>Contact</h2>
-            <a href="/book/">Request a home fitting</a>
+            <h3>Contact</h3>
             <a href={PHONE_TEL}>{PHONE_DISPLAY}</a>
             <a href={WHATSAPP}>WhatsApp</a>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </div>
+          <div className="footer__col">
+            <h3>Also from Dononman</h3>
+            {SISTER_SITES.map((s) => <a key={s.href} href={s.href}>{s.label}</a>)}
+            <a href="/privacy-return-policy/">Privacy and returns</a>
+            <a href="/terms-and-conditions/">Terms and conditions</a>
           </div>
         </div>
-        <div className="wrap footer__legal">© 2026 Dononman. Photography: Pexels (stand-in images).</div>
+        </div>
+        {/* TODO(client): consent for a "Website by Sahil Undale" credit (question 13) */}
+        <p className="footer__legal">© 2026 Dononman. Photography: Dononman and Pexels.</p>
       </div>
     </footer>
   );

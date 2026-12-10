@@ -1,10 +1,23 @@
 import type { CSSProperties } from "react";
 
+export const SITE_URL = "https://dononman.com";
+export const SITE_NAME = "Dononman";
 export const MAIN_ACTION = "Request a home fitting";
 export const VISIT_CHARGE = "A ₹700 master-visit charge is adjusted against your final invoice.";
-export const PHONE_DISPLAY = "88791 21121";
+export const PHONE_DISPLAY = "+91 88791 21121";
 export const PHONE_TEL = "tel:+918879121121";
-export const WHATSAPP = "https://wa.me/918879121121";
+export const WHATSAPP_NUMBER = "918879121121"; // TODO(client): confirm the WhatsApp business number to use (question 12)
+export const WHATSAPP = `https://wa.me/${WHATSAPP_NUMBER}`;
+export const EMAIL = "info@dononman.com";
+export const ADDRESS_LINE = "Sewri, Mumbai 400015"; // TODO(client): full street address for the schema and footer
+export const AREAS = "Mumbai, Thane and Navi Mumbai"; // TODO(client): is Pune a service area? (question 1)
+export const GOOGLE_REVIEWS = "https://www.google.com/search?q=Dononman+men%27s+tailor+reviews";
+
+export const SISTER_SITES = [
+  { href: "https://dononmaninternational.com", label: "Dononman International" },
+  { href: "https://alterdry.com", label: "Alterdry" },
+  { href: "https://uniformweavers.com", label: "Uniform Weavers" },
+] as const;
 
 export const vars = (o: Record<string, string | number>) => o as CSSProperties;
 
@@ -14,25 +27,42 @@ export function sitePath(pathname: string): string {
   return clean.endsWith("/") ? clean : `${clean}/`;
 }
 
-export const TAILORING = [
-  { key: "suit", name: "Suits", line: "Two-piece and three-piece suits made to your measurements.", from: "from ₹8,000", src: "/stock/cat-suit.jpg", alt: "A man in a blue two-piece suit and tie against a grey wall", pos: "50% 50%" },
-  { key: "tuxedo", name: "Tuxedos", line: "Two-piece and three-piece tuxedos for evenings and weddings.", from: "from ₹9,999", src: "/stock/cat-tux.jpg", alt: "A man in a black tuxedo and bow tie, hand on his lapel", pos: "50% 50%" },
-  { key: "blazer", name: "Blazers", line: "Classic and high-end blazers, with half-canvas or full-canvas construction on request.", from: "from ₹6,500", src: "/stock/cat-blazer.jpg", alt: "A man in a grey blazer over a blue shirt, hand in his pocket", pos: "50% 50%" },
-  { key: "shirt", name: "Shirts", line: "Cut to your measurements from your own fabric or ours.", from: "from ₹1,250", src: "/stock/cat-shirt.jpg", alt: "A man in a crisp white dress shirt, looking to the side", pos: "50% 50%" },
-  { key: "occasion", name: "Indian occasionwear", line: "Jodhpuri and Prince suits, and Nehru jackets.", from: "from ₹4,000", src: "/stock/cat-occ.jpg", alt: "A man in a navy Jodhpuri suit with gold buttons and a red pocket square", pos: "50% 50%" },
-] as const;
+// Every photo has smaller copies next to it: name-400.webp, name-800.webp, name-1200.webp (only those narrower than the original).
+export type Photo = { src: string; alt: string; w: number; h: number; pos?: string; standIn?: boolean };
 
-export const STEP_PICS = [
-  { src: "/stock/7147552.jpg", alt: "Fabric swatches and paper samples on a wooden table", pos: "50% 40%" },
-  { src: "/stock/6766286.jpg", alt: "A tailor measuring a client's sleeve with a tape", pos: "50% 40%" },
-  { src: "/stock/33078826.jpg", alt: "A tailor at work on navy cloth in a workshop", pos: "50% 50%" },
-  { src: "/stock/6765658.jpg", alt: "A tailor checking the fit of a waistcoat on a client", pos: "50% 40%" },
+// Dononman's own photographs (see images/manifest.md)
+export const PHOTO = {
+  heroBlazer: { src: "/photos/blazer-green-pinstripe-front.webp", alt: "A bottle-green pinstriped wool blazer on a tailor's mannequin, seen from the front", w: 899, h: 1599, pos: "50% 30%" },
+  blazerAngle: { src: "/photos/blazer-green-pinstripe-angle.webp", alt: "The same green pinstriped blazer turned to show the notch lapel and flap pockets", w: 899, h: 1599, pos: "50% 30%" },
+  blazerSide: { src: "/photos/blazer-green-pinstripe-side.webp", alt: "The green pinstriped blazer seen from the side, showing the sleeve buttons", w: 899, h: 1599, pos: "50% 35%" },
+  blazerBeige: { src: "/photos/blazer-beige-front.webp", alt: "A beige textured blazer on a mannequin", w: 1200, h: 1600, pos: "50% 35%" },
+  tweedOpen: { src: "/photos/blazer-navy-tweed-lining-open.webp", alt: "A navy herringbone tweed jacket opened to show its lining and inside pocket", w: 899, h: 1599, pos: "50% 40%" },
+  tweedLabel: { src: "/photos/blazer-navy-tweed-lining-label.webp", alt: "The inside of a navy tweed jacket with a Dononman label in the lining", w: 899, h: 1599, pos: "50% 55%" },
+  liningLabel: { src: "/photos/lining-label-closeup.webp", alt: "A gold paisley jacket lining with the Dononman label", w: 1200, h: 1600, pos: "50% 45%" },
+} satisfies Record<string, Photo>;
+
+// Pexels stand-ins: replace with Dononman photographs when they exist (listed in the report)
+export const STOCK = {
+  suit: { src: "/stock/cat-suit.webp", alt: "A man in a blue two-piece suit and tie against a grey wall", w: 900, h: 1200, standIn: true },
+  tux: { src: "/stock/cat-tux.webp", alt: "A man in a black tuxedo and bow tie, hand on his lapel", w: 900, h: 1200, standIn: true },
+  shirt: { src: "/stock/cat-shirt.webp", alt: "A man in a crisp white dress shirt, looking to the side", w: 900, h: 1200, standIn: true },
+  occasion: { src: "/stock/cat-occ.webp", alt: "A man in a navy Jodhpuri suit with gold buttons and a red pocket square", w: 900, h: 1200, standIn: true },
+  measuring: { src: "/stock/6766375.webp", alt: "A tailor adjusting a client's collar in a bright room with a mannequin behind", w: 1800, h: 1200, standIn: true },
+  workshop: { src: "/stock/34563855.webp", alt: "A tailor sewing at a long table in a workshop with shelves of thread", w: 1800, h: 1013, standIn: true },
+} satisfies Record<string, Photo>;
+
+export const TAILORING = [
+  { key: "suit", name: "Suits", line: "Two-piece and three-piece suits made to your measurements.", from: "from ₹8,000", photo: STOCK.suit },
+  { key: "tuxedo", name: "Tuxedos", line: "Two-piece and three-piece tuxedos for evenings and weddings.", from: "from ₹9,999", photo: STOCK.tux },
+  { key: "blazer", name: "Blazers", line: "Classic and high-end blazers, with half-canvas or full-canvas construction on request.", from: "from ₹6,500", photo: PHOTO.blazerBeige },
+  { key: "shirt", name: "Shirts", line: "Cut to your measurements from your own fabric or ours.", from: "from ₹1,250", photo: STOCK.shirt },
+  { key: "occasion", name: "Indian occasionwear", line: "Jodhpuri and Prince suits, and Nehru jackets.", from: "from ₹4,000", photo: STOCK.occasion },
 ] as const;
 
 export const STEPS = [
-  { title: "Request a home fitting", text: "Send your name, area and what you need by form, call or WhatsApp. We confirm a day and a time." },
-  { title: "Choose fabric and be measured", text: "The tailor comes to your home or office with fabric samples, takes your measurements and agrees the design with you." },
-  { title: "We make it in our workshop", text: "Your garment is cut and stitched in our workshop. Standard orders take 7 to 10 days; express takes 3 days for select garments." },
+  { title: "Booking the home fitting", text: "Send your name, area and what you need by form, call or WhatsApp. We confirm a day and a time." },
+  { title: "Fabric and measurements at your door", text: "The tailor comes to your home or office with fabric samples, takes your measurements and agrees the design with you." },
+  { title: "Tailoring in our workshop", text: "Your garment is cut and stitched in our workshop. Standard orders take 7 to 10 days; express takes 3 days for select garments." }, // TODO(client): express days, garments, charge (question 2)
   { title: "Fitting and delivery", text: "We bring the finished garment to your door on the agreed date. If the fit needs adjusting, the alterations are free." },
 ] as const;
 
@@ -43,6 +73,7 @@ export const CONSTRUCTION = [
   { name: "Full bespoke", line: "Handmade with a full canvas. The highest tier we make.", price: "₹35,000" },
 ] as const;
 
+// A null means the rate card shows a dash. TODO(client): confirm what a dash means (question 3).
 export const RATES: ReadonlyArray<readonly [string, string | null, string]> = [
   ["Shirt", "₹1,250", "₹1,850"],
   ["Trousers", "₹1,500", "₹2,500"],
@@ -67,5 +98,14 @@ export const FAQ = [
   { q: "Can I use my own fabric for an order?", a: "Yes. Bring your own, or choose from our collection during the visit." },
   { q: "How long does an order take?", a: "Standard orders take 7 to 10 days. Express takes 3 days for select garments, depending on the fabric and the design." },
   { q: "What if the order does not fit?", a: "We make alterations free of charge." },
-  { q: "How do I pay for an order?", a: "By cash, UPI or online transfer. Premium fabrics and bulk orders may need a partial advance." },
+  { q: "How do I pay for an order?", a: "By cash, UPI or online transfer. Premium fabrics and bulk orders may need a partial advance." }, // TODO(client): payment methods for foreign clients (question 5)
+] as const;
+
+export const NAV = [
+  { href: "/tailoring/", label: "Tailoring" },
+  { href: "/how-it-works/", label: "How it works" },
+  { href: "/fabrics-craft/", label: "Fabrics and craft" },
+  { href: "/pricing/", label: "Pricing" },
+  { href: "/client-stories/", label: "Client stories" },
+  { href: "/about-dononman/", label: "About" },
 ] as const;

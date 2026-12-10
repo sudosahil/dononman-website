@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/PageHead";
-import { ReviewCarousel } from "@/components/ReviewCarousel";
-import { REVIEWS } from "@/lib/site";
+import { GOOGLE_REVIEWS, PHOTO, REVIEWS } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Client stories: Google reviews of Dononman fittings | Dononman",
+  title: "Client stories: Google reviews of Dononman",
   description: "What clients wrote on Google about home measurements, trials at home and on-time delivery.",
   alternates: { canonical: "/client-stories/" },
 };
@@ -12,21 +11,18 @@ export const metadata: Metadata = {
 export default function ClientStoriesPage() {
   return (
     <main id="top">
-      <PageHead
-        title="Custom suit tailoring client stories"
-        lead="Read 3 Google reviews about being measured at home, the trials and the delivery."
-        image={{ src: "/stock/6765658.jpg", alt: "A tailor and a client in waistcoats at a fitting beside a mannequin", pos: "50% 40%" }}
-        facts={[["Reviews", "3, from Google"], ["Where", "Mumbai, Thane, Navi Mumbai"]]}
-      />
-      <section className="sec" aria-labelledby="reviews-h">
-        <div className="wrap g12 duo">
-          <div className="duo__text" style={{ gridColumn: "1 / span 7", paddingLeft: 0, paddingRight: "var(--s4)", alignContent: "start" }}>
-            <h2 id="reviews-h" className="sr-only">Client reviews</h2>
-            <ReviewCarousel reviews={REVIEWS} />
-            <a className="link" href="https://www.google.com/search?q=Dononman+men%27s+tailor+reviews">Read more reviews on Google</a>
-          </div>
-          <div className="duo__pic" style={{ gridColumn: "9 / span 4", minHeight: 480 }}>
-            <img src="/stock/29594234.jpg" alt="A man in a navy three-piece suit seated on a stool" loading="lazy" style={{ objectPosition: "50% 30%" }} />
+      <PageHead title="Client stories" lead="Three Google reviews about being measured at home, the trials and the delivery." image={PHOTO.liningLabel} secondary={{ href: GOOGLE_REVIEWS, label: "Read more reviews on Google" }} />
+      {/* TODO(client): permission to show client photos and to quote the newer Google/LinkedIn reviews (question 9). See images/manifest.md. */}
+      <section className="sec sec--sand" aria-labelledby="reviews-h">
+        <div className="wrap">
+          <div className="shead"><h2 id="reviews-h" className="h2">Reviews from Google</h2></div>
+          <div className="quotes quotes--3">
+            {REVIEWS.map((r) => (
+              <figure key={r.name} className="review">
+                <blockquote>{r.quote}</blockquote>
+                <figcaption>{r.name}, on Google</figcaption>
+              </figure>
+            ))}
           </div>
         </div>
       </section>

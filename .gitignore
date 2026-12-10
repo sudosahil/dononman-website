@@ -54,3 +54,9 @@ next-env.d.ts
 /Dononman_Website_Direction.pdf
 /Dononman_Website_Review_Prachi_Adhav.docx
 /public/assets/
+
+.vercel
+# client originals and private source documents (the manifest is kept)
+/images/*.jpeg
+/images/*.mp4
+/updates/sources/

@@ -1,0 +1,15 @@
+# keep private and working files out of the upload
+updates/
+images/
+shots/
+stock-cand/
+out/
+.next/
+.agents/
+.claude/
+.taste-skill/
+.playwright-cli/
+public/assets/
+*.pdf
+*.docx
+skills-lock.json

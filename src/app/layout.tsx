@@ -1,56 +1,70 @@
 import type { Metadata, Viewport } from "next";
+import { Newsreader, Hanken_Grotesk } from "next/font/google";
 import "./luxury.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
-import { Splash } from "@/components/Splash";
-import { SiteMotion } from "@/components/SiteMotion";
-import { SmoothScroll } from "@/components/SmoothScroll";
-import { HeroExpand } from "@/components/HeroExpand";
+import { Track } from "@/components/Track";
+import { JsonLd } from "@/components/JsonLd";
+import { EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
+
+const display = Newsreader({ subsets: ["latin"], variable: "--font-display", display: "swap", axes: ["opsz"], adjustFontFallback: false });
+const text = Hanken_Grotesk({ subsets: ["latin"], variable: "--font-text", display: "swap", adjustFontFallback: false });
 
 const TITLE = "Dononman: custom suit tailoring at your door in Mumbai";
 const DESCRIPTION =
-  "A tailor measures you at home or in your office, and Dononman makes your suit, tuxedo or shirt in its workshop.";
+  "A tailor measures you at home or in your office, and Dononman makes your suit, tuxedo or shirt in its workshop and delivers it. Mumbai, Thane and Navi Mumbai.";
+
+// Staging stays out of search until launch. Set NEXT_PUBLIC_INDEXABLE=1 for the production build.
+const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === "1";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://dononman.com"),
-  title: TITLE,
+  metadataBase: new URL(SITE_URL),
+  title: { default: TITLE, template: "%s | Dononman" },
   description: DESCRIPTION,
+  alternates: { canonical: "/" },
   icons: { icon: "/icon.png" },
-  openGraph: { type: "website", title: TITLE, description: DESCRIPTION, images: ["/share.jpg"] },
+  robots: INDEXABLE ? { index: true, follow: true } : { index: false, follow: false },
+  openGraph: { type: "website", locale: "en_IN", siteName: SITE_NAME, title: TITLE, description: DESCRIPTION, images: ["/share.jpg"] },
   twitter: { card: "summary_large_image" },
+  // TODO(client): Search Console and Bing verification codes
 };
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-  themeColor: "#0a0a0a",
-};
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#f3efe6" };
 
-// Shows the logo splash on every load of the home page. ?nosplash skips it.
-const SPLASH_GUARD =
-  "try{var q=location.search;if(q.indexOf('nosplash')<0&&location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('splash');setTimeout(function(){document.documentElement.classList.remove('splash')},6000)}}catch(e){}";
+const SCHEMA = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: SITE_NAME, url: SITE_URL, logo: `${SITE_URL}/icon.png`, email: EMAIL, telephone: "+918879121121" },
+    { "@type": "WebSite", "@id": `${SITE_URL}/#site`, url: SITE_URL, name: SITE_NAME, inLanguage: "en-IN", publisher: { "@id": `${SITE_URL}/#org` } },
+    {
+      "@type": "Tailor",
+      "@id": `${SITE_URL}/#business`,
+      name: SITE_NAME,
+      url: SITE_URL,
+      image: `${SITE_URL}/share.jpg`,
+      telephone: "+918879121121",
+      email: EMAIL,
+      description: "Custom suit tailoring at the client's door: a tailor measures at home or office, garments are made in the Dononman workshop.",
+      address: { "@type": "PostalAddress", addressLocality: "Sewri, Mumbai", addressRegion: "Maharashtra", postalCode: "400015", addressCountry: "IN" },
+      areaServed: ["Mumbai", "Thane", "Navi Mumbai"],
+      // TODO(client): openingHours and the full street address (question 7). No AggregateRating until confirmed.
+    },
+  ],
+};
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap"
-        />
-        <script dangerouslySetInnerHTML={{ __html: SPLASH_GUARD }} />
+        {/* the hero enters once on load (motion.md); without script it simply shows */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('m-enter')" }} />
       </head>
       <body>
-        <Splash />
         <SiteHeader />
         {children}
         <SiteFooter />
-        <SiteMotion />
-        <SmoothScroll />
-        <HeroExpand />
+        <Track />
+        <JsonLd data={SCHEMA} />
       </body>
     </html>
   );
