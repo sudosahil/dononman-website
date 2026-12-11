@@ -21,7 +21,7 @@ function Logo({ full }: { full?: boolean }) {
     </a>
   ) : (
     <a className="nav__logo logo-img" href="/" aria-label="Dononman, home">
-      <img className="logo-ink" src="/logo/dononman-wordmark.png" alt="Dononman" width={640} height={89} />
+      <img className="logo-ink" src="/logo/dononman-wordmark-black.png" alt="Dononman" width={640} height={89} />
       <img className="logo-ivory" src="/logo/dononman-wordmark-ivory.png" alt="" width={640} height={89} />
     </a>
   );

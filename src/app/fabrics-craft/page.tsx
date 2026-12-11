@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { BentoSection } from "@/components/Bento";
-import { Hero, Nav, SplitSection } from "@/components/kit";
+import { HeroFull } from "@/components/HeroFull";
+import { CatalogueSection } from "@/components/Catalogue";
+import { Nav, SplitSection } from "@/components/kit";
 import { CONSTRUCTION, PHOTO } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export default function FabricsCraftPage() {
     <>
       <Nav current="/fabrics-craft/" />
       <main id="top">
-        <Hero title="Fabrics for custom suits, from ₹1,100 a metre" lead="Choose how the jacket is built, then the cloth. Bring your own fabric, or choose from the samples the tailor brings to your home." photo={PHOTO.blazerAngle} secondary={{ href: "/pricing/", label: "See the prices" }} />
+        <HeroFull title="Fabrics and craft" line="Choose how the jacket is built, then the cloth. Suiting from ₹1,200 a metre, or bring your own." photos={[PHOTO.tweedOpen, PHOTO.liningLabel, PHOTO.tweedLabel]} second={{ href: "/pricing/", label: "See the prices" }} />
         <SplitSection id="construction" title="Four ways a jacket is built" photo={PHOTO.tweedOpen}>
           <p>Prices are blazer stitching charges, including GST.</p>
           <ul className="rows">
@@ -24,7 +25,7 @@ export default function FabricsCraftPage() {
             ))}
           </ul>
         </SplitSection>
-        <BentoSection id="details" title="The details inside every jacket" line="Linings, pockets and the Dononman label, finished in our own workshop." photos={[PHOTO.liningLabel, PHOTO.tweedLabel, PHOTO.tweedOpen, PHOTO.blazerSide, PHOTO.jacketCharcoal]} ground="sand" />
+        <CatalogueSection label="The details inside every jacket" title="The details inside every jacket" rows={[{ kind: "wide", tiles: [{ title: "Finished in our own workshop", href: "/book/", cta: "Request a home fitting", photos: [PHOTO.tweedOpen, PHOTO.liningLabel, PHOTO.tweedLabel], line: "Linings, pockets and the Dononman label" }] }]} />
         <SplitSection id="fabric" title="Fabric, priced by the metre" photo={PHOTO.tweedLabel} ground="surface">
           <p>Fabric is added to the stitching charge. Bring your own or choose ours at the visit.</p>
           <ul className="rows">

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { BentoSection } from "@/components/Bento";
-import { Hero, Nav, SplitSection } from "@/components/kit";
+import { HeroFull } from "@/components/HeroFull";
+import { CatalogueSection } from "@/components/Catalogue";
+import { Nav, SplitSection } from "@/components/kit";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
 import { AREAS, FAQ, PHOTO, STEPS } from "@/lib/site";
@@ -18,8 +19,8 @@ export default function HowItWorksPage() {
       <Nav current="/how-it-works/" />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
       <main id="top">
-        <Hero title="How custom tailoring at your door works" lead="Send your name, area and what you need. A tailor comes to your home or office with fabric samples, and the garment comes back to your door in 7 to 10 days." photo={PHOTO.suitNavyFit} secondary={{ href: "/pricing/", label: "See the prices" }} />
-        <BentoSection id="made" title="From the fitting to the finished suit" line="Every garment is tried on at your door before it is finished, and altered free if the fit needs it." photos={[PHOTO.suitNavyFit, PHOTO.jacketCheck, PHOTO.waistcoatNavy, PHOTO.suitBlue, PHOTO.shirtWhite]} />
+        <HeroFull title="How a home fitting works" line="A tailor comes to your home or office with fabric samples. Your garment is back at your door in 7 to 10 days." photos={[PHOTO.suitNavyFit, PHOTO.heroBlazer, PHOTO.jacketCheck]} second={{ href: "/pricing/", label: "See the prices" }} />
+        <CatalogueSection label="From the fitting to the finished suit" title="From the fitting to the finished suit" rows={[{ kind: "two", tiles: [{ title: "The trial fitting", href: "/book/", cta: "Request a home fitting", photos: [PHOTO.suitNavyFit], line: "Tried on at your door before it is finished" }, { title: "The finished suit", href: "/tailoring/#suits", cta: "See suits", photos: [PHOTO.suitBlue], line: "Altered free if the fit needs it" }] }]} />
         <section className="section lux-navy lux-steps" id="steps" aria-labelledby="steps-h">
           <div className="wrap">
             <h2 id="steps-h">A home fitting in 4 steps</h2>

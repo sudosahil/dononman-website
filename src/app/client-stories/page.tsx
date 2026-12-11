@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { BentoSection } from "@/components/Bento";
-import { Hero, Nav } from "@/components/kit";
+import { HeroFull } from "@/components/HeroFull";
+import { CatalogueSection } from "@/components/Catalogue";
+import { Nav } from "@/components/kit";
 import { GOOGLE_REVIEWS, PHOTO, REVIEWS } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -15,7 +16,7 @@ export default function ClientStoriesPage() {
     <>
       <Nav current="/client-stories/" />
       <main id="top">
-        <Hero title="Client reviews of our home fittings in Mumbai" lead="Three Google reviews about being measured at home, the trials and the delivery, in the clients' own words." photo={PHOTO.liningLabel} secondary={{ href: GOOGLE_REVIEWS, label: "Read them on Google" }} />
+        <HeroFull title="Client reviews" line="Measured at home, tried on at home, delivered when promised: three Google reviews in our clients' words." photos={[PHOTO.suitBlue, PHOTO.jacketRed, PHOTO.jacketCheck]} cta={{ href: GOOGLE_REVIEWS, label: "Read them on Google" }} />
         {/* TODO(client): permission to show client photos and to quote the newer Google and LinkedIn reviews (question 9) */}
         <section className="section lux-reviews" id="reviews" aria-labelledby="reviews-h">
           <div className="wrap">
@@ -25,7 +26,7 @@ export default function ClientStoriesPage() {
             </div>
           </div>
         </section>
-        <BentoSection id="made" title="Garments made for our clients" line="Suits and jackets cut to measure and fitted at our clients' doors." photos={[PHOTO.suitBlue, PHOTO.jacketRed, PHOTO.jacketCheck, PHOTO.suitGrey, PHOTO.jacketCharcoal]} />
+        <CatalogueSection label="Garments made for our clients" title="Garments made for our clients" rows={[{ kind: "four", tiles: [{ title: "Suits", href: "/tailoring/#suits", cta: "See suits", photos: [PHOTO.suitBlue] }, { title: "Sport jackets", href: "/tailoring/#jackets", cta: "See jackets", photos: [PHOTO.jacketRed] }, { title: "Check jackets", href: "/tailoring/#jackets", cta: "See jackets", photos: [PHOTO.jacketCheck] }, { title: "Light suits", href: "/tailoring/#suits", cta: "See suits", photos: [PHOTO.suitGrey] }] }]} />
       </main>
     </>
   );

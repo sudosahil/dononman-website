@@ -639,3 +639,17 @@ html.intro header.nav .logo-img img { visibility: hidden; }
 .intro__skip:hover { background: #fff; color: #000; }
 html.intro body::before { transition: opacity 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
 html.intro.intro--lifting body::before { opacity: 0; }
+/* the opening's logo: white over the film, black over the page; no skip button */
+.intro__skip { display: none !important; }
+.intro__logo .intro__white { opacity: 1; }
+/* inner-page heroes after Black Lapel; catalogue blocks with a heading */
+.hfull__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(24px, 4vh, 40px); }
+.hfull__btns .hfull__btn { margin-top: 0; }
+.hfull__btn--ghost { border-color: rgb(255 255 255 / 0.6); }
+.hfull__media--1 { grid-template-columns: 1fr; }
+.hfull__media--2 { grid-template-columns: 1fr 1fr; }
+main > section.catsec--head { padding-top: clamp(56px, 9vh, 104px); }
+.catsec__head { margin-bottom: clamp(24px, 4vh, 40px); text-align: center; }
+.catsec__head h2 { margin: 0 auto; }
+main > section.tail-also { padding-block: clamp(48px, 8vh, 88px); }
+.tail-also p { font-size: 18px; max-width: 70ch; margin: 0 auto; text-align: center; }

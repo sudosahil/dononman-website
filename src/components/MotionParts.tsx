@@ -18,11 +18,11 @@ export function Rise({ children, delay = 0, className, as = "div" }: { children:
 
 // Uncovers a picture from its foot once, when it comes on screen. The outer element is the one watched (a
 // clipped element reports no visible area, so it would never count as on screen); the clip is on the inner one.
-export function Uncover({ children, delay = 0, className, as = "div" }: { children: React.ReactNode; delay?: number; className?: string; as?: "div" | "figure" }) {
+export function Uncover({ children, delay = 0, className, as = "div", id }: { children: React.ReactNode; delay?: number; className?: string; as?: "div" | "figure"; id?: string }) {
   const still = useReducedMotion();
   const M = motion[as];
   return (
-    <M className={className} initial={still ? false : "hidden"} whileInView="shown" viewport={{ once: true, amount: 0.15 }}>
+    <M id={id} className={className} initial={still ? false : "hidden"} whileInView="shown" viewport={{ once: true, amount: 0.15 }}>
       <motion.div
         className="uncover"
         variants={{ hidden: { clipPath: "inset(100% 0% 0% 0%)" }, shown: { clipPath: "inset(0% 0% 0% 0%)" } }}

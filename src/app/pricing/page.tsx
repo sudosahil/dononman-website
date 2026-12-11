@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { BentoSection } from "@/components/Bento";
-import { Hero, Nav, MArrow } from "@/components/kit";
+import { HeroFull } from "@/components/HeroFull";
+import { CatalogueSection } from "@/components/Catalogue";
+import { Nav, MArrow } from "@/components/kit";
 import { Pic } from "@/components/Pic";
 import { CONSTRUCTION, MAIN_ACTION, PHOTO, RATES, VISIT_CHARGE } from "@/lib/site";
 
@@ -16,7 +17,7 @@ export default function PricingPage() {
     <>
       <Nav current="/pricing/" />
       <main id="top">
-        <Hero title="Custom suit tailoring prices in Mumbai" lead="Your quotation is the stitching charge plus the fabric you choose. All prices are in rupees and include GST. The home visit costs ₹700, adjusted against your invoice." photo={PHOTO.jacketCharcoal} secondary={{ href: "#rates", label: "See the rate card" }} />
+        <HeroFull title="Custom suit tailoring prices" line="Shirts from ₹1,250, suits from ₹8,000, prices with GST. The home visit costs ₹700, adjusted against your invoice." photos={[PHOTO.suitGrey, PHOTO.blazerBeige, PHOTO.jacketCharcoal]} second={{ href: "#rates", label: "See the rate card" }} />
         <section className="section" id="tiers" aria-labelledby="tiers-h">
           <div className="wrap grid grid--top">
             <div className="span-6">
@@ -30,7 +31,7 @@ export default function PricingPage() {
             <div className="frame frame--photo frame--square span-6 start-7"><Pic className="frame__img" photo={PHOTO.tweedOpen} /></div>
           </div>
         </section>
-        <BentoSection id="garments" title="What the rate card makes" line="Suits, blazers, waistcoats and shirts, each cut to your measurements." photos={[PHOTO.suitGrey, PHOTO.blazerBeige, PHOTO.jacketCharcoal, PHOTO.waistcoatNavy, PHOTO.shirtWhite]} ground="sand" />
+        <CatalogueSection label="What the rate card makes" rows={[{ kind: "four", tiles: [{ title: "Suits", href: "/tailoring/#suits", cta: "From ₹8,000", photos: [PHOTO.suitGrey] }, { title: "Blazers", href: "/tailoring/#blazers", cta: "From ₹6,500", photos: [PHOTO.blazerBeige] }, { title: "Waistcoats", href: "/tailoring/#waistcoats", cta: "From ₹4,000", photos: [PHOTO.waistcoatNavy] }, { title: "Shirts", href: "/tailoring/#shirts", cta: "From ₹1,250", photos: [PHOTO.shirtWhite] }] }]} />
         <section className="section" id="rates" aria-labelledby="rates-h">
           <div className="wrap grid grid--top">
             <div className="span-6">

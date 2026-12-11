@@ -5,8 +5,8 @@ import { animate } from "motion";
 
 // The opening (Sahil, 11 Dec 2026): on the first page of a visit, the gold thread film plays full screen
 // (public/intro/skeleton.mp4: a needle threads a bow tie and the DONONMAN wordmark appears). When the wordmark
-// has formed, a matching gold logo takes its place, shrinks and flies into the nav's logo, turning navy, while
-// the black lifts off the site. Once per visit; a click, a key or the Skip button ends it; reduced motion and
+// has formed, the logo appears in white over it, shrinks and flies into the nav's logo, turning black, while
+// the black lifts off the site. Once per visit; a click or a key ends it early; reduced motion and
 // a returning visit skip it entirely (the head script decides before the first paint: html.intro).
 const KEY = "dn-intro-seen";
 
@@ -49,8 +49,8 @@ export function Intro() {
       const ease = [0.65, 0, 0.35, 1] as const;
       await Promise.all([
         animate(l, { left: `${t.left}px`, top: `${t.top}px`, width: `${t.width}px`, height: `${t.height}px` }, { duration: 1.1, ease }),
-        // gold while it crosses the black, navy as the white page shows through
-        animate(l.querySelector(".intro__gold") as Element, { opacity: 0 }, { duration: 0.4, delay: 0.75, ease }),
+        // white while it crosses the black film, black as the white page and the nav show through
+        animate(l.querySelector(".intro__white") as Element, { opacity: 0 }, { duration: 0.35, delay: 0.62, ease }),
         animate(el, { backgroundColor: "rgba(0,0,0,0)" }, { duration: 0.7, delay: 0.05, ease }),
       ]);
       finish();
@@ -77,11 +77,10 @@ export function Intro() {
     <div ref={root} className="intro" role="dialog" aria-label="Dononman" aria-live="off">
       <video ref={video} className="intro__film" src="/intro/skeleton.mp4" muted playsInline preload="auto" aria-hidden="true" />
       <div ref={logo} className="intro__logo" aria-hidden="true">
-        <img className="intro__gold" src="/logo/dononman-wordmark-gold.png" alt="" />
-        <img className="intro__navy" src="/logo/dononman-wordmark.png" alt="" />
+        {/* black underneath, white on top: the white fades away to reveal the black once the page has lightened */}
+        <img className="intro__black" src="/logo/dononman-wordmark-black.png" alt="" />
+        <img className="intro__white" src="/logo/dononman-wordmark-white.png" alt="" />
       </div>
-      {/* a click anywhere, the Skip button included, starts the logo's flight at once */}
-      <button type="button" className="intro__skip">Skip</button>
     </div>
   );
 }
