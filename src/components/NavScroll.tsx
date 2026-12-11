@@ -7,7 +7,7 @@ import { useEffect } from "react";
 export function NavScroll() {
   useEffect(() => {
     const nav = document.querySelector<HTMLElement>("header.nav");
-    const hero = document.querySelector<HTMLElement>(".hcard");
+    const hero = document.querySelector<HTMLElement>(".hfull, .hcard");
     if (!nav || !hero) return;
     nav.classList.add("nav--over");
     const update = () => nav.classList.toggle("is-solid", hero.getBoundingClientRect().bottom < 96);

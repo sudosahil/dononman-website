@@ -36,6 +36,10 @@ export function Nav({ current }: { current?: string }) {
   const [tailoring, ...rest] = NAV;
   return (
     <header className="nav">
+      <div className="topbar"><div className="wrap topbar__in">
+        <span>Home fittings in Mumbai, Thane and Navi Mumbai</span>
+        <a href={PHONE_TEL}>Call {PHONE_DISPLAY}</a>
+      </div></div>
       <div className="wrap nav__bar">
         <a className="skip-link" href="#top">Skip to content</a>
         <Logo />

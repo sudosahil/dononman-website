@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Playfair_Display, Instrument_Sans } from "next/font/google";
+import { Bodoni_Moda, Jost } from "next/font/google";
 import { Footer } from "@/components/kit";
 import { KitScripts } from "@/components/KitScripts";
 import { Track } from "@/components/Track";
@@ -7,9 +7,9 @@ import { JsonLd } from "@/components/JsonLd";
 import { EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 // The dealt pairing (start.mjs brand, instrument-serif), self-hosted by next/font as brief 4.3 asks.
-// Bold display face (Sahil, 11 Dec 2026): Playfair Display, a high-contrast serif that holds its shape at 600 to 700.
-const display = Playfair_Display({ subsets: ["latin"], variable: "--nf-display", display: "swap", style: ["normal", "italic"], adjustFontFallback: false });
-const text = Instrument_Sans({ subsets: ["latin"], variable: "--nf-text", display: "swap", axes: ["wdth"], adjustFontFallback: false });
+// Canali's type (Sahil's pick, 11 Dec 2026): Bodoni Moda at its regular weight for headings, Jost for text.
+const display = Bodoni_Moda({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--nf-display", display: "swap", adjustFontFallback: false });
+const text = Jost({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--nf-text", display: "swap", adjustFontFallback: false });
 
 const TITLE = "Dononman: custom suit tailoring at your door in Mumbai";
 const DESCRIPTION =
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   // TODO(client): Search Console and Bing verification codes
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#f5f2eb" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };
 
 const SCHEMA = {
   "@context": "https://schema.org",
@@ -58,13 +58,13 @@ const SCHEMA = {
 // The kit's palette as start.mjs brand printed it (the logo's navy as the one accent, an ivory ground),
 // the faces pointed at next/font's self-hosted files.
 const ROOT = `:root {
-  --p-bg: #f5f2eb; --p-surface: #e9e3d6; --p-ink: #14161d; --p-muted: #5a5c63;
-  --p-accent: #0d204b; --p-accent-ink: #f5f2eb; --p-action: #0d204b; --p-action-ink: #f5f2eb;
+  --p-bg: #ffffff; --p-surface: #f2f1ee; --p-ink: #111111; --p-muted: #555555;
+  --p-accent: #111111; --p-accent-ink: #ffffff; --p-action: #111111; --p-action-ink: #ffffff;
   --p-inv-bg: #14161d; --p-inv-surface: #212229; --p-inv-ink: #f5f2eb; --p-inv-muted: #969695;
   --p-inv-accent: #f5f2eb; --p-inv-accent-ink: #14161d; --p-inv-action: #f5f2eb; --p-inv-action-ink: #14161d;
-  --font-display: var(--nf-display), "Playfair Display", Georgia, serif;
-  --font-text: var(--nf-text), "Instrument Sans", system-ui, sans-serif;
-  --display-weight: 600;
+  --font-display: var(--nf-display), "Bodoni Moda", Georgia, serif;
+  --font-text: var(--nf-text), "Jost", system-ui, sans-serif;
+  --display-weight: 400;
   --display-tracking: -0.012em;
   --display-tracking-xl: -0.016em;
   --ly-scale: 1.12;

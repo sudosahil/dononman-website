@@ -506,3 +506,110 @@ main > section.hero.hero--split:not(.hcard) .hero__media { aspect-ratio: 3 / 4; 
 /* the price panel and the steps: filled, centred on the garment */
 .lux-half__img img {  max-height: none; }
 .lux-navy.is-live .mo-pc__visuals { aspect-ratio: 3 / 4 !important; }
+
+/* ================================================================ Canali type and colour, Black Lapel hero,
+   Boggi catalogue (Sahil's picks, 11 Dec 2026) */
+:root { --teal: #627a77; --nav: 92px; }
+@media (max-width: 639px) { :root { --nav: 84px; } }
+body { font-family: var(--font-text); letter-spacing: 0.2px; color: #111; background: #fff; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400 !important; letter-spacing: -0.01em; }
+h2 { font-size: clamp(32px, 3.6vw, 52px); line-height: 1.08; }
+
+/* top bar and nav (Canali): a slate-teal line over a white bar; clear over the home hero */
+.topbar { background: var(--teal); color: #fff; font-size: 14px; }
+.topbar__in { display: flex; justify-content: space-between; align-items: center; min-height: 32px; gap: 16px; }
+.topbar a { color: #fff; text-decoration: none; }
+.topbar a:hover { text-decoration: underline; }
+@media (max-width: 639px) { .topbar__in span { display: none; } .topbar__in { justify-content: center; min-height: 28px; } }
+header.nav { height: auto !important; display: block; background: #fff; }
+header.nav > .nav__bar { height: 60px; }
+header.nav .nav__link { font-family: var(--font-text); font-size: 14px; font-weight: 500; letter-spacing: 1px; text-transform: uppercase; }
+header.nav .nav__actions .btn { background: #111; border-color: #111; color: #fff; border-radius: 0; font-family: var(--font-text); font-size: 14px; letter-spacing: 1px; text-transform: uppercase; min-height: 40px; }
+header.nav.nav--over:not(.is-solid) { background: transparent; border-bottom-color: rgb(255 255 255 / 0.2); }
+header.nav.nav--over:not(.is-solid) .nav__links { background: none; border: 0; padding: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+header.nav.nav--over:not(.is-solid) .nav__link { color: #fff; padding-inline: 0; }
+header.nav.nav--over:not(.is-solid) .nav__actions .btn { background: transparent; border: 1px solid #fff; color: #fff; border-radius: 999px; }
+header.nav.nav--over:not(.is-solid) .wrap.nav__bar { padding-inline: 0; }
+header.nav.nav--over.is-solid { background: #fff; }
+
+/* buttons and links (Canali): uppercase Jost, square */
+.btn { border-radius: 0 !important; font-family: var(--font-text); text-transform: uppercase; letter-spacing: 1px; font-weight: 500; font-size: 14px; }
+.btn--primary { background: #111; border-color: #111; color: #fff; }
+.link { font-family: var(--font-text); text-transform: uppercase; letter-spacing: 1px; font-size: 14px; font-weight: 500; }
+
+/* the hero (Black Lapel): photographs edge to edge, words centred, one pill button */
+main > section.hero.hfull { position: relative; height: auto !important; min-height: max(100svh, 620px) !important; padding: 0; display: grid; place-items: center; overflow: hidden; color: #fff; background: #0f1014; isolation: isolate; }
+.hfull__media { position: absolute; inset: 0; z-index: -2; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.hfull__media img { width: 100%; height: 100%; object-fit: cover; }
+.hfull::after { content: ""; position: absolute; inset: 0; z-index: -1; background: rgb(10 10 12 / 0.5); }
+.hfull__text { display: grid; justify-items: center; text-align: center; padding: calc(var(--nav) + 48px) 0 72px; }
+.hfull h1 { font-size: clamp(40px, min(5.6vw, 9vh), 84px); line-height: 1.05; color: #fff; max-width: 16ch; margin: 0; }
+.hfull p { margin-top: clamp(16px, 2.6vh, 24px); font-size: clamp(17px, min(1.5vw, 2.6vh), 22px); color: #fff; max-width: 40ch; }
+.hfull__btn { margin-top: clamp(24px, 4vh, 40px); display: inline-flex; align-items: center; min-height: 48px; padding: 0 32px; border: 1px solid #fff; border-radius: 999px; color: #fff; text-decoration: none; font: 500 14px/1 var(--font-text); letter-spacing: 1.5px; text-transform: uppercase; transition: background-color 0.3s, color 0.3s; }
+.hfull__btn:hover { background: #fff; color: #111; }
+@media (max-width: 639px) { .hfull__media { grid-template-columns: 1fr 1fr; } .hfull__media img:first-child { display: none; } }
+
+/* the catalogue (Boggi): tiles almost edge to edge, 8px gaps, a big title and a white button on each */
+main > section.catsec { padding: 8px 8px 0; height: auto !important; min-height: 0 !important; background: #fff; }
+main > section.catsec:last-of-type { padding-bottom: 8px; }
+.catrow { display: grid; gap: 8px; }
+.catrow--two { grid-template-columns: 1fr 1fr; }
+.catrow--four { grid-template-columns: repeat(4, 1fr); }
+.catrow--wide { grid-template-columns: 1fr; }
+.ctile { position: relative; overflow: hidden; }
+.ctile .uncover { height: 100%; }
+.ctile__link { position: relative; display: block; color: #fff; text-decoration: none; height: 100%; }
+.catrow--two .ctile__link { height: clamp(460px, 82vh, 860px); }
+.catrow--four .ctile__link { aspect-ratio: 3 / 4; height: auto; }
+.catrow--wide .ctile__link { height: clamp(380px, 70vh, 720px); }
+.ctile__media { position: absolute; inset: 0; display: block; }
+.ctile__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.ctile__media--strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; }
+.ctile:hover .ctile__media img { transform: scale(1.04); }
+.ctile__shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgb(0 0 0 / 0.55) 0%, rgb(0 0 0 / 0.1) 45%, transparent 70%); }
+.ctile__text { position: absolute; left: 0; right: 0; bottom: clamp(32px, 6vh, 64px); display: grid; justify-items: center; gap: 14px; padding: 0 24px; text-align: center; }
+.ctile__title { font-family: var(--font-display); font-size: clamp(30px, 3.2vw, 52px); line-height: 1.05; text-transform: uppercase; letter-spacing: 0.01em; }
+.catrow--four .ctile__title { font-size: clamp(24px, 2vw, 34px); }
+.ctile__line { font-size: clamp(16px, 1.2vw, 18px); max-width: 42ch; }
+.ctile__btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 28px; background: #fff; color: #111; font: 500 14px/1 var(--font-text); letter-spacing: 1px; text-transform: uppercase; transition: background-color 0.3s, color 0.3s; }
+.ctile:hover .ctile__btn { background: #111; color: #fff; }
+@media (max-width: 1023px) { .catrow--four { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 639px) {
+  .catrow--two { grid-template-columns: 1fr; }
+  .catrow--two .ctile__link { height: auto; aspect-ratio: 4 / 5; }
+  .catrow--wide .ctile__link { height: auto; aspect-ratio: 4 / 5; }
+  .ctile__media--strip { grid-template-columns: 1fr 1fr; } .ctile__media--strip img:last-child { display: none; }
+}
+
+/* reviews and the rest: Canali's quiet white */
+.lux-reviews { background: #fff; }
+.lux-quotes figure { border-top: 1px solid #111; }
+.lux-quotes blockquote { font-family: var(--font-display); font-style: normal; font-weight: 400; }
+.lux-navy, .lux-steps { background: var(--teal) !important; }
+.lux-collection { background: #111; }
+footer.closing { background: #fff; }
+
+/* fixes after the visual check */
+main > section.hero.hfull > .wrap.hfull__text { display: grid !important; grid-template-rows: none !important; grid-template-columns: minmax(0, 1fr); justify-items: center; height: auto !important; row-gap: 0; }
+.hfull__text > * { justify-self: center; }
+a.hfull__btn { width: auto !important; justify-self: center; }
+header.nav .nav__links { gap: clamp(18px, 2vw, 32px) !important; }
+header.nav .logo-img .logo-ivory { display: none !important; }
+header.nav.nav--over:not(.is-solid) .logo-img .logo-ink { display: none !important; }
+header.nav.nav--over:not(.is-solid) .logo-img .logo-ivory { display: block !important; }
+/* catalogue: the tile sets its own size, everything inside fills it */
+.ctile { position: relative; }
+.catrow--two .ctile { height: clamp(460px, 82vh, 860px); }
+.catrow--four .ctile { aspect-ratio: 3 / 4; }
+.catrow--wide .ctile { height: clamp(380px, 70vh, 720px); }
+.ctile > .uncover { position: absolute !important; inset: 0; height: auto !important; }
+.ctile .ctile__link { position: absolute; inset: 0; height: auto !important; aspect-ratio: auto !important; }
+@media (max-width: 639px) {
+  .catrow--two .ctile, .catrow--wide .ctile { height: auto; aspect-ratio: 4 / 5; }
+}
+.ctile__btn { white-space: nowrap; }
+@media (max-width: 639px) {
+  .catrow--four .ctile__title { font-size: 20px; }
+  .catrow--four .ctile__btn { min-height: 40px; padding: 0 16px; font-size: 13px; }
+  .catrow--four .ctile__text { bottom: 16px; gap: 10px; padding: 0 8px; }
+}
