@@ -62,3 +62,6 @@ next-env.d.ts
 /updates/sources/
 
 .env*
+
+# the opening film as Sahil dropped it in (the site uses public/intro/skeleton.mp4)
+/skeleton.MP4

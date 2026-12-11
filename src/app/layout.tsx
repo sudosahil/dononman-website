@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Bodoni_Moda, Jost } from "next/font/google";
 import { Footer } from "@/components/kit";
 import { KitScripts } from "@/components/KitScripts";
+import { Intro } from "@/components/Intro";
 import { Track } from "@/components/Track";
 import { JsonLd } from "@/components/JsonLd";
 import { EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
@@ -70,6 +71,8 @@ const ROOT = `:root {
   --ly-scale: 1.12;
 }`;
 
+// The opening film plays on the first page of a visit only, and never under reduced motion (components/Intro.tsx).
+const INTRO = "try{if(!sessionStorage.getItem('dn-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro')}}catch(e){}";
 const ENTER = "document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);document.documentElement.classList.add('mo-js');setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500);";
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -84,7 +87,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* the page CSS loads after the kit, so it wins over the kit where it says so */}
         <link rel="stylesheet" href="/site.css" />
         <style dangerouslySetInnerHTML={{ __html: ROOT }} />
-        <script dangerouslySetInnerHTML={{ __html: ENTER }} />
+        <script dangerouslySetInnerHTML={{ __html: INTRO + ENTER }} />
+        <link rel="preload" href="/intro/skeleton.mp4" as="video" type="video/mp4" />
         <link rel="modulepreload" href="/assets/moments/moments.js" />
         <link rel="modulepreload" href="/assets/moments/lib.js" />
       </head>
@@ -96,6 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Footer />
         <nav className="actionbar" aria-label="Quick actions"><a className="btn btn--primary" href="/book/">Request a home fitting</a></nav>
+        <Intro />
         <KitScripts />
         <Track />
         <JsonLd data={SCHEMA} />

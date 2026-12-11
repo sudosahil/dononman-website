@@ -625,3 +625,17 @@ header.nav .nav__actions .btn { min-height: 36px; padding-inline: 16px; font-siz
 .nav .logo-img img { height: 17px; }
 main > section.hero.hfull { margin-top: var(--nav); min-height: max(calc(100svh - var(--nav)), 560px) !important; }
 .hfull__text { padding: 64px 0 72px !important; }
+
+/* ---------------------------------------------------------------- the opening film (first page of a visit) */
+html.intro { overflow: hidden; }
+html.intro body::before { content: ""; position: fixed; inset: 0; z-index: 999; background: #000; }
+html.intro header.nav .logo-img img { visibility: hidden; }
+.intro { position: fixed; inset: 0; z-index: 1000; background: #000; display: grid; place-items: center; cursor: pointer; }
+.intro__film { height: 100svh; width: auto; max-width: 100vw; object-fit: cover; clip-path: inset(0 0 12% 0); }
+@media (max-aspect-ratio: 9/16) { .intro__film { width: 100vw; height: auto; } }
+.intro__logo { position: fixed; opacity: 0; pointer-events: none; }
+.intro__logo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.intro__skip { position: fixed; right: 24px; bottom: 24px; min-height: 44px; padding: 0 20px; background: transparent; color: #fff; border: 1px solid rgb(255 255 255 / 0.5); font: 500 13px/1 var(--font-text); letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; }
+.intro__skip:hover { background: #fff; color: #000; }
+html.intro body::before { transition: opacity 0.7s cubic-bezier(0.65, 0, 0.35, 1); }
+html.intro.intro--lifting body::before { opacity: 0; }
