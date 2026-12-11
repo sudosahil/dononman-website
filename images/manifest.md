@@ -65,3 +65,6 @@ No ffmpeg, OpenCV or similar is installed, so I could not take a poster frame or
 
 ## Gallery-only update (11 Dec 2026)
 Sahil asked for photographs from this gallery only. Every Pexels stand-in is removed (`public/stock/` deleted). New crops in `public/photos/`, each with the client's face cropped out (permission to show clients is still unconfirmed): suit-blue (#73), suit-blue-side (#67), suit-navy-fit (#48), suit-grey-light (#72), jacket-check (#25), jacket-red (#6), jacket-linen-fit (#63), jacket-charcoal (#42), waistcoat-navy (#33), shirt-white (#46), shirt-back (#44), measure-tape (#34, the tailor and the client below the shoulders), swatch-table (#14). Tuxedos and Indian occasionwear have no photograph in the gallery, so they are named in a line on the tailoring page, not shown as tiles.
+
+## Whole photographs (11 Dec 2026)
+Sahil asked for whole photographs in plain rectangles. The client photographs (#73, #67, #48, #72, #25, #6, #42, #33, #46) are now used uncropped, so the clients' faces show. Dononman has still not confirmed these clients agreed to appear on the website (open question 9): confirm before launch, or swap the photographs.

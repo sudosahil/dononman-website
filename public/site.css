@@ -453,3 +453,31 @@ main > section.hero.hcard > .hcard__wrap { flex: 1 0 auto; height: auto; padding
 main > .lux-bento { padding-block: clamp(80px, 12vh, 140px); }
 .lux-bento--sand { background: var(--p-surface); }
 .lux-bento--sand .bento__cell { background: var(--p-bg); }
+
+/* ================================================================ whole photographs in plain rectangles
+   (Sahil, 11 Dec 2026): no arch, dome or rounded corners on any photograph, and no photograph cropped: each sits
+   whole inside its frame on a quiet ground, or takes its own height. */
+.frame, .frame--photo, .lux-arch, .lux-arch--wide, .bento__cell, .bento__cell--big, .lux-tile__img, .lux-half__img,
+.mo-pc__visual, .mo-pc__visuals, .hero__media, .develop, .uncover, .menu-card .panel { border-radius: 0 !important; }
+.hcard__frame { clip-path: inset(72px 16px 16px 16px); }
+@media (max-width: 639px) { .hcard__frame { clip-path: inset(68px 8px 8px 8px); } }
+.hero__media img, .frame__img, .lux-tile__img img, .mo-pc__visual img, .lux-half__img img, .develop img {
+  object-fit: contain !important; object-position: 50% 50% !important; background: var(--p-surface);
+}
+.hero__media, .frame--photo, .lux-tile__img, .mo-pc__visual, .mo-pc__visuals { background: var(--p-surface); }
+.lux-collection .lux-tile__img, .lux-collection .lux-tile__img img { background: #1b1c21; }
+.lux-navy .mo-pc__visuals, .lux-navy .mo-pc__visual, .lux-navy .mo-pc__visual img { background: #142a5c; }
+.lux-tile__img { aspect-ratio: 3 / 4 !important; }
+
+/* the photo grid as columns: every photograph whole, at its own height, in plain rectangles */
+.bento { display: block; columns: 4 220px; column-gap: 12px; }
+.bento__cell, .bento__cell--big { display: block; break-inside: avoid; margin: 0 0 12px; height: auto !important; }
+.bento__cell .uncover { height: auto; }
+.bento__cell img { width: 100%; height: auto !important; object-fit: contain; display: block; }
+@media (max-width: 1023px) { .bento { columns: 2 160px; } }
+.bento { columns: 5; }
+@media (max-width: 1023px) { .bento { columns: 3; } }
+@media (max-width: 639px) { .bento { columns: 2; } }
+/* the hero card: the three garments whole, on black */
+.hcard__trio { background: #0f1014; }
+.hcard__trio img { object-fit: contain !important; object-position: 50% 50%; background: #0f1014; }

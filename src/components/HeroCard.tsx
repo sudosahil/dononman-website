@@ -15,7 +15,7 @@ export function HeroCard() {
   const p = useSpring(useTransform(scrollYProgress, [0, 0.55], [0, 1], { clamp: true }), { stiffness: 140, damping: 30, mass: 0.4 });
   // the card starts below the nav (nav height + 12px) and 16px in from the sides, and opens to the full section
   const top = () => (typeof window !== "undefined" && window.innerWidth < 640 ? 68 : 72);
-  const inset = useTransform(p, (v) => `inset(${(1 - v) * top()}px ${(1 - v) * 16}px ${(1 - v) * 16}px ${(1 - v) * 16}px round ${(1 - v) * 24}px)`);
+  const inset = useTransform(p, (v) => `inset(${(1 - v) * top()}px ${(1 - v) * 16}px ${(1 - v) * 16}px ${(1 - v) * 16}px)`);
   const scale = useTransform(p, [0, 1], [1.08, 1]);
   const textY = useTransform(scrollYProgress, [0, 0.6], [0, -60]);
   const textO = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
