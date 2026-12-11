@@ -1,6 +1,5 @@
 import { Nav } from "@/components/kit";
 import { HeroFull } from "@/components/HeroFull";
-import { NavScroll } from "@/components/NavScroll";
 import { CatalogueRow } from "@/components/Catalogue";
 import { Rise } from "@/components/MotionParts";
 import { GOOGLE_REVIEWS, PHOTO, REVIEWS } from "@/lib/site";
@@ -58,7 +57,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <NavScroll />
     </>
   );
 }

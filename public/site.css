@@ -613,3 +613,15 @@ header.nav.nav--over:not(.is-solid) .logo-img .logo-ivory { display: block !impo
   .catrow--four .ctile__btn { min-height: 40px; padding: 0 16px; font-size: 13px; }
   .catrow--four .ctile__text { bottom: 16px; gap: 10px; padding: 0 8px; }
 }
+
+/* Sahil, 11 Dec 2026: no top strip; a thinner solid nav; the hero starts below it, never under it */
+.topbar { display: none !important; }
+:root { --nav: 56px; }
+@media (max-width: 639px) { :root { --nav: 52px; } }
+header.nav { height: var(--nav) !important; background: #fff !important; border-bottom: 1px solid rgb(17 17 17 / 0.1) !important; }
+header.nav > .nav__bar { height: var(--nav) !important; }
+header.nav .nav__link { font-size: 13px; letter-spacing: 1px; }
+header.nav .nav__actions .btn { min-height: 36px; padding-inline: 16px; font-size: 13px; }
+.nav .logo-img img { height: 17px; }
+main > section.hero.hfull { margin-top: var(--nav); min-height: max(calc(100svh - var(--nav)), 560px) !important; }
+.hfull__text { padding: 64px 0 72px !important; }
