@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Hero, Nav, SplitSection } from "@/components/kit";
 import { JsonLd } from "@/components/JsonLd";
+import { Pic } from "@/components/Pic";
+import { Reveal } from "@/components/Reveal";
 import { AREAS, FAQ, PHOTO, STEPS, STOCK } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -17,13 +19,29 @@ export default function HowItWorksPage() {
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
       <main id="top">
         <Hero title="How custom tailoring at your door works" lead="Send your name, area and what you need. A tailor comes to your home or office with fabric samples, and the garment comes back to your door in 7 to 10 days." photo={STOCK.measuring} secondary={{ href: "/pricing/", label: "See the prices" }} />
-        <SplitSection id="steps" title="A home fitting in 4 steps" photo={STOCK.swatches}>
-          <ol className="rows">
-            {STEPS.map((s, i) => (
-              <li key={s.title}><span className="rows__name">{i + 1}. {s.title}<small>{s.text}</small></span></li>
-            ))}
-          </ol>
-        </SplitSection>
+        <section className="section lux-navy lux-steps" id="steps" aria-labelledby="steps-h">
+          <div className="wrap">
+            <p className="lux-label">The process</p>
+            <h2 id="steps-h">A home fitting in 4 steps</h2>
+            <ol className="lux-steps__list">
+              {STEPS.map((s, i) => (
+                <li key={s.title} data-reveal style={{ "--d": `${i * 100}ms` } as React.CSSProperties}>
+                  <span className="lux-steps__n">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+        <section className="section lux-band" id="visit" aria-labelledby="band-h" data-reveal>
+          <Pic className="lux-band__img" photo={STOCK.sleeve} sizes="100vw" />
+          <div className="wrap lux-band__text">
+            <p className="lux-label">At your home or office</p>
+            <h2 id="band-h">No store visit. We come to you.</h2>
+            <a className="lux-btn" href="/book/">Request a home fitting</a>
+          </div>
+        </section>
         <section className="section" id="questions" aria-labelledby="questions-h">
           <div className="wrap grid grid--top">
             <div className="span-5 stack-6">
@@ -47,6 +65,7 @@ export default function HowItWorksPage() {
           {/* TODO(client): hotel fittings, shipping abroad, express details, payment for foreign clients (questions 1, 2, 5) */}
         </SplitSection>
       </main>
+      <Reveal />
     </>
   );
 }

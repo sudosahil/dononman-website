@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Instrument_Sans } from "next/font/google";
-import "./page.css";
 import { Footer } from "@/components/kit";
 import { KitScripts } from "@/components/KitScripts";
 import { Track } from "@/components/Track";
@@ -81,6 +80,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="stylesheet" href="/assets/motion/motion.css" />
         <link rel="stylesheet" href="/assets/layout/layout.css" />
         <link rel="stylesheet" href="/assets/icons/icon.css" />
+        {/* the page CSS loads after the kit, so it wins over the kit where it says so */}
+        <link rel="stylesheet" href="/site.css" />
         <style dangerouslySetInnerHTML={{ __html: ROOT }} />
         <script dangerouslySetInnerHTML={{ __html: ENTER }} />
         <link rel="modulepreload" href="/assets/moments/moments.js" />

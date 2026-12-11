@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hero, Nav, SplitSection } from "@/components/kit";
+import { Hero, Nav } from "@/components/kit";
 import { GOOGLE_REVIEWS, PHOTO, REVIEWS } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -16,11 +16,14 @@ export default function ClientStoriesPage() {
       <main id="top">
         <Hero title="Client reviews of our home fittings in Mumbai" lead="Three Google reviews about being measured at home, the trials and the delivery, in the clients' own words." photo={PHOTO.liningLabel} secondary={{ href: GOOGLE_REVIEWS, label: "Read them on Google" }} />
         {/* TODO(client): permission to show client photos and to quote the newer Google and LinkedIn reviews (question 9) */}
-        <SplitSection id="reviews" title="Reviews from Google" photo={PHOTO.tweedLabel}>
-          <div className="quotes">
-            {REVIEWS.map((r) => <figure key={r.name}><blockquote>&ldquo;{r.quote}&rdquo;</blockquote><figcaption>{r.name}, on Google</figcaption></figure>)}
+        <section className="section lux-reviews" id="reviews" aria-labelledby="reviews-h">
+          <div className="wrap">
+            <div className="lux-head lux-head--center"><p className="lux-label">Google reviews</p><h2 id="reviews-h">In our clients&rsquo; words</h2></div>
+            <div className="lux-quotes">
+              {REVIEWS.map((r) => <figure key={r.name}><img src="/logo/bowtie-brass.png" alt="" width={36} height={22} /><blockquote>&ldquo;{r.quote}&rdquo;</blockquote><figcaption>{r.name}</figcaption></figure>)}
+            </div>
           </div>
-        </SplitSection>
+        </section>
       </main>
     </>
   );

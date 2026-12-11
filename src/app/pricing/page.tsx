@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hero, Nav, SplitSection, MArrow } from "@/components/kit";
+import { Hero, Nav, MArrow } from "@/components/kit";
 import { Pic } from "@/components/Pic";
 import { CONSTRUCTION, MAIN_ACTION, PHOTO, RATES, STOCK, VISIT_CHARGE } from "@/lib/site";
 
@@ -51,16 +51,21 @@ export default function PricingPage() {
             </div>
           </div>
         </section>
-        <SplitSection id="fabric" title="Fabric and the home visit" photo={PHOTO.liningLabel} ground="surface">
-          <p>The stitching charge is not the price of a finished garment. Add the fabric you choose.</p>
-          <ul className="rows">
-            <li><span className="rows__name">Shirting fabric</span><span className="rows__value">₹1,100 to ₹4,500 a metre</span></li>
-            <li><span className="rows__name">Suiting fabric</span><span className="rows__value">₹1,200 to ₹13,000 a metre</span></li>
-            <li><span className="rows__name">Payment<small>Premium fabrics and bulk orders may need a partial advance</small></span><span className="rows__value">Cash, UPI, transfer</span></li>
-          </ul>
-          <p>{VISIT_CHARGE}</p>
-          <div className="btn-row"><a className="btn btn--primary" href="/book/">{MAIN_ACTION}<MArrow /></a></div>
-        </SplitSection>
+        <section className="section lux-half" id="fabric" aria-labelledby="fabric-h">
+          <figure className="lux-half__img"><Pic photo={PHOTO.liningLabel} sizes="(max-width: 1023px) 100vw, 50vw" /></figure>
+          <div className="lux-half__text">
+            <p className="lux-label">Fabric and the visit</p>
+            <h2 id="fabric-h">Fabric and the home visit</h2>
+            <p>The stitching charge is not the price of a finished garment. Add the fabric you choose.</p>
+            <ul className="rows">
+              <li><span className="rows__name">Shirting fabric</span><span className="rows__value">₹1,100 to ₹4,500 a metre</span></li>
+              <li><span className="rows__name">Suiting fabric</span><span className="rows__value">₹1,200 to ₹13,000 a metre</span></li>
+              <li><span className="rows__name">Payment<small>Premium fabrics and bulk orders may need a partial advance</small></span><span className="rows__value">Cash, UPI, transfer</span></li>
+            </ul>
+            <p>{VISIT_CHARGE}</p>
+            <div className="btn-row"><a className="btn btn--primary" href="/book/">{MAIN_ACTION}<MArrow /></a></div>
+          </div>
+        </section>
       </main>
     </>
   );
