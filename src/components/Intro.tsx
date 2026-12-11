@@ -14,6 +14,7 @@ export function Intro() {
   const [on, setOn] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const ambient = useRef<HTMLVideoElement>(null);
   const logo = useRef<HTMLDivElement>(null);
   const done = useRef(false);
 
@@ -43,7 +44,8 @@ export function Intro() {
       const x0 = vr.left + (vr.width - w0) / 2, y0 = vr.top + vr.height * 0.5 - h0 / 2;
       const t = target.getBoundingClientRect();
       Object.assign(l.style, { left: `${x0}px`, top: `${y0}px`, width: `${w0}px`, height: `${h0}px`, opacity: "1" });
-      await animate(v, { opacity: 0 }, { duration: 0.35 });
+      const amb = ambient.current;
+      await Promise.all([animate(v, { opacity: 0 }, { duration: 0.35 }), amb ? animate(amb, { opacity: 0 }, { duration: 0.35 }) : Promise.resolve()]);
       // the black layer the head script laid before the first paint lifts with the film's own ground
       document.documentElement.classList.add("intro--lifting");
       const ease = [0.65, 0, 0.35, 1] as const;
@@ -64,8 +66,13 @@ export function Intro() {
     const onTime = () => { if (v && v.currentTime >= 3.4) { v.removeEventListener("timeupdate", onTime); fly(); } };
     v?.addEventListener("timeupdate", onTime);
     // React does not write the muted attribute, and an unmuted film may not autoplay: set it on the element itself
-    if (v) { v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute("muted", ""); }
+    const amb = ambient.current;
+    for (const el of [v, amb]) if (el) { el.muted = true; el.defaultMuted = true; el.playsInline = true; el.setAttribute("muted", ""); }
     v?.play().catch(() => fly());
+    // the blurred copy behind fills a wide screen with the film's own light; kept in step with the sharp film
+    amb?.play().catch(() => {});
+    const sync = () => { if (v && amb && Math.abs(amb.currentTime - v.currentTime) > 0.12) amb.currentTime = v.currentTime; };
+    v?.addEventListener("timeupdate", sync);
     const guard = setTimeout(fly, 6000);
     window.addEventListener("keydown", onKey);
     root.current?.addEventListener("click", skip);
@@ -75,6 +82,8 @@ export function Intro() {
   if (!on) return null;
   return (
     <div ref={root} className="intro" role="dialog" aria-label="Dononman" aria-live="off">
+      {/* on a wide screen: the same film blurred across the whole screen, the sharp film over it, its sides faded */}
+      <video ref={ambient} className="intro__ambient" src="/intro/skeleton.mp4" muted playsInline preload="auto" aria-hidden="true" />
       <video ref={video} className="intro__film" src="/intro/skeleton.mp4" muted playsInline preload="auto" aria-hidden="true" />
       <div ref={logo} className="intro__logo" aria-hidden="true">
         {/* black underneath, white on top: the white fades away to reveal the black once the page has lightened */}
