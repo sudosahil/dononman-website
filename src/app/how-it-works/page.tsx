@@ -21,7 +21,6 @@ export default function HowItWorksPage() {
         <Hero title="How custom tailoring at your door works" lead="Send your name, area and what you need. A tailor comes to your home or office with fabric samples, and the garment comes back to your door in 7 to 10 days." photo={STOCK.measuring} secondary={{ href: "/pricing/", label: "See the prices" }} />
         <section className="section lux-navy lux-steps" id="steps" aria-labelledby="steps-h">
           <div className="wrap">
-            <p className="lux-label">The process</p>
             <h2 id="steps-h">A home fitting in 4 steps</h2>
             <ol className="lux-steps__list">
               {STEPS.map((s, i) => (
@@ -37,7 +36,6 @@ export default function HowItWorksPage() {
         <section className="section lux-band" id="visit" aria-labelledby="band-h" data-reveal>
           <Pic className="lux-band__img" photo={STOCK.sleeve} sizes="100vw" />
           <div className="wrap lux-band__text">
-            <p className="lux-label">At your home or office</p>
             <h2 id="band-h">No store visit. We come to you.</h2>
             <a className="lux-btn" href="/book/">Request a home fitting</a>
           </div>

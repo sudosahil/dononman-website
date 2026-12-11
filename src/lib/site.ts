@@ -47,6 +47,7 @@ export const STOCK = {
   tux: { src: "/stock/cat-tux.webp", alt: "A man in a black tuxedo and bow tie, hand on his lapel", w: 900, h: 1200, standIn: true },
   shirt: { src: "/stock/cat-shirt.webp", alt: "A man in a crisp white dress shirt, looking to the side", w: 900, h: 1200, standIn: true },
   occasion: { src: "/stock/cat-occ.webp", alt: "A man in a navy Jodhpuri suit with gold buttons and a red pocket square", w: 900, h: 1200, standIn: true },
+  lapel: { src: "/stock/6766284.webp", alt: "A tailor's hand holding a tape measure along the lapel of a dark jacket on a mannequin", w: 1800, h: 1200, pos: "60% 40%", standIn: true },
   measuring: { src: "/stock/6766375.webp", alt: "A tailor adjusting a client's collar in a bright room with a mannequin behind", w: 1800, h: 1200, standIn: true },
   waistcoat: { src: "/stock/6766373.webp", alt: "A tailor's tape measure across a client's grey check waistcoat", w: 1800, h: 2700, standIn: true },
   swatches: { src: "/stock/7147552.webp", alt: "Fabric swatches and paper samples on a wooden table", w: 1800, h: 2700, standIn: true },

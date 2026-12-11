@@ -228,3 +228,74 @@ main > .lux-steps { height: auto; min-height: 0; padding-block: clamp(96px, 13vh
   .lux-facts li:first-child { border-top: 0; }
   .lux-statement h2 { font-size: 28px; }
 }
+
+/* ---------------------------------------------------------------- Sahil, 11 Dec 2026: no badges, no mini fonts,
+   no gold text. Text is ink (ivory on the navy and photo bands); brass stays only in hairlines and the bow tie. */
+.lux-label { display: none !important; }
+.lux-tile__cap { font: 400 var(--t-body)/1.4 var(--font-text); letter-spacing: 0; text-transform: none; color: var(--ink); padding: var(--s-5) var(--s-5) var(--s-6); }
+.lux-tile__cap span:first-child { font-family: var(--font-display); font-size: clamp(20px, 1.6vw, 24px); line-height: 1.2; }
+.lux-tile__cap span:last-child { color: var(--ink); font-size: var(--t-body); letter-spacing: 0; padding-top: 4px; }
+.lux-tile__line { font-size: var(--t-body); color: var(--ink); }
+.lux-quotes figcaption { font: 400 var(--t-body)/1.4 var(--font-text); letter-spacing: 0; text-transform: none; color: var(--ink); }
+.lux-facts span { font-size: var(--t-body); color: var(--ink); }
+.lux-steps__n { color: #f5f2eb; }
+.lux-btn { font-size: var(--t-body); letter-spacing: 0.02em; text-transform: none; }
+.lux-head { margin-bottom: var(--s-7); }
+.rows .rows__name small { font-size: var(--t-body); color: var(--ink); opacity: 0.75; }
+.grow__sub { font-size: var(--t-body); opacity: 1; }
+
+/* ---------------------------------------------------------------- the hero card (Sahil's pick from the earlier
+   version, 11 Dec 2026): a photograph in a rounded card inset from the screen, the nav over its top, the words
+   light on its dark lower half; Motion opens the card to full screen on scroll. */
+main > section.hero.hcard { position: relative; height: 100svh; min-height: 620px; padding: 0; overflow: hidden; color: #f5f2eb; background: var(--p-bg); }
+.hcard__frame { position: absolute; inset: 0; overflow: hidden; clip-path: inset(16px round 28px); background: #111; }
+.hcard__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; transform-origin: 60% 40%; }
+.hcard__shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(8 10 18 / 0.78) 0%, rgb(8 10 18 / 0.45) 45%, rgb(8 10 18 / 0.08) 78%), linear-gradient(0deg, rgb(8 10 18 / 0.7) 0%, transparent 45%); }
+main > section.hero.hcard > .hcard__wrap { position: relative; z-index: 1; height: 100%; display: flex; align-items: flex-end; padding-bottom: clamp(56px, 10vh, 104px); }
+.hcard__text { max-width: 760px; }
+.hcard h1 { font-family: var(--font-display); font-weight: 400; font-size: clamp(48px, 7vw, 112px); line-height: 0.98; letter-spacing: -0.02em; color: #f5f2eb; margin: 0; }
+.hcard__w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.1em; margin-bottom: -0.1em; }
+.hcard__w > span { display: inline-block; }
+.hcard__lead { margin-top: var(--s-6); max-width: 46ch; font-size: clamp(17px, 1.4vw, 21px); line-height: 1.6; color: rgb(245 242 235 / 0.9); }
+.hcard__btns { display: flex; flex-wrap: wrap; gap: var(--s-4); margin-top: var(--s-7); }
+.hcard__btn { display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 30px; border-radius: 999px; font: 500 16px/1 var(--font-text); text-decoration: none; transition: transform 0.25s var(--ease-out), background-color 0.25s, color 0.25s; }
+.hcard__btn svg { width: 16px; height: 16px; transition: transform 0.3s var(--ease-out); }
+.hcard__btn:hover svg { transform: translateX(4px); }
+.hcard__btn:hover { transform: translateY(-2px); }
+.hcard__btn:active { transform: translateY(0); }
+.hcard__btn--solid { background: #f5f2eb; color: var(--p-ink); }
+.hcard__btn--glass { color: #f5f2eb; background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.28); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.hcard__btn--glass:hover { background: rgb(255 255 255 / 0.2); }
+@media (max-width: 639px) {
+  main > section.hero.hcard { min-height: 560px; }
+  .hcard__frame { clip-path: inset(8px round 20px); }
+  .hcard__btns { flex-direction: column; align-items: stretch; }
+  .hcard__btn { justify-content: center; }
+}
+
+/* the nav over the hero card: clear, ivory, the links in a glass pill, the main action a white pill; solid once
+   the hero has gone */
+header.nav.nav--over { background: transparent; border-bottom-color: transparent; transition: background-color 0.35s, border-color 0.35s, color 0.35s; top: 16px; }
+header.nav.nav--over:not(.is-solid) { color: #f5f2eb; }
+header.nav.nav--over:not(.is-solid) .wrap.nav__bar { padding-inline: 24px; }
+header.nav.nav--over:not(.is-solid) .nav__links { padding: 6px 10px; border-radius: 999px; background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.22); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+header.nav.nav--over:not(.is-solid) .nav__link { color: #f5f2eb; padding-inline: 14px; }
+header.nav.nav--over:not(.is-solid) .nav__actions .btn { background: #f5f2eb; color: var(--p-ink); border-color: #f5f2eb; border-radius: 999px; }
+header.nav.nav--over:not(.is-solid) .nav__toggle { color: #f5f2eb; border-color: rgb(255 255 255 / 0.4); background: rgb(255 255 255 / 0.08); }
+header.nav.nav--over.is-solid { top: 0; background: var(--p-bg); border-bottom-color: var(--line); }
+.logo-img .logo-ivory { display: none; }
+header.nav.nav--over:not(.is-solid) .logo-img .logo-ink { display: none; }
+header.nav.nav--over:not(.is-solid) .logo-img .logo-ivory { display: block; }
+/* a nav over a card must not draw a hairline across the photograph */
+header.nav.nav--over:not(.is-solid)::after { display: none; }
+
+/* collection tiles: the link fills the tile */
+.lux-tile__link { display: block; color: inherit; text-decoration: none; }
+.lux-band__media { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+.lux-band__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+main > section.hero.hcard > .hcard__wrap { justify-content: flex-start; flex-direction: row; align-items: flex-end; }
+.hcard__text { margin: 0; width: min(100%, 820px); }
+.uncover { height: 100%; }
+.lux-arch > .uncover, .lux-tile > .uncover { width: 100%; }
+.lux-arch { overflow: hidden; }
+.lux-arch .uncover img { width: 100%; height: 100%; object-fit: cover; }

@@ -24,7 +24,6 @@ export default function TailoringPage() {
         <Hero title="Suits, tuxedos and shirts made to measure" lead="Every garment is cut to measurements a tailor takes at your home or office in Mumbai, then stitched in our workshop. Prices are stitching charges; fabric is extra." photo={PHOTO.blazerSide} secondary={{ href: "/pricing/", label: "See the prices" }} />
         <section className="section lux-collection lux-collection--six" id="garments" aria-labelledby="garments-h">
           <div className="wrap lux-head">
-            <p className="lux-label">The collection</p>
             <h2 id="garments-h">Custom garments we make</h2>
             <p>Stitching charges include GST. Bring your own fabric or choose ours at the visit.</p>
           </div>

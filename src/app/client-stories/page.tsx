@@ -18,7 +18,7 @@ export default function ClientStoriesPage() {
         {/* TODO(client): permission to show client photos and to quote the newer Google and LinkedIn reviews (question 9) */}
         <section className="section lux-reviews" id="reviews" aria-labelledby="reviews-h">
           <div className="wrap">
-            <div className="lux-head lux-head--center"><p className="lux-label">Google reviews</p><h2 id="reviews-h">In our clients&rsquo; words</h2></div>
+            <div className="lux-head lux-head--center"><h2 id="reviews-h">In our clients&rsquo; words</h2></div>
             <div className="lux-quotes">
               {REVIEWS.map((r) => <figure key={r.name}><img src="/logo/bowtie-brass.png" alt="" width={36} height={22} /><blockquote>&ldquo;{r.quote}&rdquo;</blockquote><figcaption>{r.name}</figcaption></figure>)}
             </div>

@@ -73,7 +73,6 @@ export function HeroGrow() {
               <a className="btn btn--primary" href="/book/">{MAIN_ACTION}<MArrow /></a>
               <a className="btn btn--secondary" href="/pricing/">See the prices</a>
             </div>
-            <p className="grow__fact"><img src="/logo/bowtie-brass.png" alt="" width={24} height={15} />Home visit ₹700, adjusted against your final invoice</p>
           </div>
           <div className="hero__media span-6 start-7 grow__slot">
             <Pic photo={PHOTO.heroBlazer} priority sizes="(max-width: 1023px) 100vw, 45vw" />

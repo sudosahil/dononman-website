@@ -17,7 +17,6 @@ export default function AboutPage() {
         <Hero title="About Dononman, custom tailoring in Sewri, Mumbai" lead="Dononman is a doorstep tailoring service. There is no store: the tailor comes to your home or office, and the garment is made in our own workshop." photo={PHOTO.blazerBeige} />
         <section className="section lux-statement" id="intro" aria-labelledby="intro-h">
           <div className="wrap">
-            <p className="lux-label">Sewri, Mumbai</p>
             <h2 id="intro-h">A tailor comes to you with fabric samples. The garment is cut and stitched in our own workshop, and brought back to your door.</h2>
           </div>
         </section>

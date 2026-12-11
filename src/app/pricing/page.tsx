@@ -54,7 +54,6 @@ export default function PricingPage() {
         <section className="section lux-half" id="fabric" aria-labelledby="fabric-h">
           <figure className="lux-half__img"><Pic photo={PHOTO.liningLabel} sizes="(max-width: 1023px) 100vw, 50vw" /></figure>
           <div className="lux-half__text">
-            <p className="lux-label">Fabric and the visit</p>
             <h2 id="fabric-h">Fabric and the home visit</h2>
             <p>The stitching charge is not the price of a finished garment. Add the fabric you choose.</p>
             <ul className="rows">
