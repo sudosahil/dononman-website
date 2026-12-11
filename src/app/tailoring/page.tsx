@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Hero, Nav } from "@/components/kit";
 import { Reveal } from "@/components/Reveal";
 import { Pic } from "@/components/Pic";
-import { PHOTO, STOCK, TAILORING } from "@/lib/site";
+import { PHOTO, TAILORING } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Suits, tuxedos, blazers and shirts made to measure",
@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 };
 
 const ITEMS = [
-  ...TAILORING.map((t) => ({ id: t.key === "occasion" ? "occasionwear" : `${t.key}s`, name: t.name, line: t.line, from: t.from, photo: t.photo })),
-  { id: "trousers", name: "Trousers and waistcoats", line: "Trousers from ₹1,500 and waistcoats or Nehru jackets from ₹4,000.", from: "from ₹1,500", photo: STOCK.waistcoat },
+  ...TAILORING.map((t) => ({ id: `${t.key}s`, name: t.name, line: t.line, from: t.from, photo: t.photo })),
+  { id: "trousers", name: "Trousers", line: "Made on their own or to go with a jacket.", from: "from ₹1,500", photo: PHOTO.suitGrey },
 ];
 
 export default function TailoringPage() {
@@ -35,6 +35,9 @@ export default function TailoringPage() {
                 <p className="lux-tile__line">{t.line}</p>
               </article>
             ))}
+          </div>
+          <div className="wrap lux-also">
+            <p><b>Also made to measure:</b> two-piece tuxedos from ₹9,999, three-piece tuxedos from ₹18,000, Jodhpuri and Prince suits from ₹9,000, and Nehru jackets from ₹4,000.</p>
           </div>
         </section>
       </main>

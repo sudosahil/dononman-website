@@ -39,29 +39,28 @@ export const PHOTO = {
   tweedOpen: { src: "/photos/blazer-navy-tweed-lining-open.webp", alt: "A navy herringbone tweed jacket opened to show its lining and inside pocket", w: 899, h: 1599, pos: "50% 40%" },
   tweedLabel: { src: "/photos/blazer-navy-tweed-lining-label.webp", alt: "The inside of a navy tweed jacket with a Dononman label in the lining", w: 899, h: 1599, pos: "50% 55%" },
   liningLabel: { src: "/photos/lining-label-closeup.webp", alt: "A gold paisley jacket lining with the Dononman label", w: 1200, h: 1600, pos: "50% 45%" },
+  suitBlue: { src: "/photos/suit-blue.webp", alt: "A royal blue two-piece suit made by Dononman, worn at a fitting in a hotel room", w: 576, h: 960, pos: "50% 30%" },
+  suitBlueSide: { src: "/photos/suit-blue-side.webp", alt: "The blue suit from the side, showing the line of the jacket and trousers", w: 624, h: 1088, pos: "50% 30%" },
+  suitNavyFit: { src: "/photos/suit-navy-fit.webp", alt: "A navy suit at its trial fitting, the jacket basted with white thread", w: 624, h: 1088, pos: "50% 25%" },
+  suitGrey: { src: "/photos/suit-grey-light.webp", alt: "A light grey two-piece suit worn at a fitting", w: 624, h: 960, pos: "50% 30%" },
+  jacketCheck: { src: "/photos/jacket-check.webp", alt: "A grey and rust check sport jacket at a fitting", w: 816, h: 720, pos: "50% 30%" },
+  jacketRed: { src: "/photos/jacket-red.webp", alt: "A rust red wool jacket over a white shirt", w: 720, h: 768, pos: "50% 30%" },
+  jacketLinenFit: { src: "/photos/jacket-linen-fit.webp", alt: "A blue linen jacket at its trial fitting, chalk marks and basting still on it", w: 767, h: 848, pos: "50% 30%" },
+  jacketCharcoal: { src: "/photos/jacket-charcoal.webp", alt: "A charcoal tweed blazer with a red pocket square over a patterned shirt", w: 675, h: 768, pos: "50% 35%" },
+  waistcoatNavy: { src: "/photos/waistcoat-navy.webp", alt: "A navy pinstripe waistcoat at its trial fitting", w: 750, h: 976, pos: "50% 30%" },
+  shirtWhite: { src: "/photos/shirt-white.webp", alt: "A white made-to-measure shirt worn with navy trousers", w: 888, h: 1088, pos: "50% 30%" },
+  shirtBack: { src: "/photos/shirt-back.webp", alt: "The back of a white made-to-measure shirt, checked for fit", w: 1020, h: 1312, pos: "50% 30%" },
+  measureTape: { src: "/photos/measure-tape.webp", alt: "A Dononman tailor with a tape measure beside a client in a basted jacket", w: 750, h: 1088, pos: "50% 30%" },
+  swatchTable: { src: "/photos/swatch-table.webp", alt: "Fabric swatch books and samples laid out on a table at a home fitting", w: 1200, h: 576, pos: "50% 50%" },
 } satisfies Record<string, Photo>;
 
-// Pexels stand-ins: replace with Dononman photographs when they exist (listed in the report)
-export const STOCK = {
-  suit: { src: "/stock/cat-suit.webp", alt: "A man in a blue two-piece suit and tie against a grey wall", w: 900, h: 1200, standIn: true },
-  tux: { src: "/stock/cat-tux.webp", alt: "A man in a black tuxedo and bow tie, hand on his lapel", w: 900, h: 1200, standIn: true },
-  shirt: { src: "/stock/cat-shirt.webp", alt: "A man in a crisp white dress shirt, looking to the side", w: 900, h: 1200, standIn: true },
-  occasion: { src: "/stock/cat-occ.webp", alt: "A man in a navy Jodhpuri suit with gold buttons and a red pocket square", w: 900, h: 1200, standIn: true },
-  lapel: { src: "/stock/6766284.webp", alt: "A tailor's hand holding a tape measure along the lapel of a dark jacket on a mannequin", w: 1800, h: 1200, pos: "60% 40%", standIn: true },
-  measuring: { src: "/stock/6766375.webp", alt: "A tailor adjusting a client's collar in a bright room with a mannequin behind", w: 1800, h: 1200, standIn: true },
-  waistcoat: { src: "/stock/6766373.webp", alt: "A tailor's tape measure across a client's grey check waistcoat", w: 1800, h: 2700, standIn: true },
-  swatches: { src: "/stock/7147552.webp", alt: "Fabric swatches and paper samples on a wooden table", w: 1800, h: 2700, standIn: true },
-  sleeve: { src: "/stock/6766286.webp", alt: "A tailor measuring a client's sleeve with a tape", w: 1800, h: 1200, standIn: true },
-  fitting: { src: "/stock/6765658.webp", alt: "A tailor checking the fit of a waistcoat on a client", w: 1800, h: 1200, standIn: true },
-  workshop: { src: "/stock/34563855.webp", alt: "A tailor sewing at a long table in a workshop with shelves of thread", w: 1800, h: 1013, standIn: true },
-} satisfies Record<string, Photo>;
 
 export const TAILORING = [
-  { key: "suit", name: "Suits", line: "Two-piece and three-piece suits made to your measurements.", from: "from ₹8,000", photo: STOCK.suit },
-  { key: "tuxedo", name: "Tuxedos", line: "Two-piece and three-piece tuxedos for evenings and weddings.", from: "from ₹9,999", photo: STOCK.tux },
-  { key: "blazer", name: "Blazers", line: "Classic and high-end blazers, with half-canvas or full-canvas construction on request.", from: "from ₹6,500", photo: PHOTO.blazerBeige },
-  { key: "shirt", name: "Shirts", line: "Cut to your measurements from your own fabric or ours.", from: "from ₹1,250", photo: STOCK.shirt },
-  { key: "occasion", name: "Indian occasionwear", line: "Jodhpuri and Prince suits, and Nehru jackets.", from: "from ₹4,000", photo: STOCK.occasion },
+  { key: "suit", name: "Suits", line: "Two-piece and three-piece suits made to your measurements.", from: "from ₹8,000", photo: PHOTO.suitBlue },
+  { key: "blazer", name: "Blazers", line: "Classic and high-end blazers, half-canvas or full-canvas on request.", from: "from ₹6,500", photo: PHOTO.jacketCharcoal },
+  { key: "jacket", name: "Sport jackets", line: "Tweed, linen and colour, cut like a blazer.", from: "from ₹6,500", photo: PHOTO.jacketRed },
+  { key: "waistcoat", name: "Waistcoats", line: "Waistcoats and Nehru jackets.", from: "from ₹4,000", photo: PHOTO.waistcoatNavy },
+  { key: "shirt", name: "Shirts", line: "Cut to your measurements from your own fabric or ours.", from: "from ₹1,250", photo: PHOTO.shirtWhite },
 ] as const;
 
 export const STEPS = [

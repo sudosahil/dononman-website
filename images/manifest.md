@@ -62,3 +62,6 @@ No ffmpeg, OpenCV or similar is installed, so I could not take a poster frame or
 2. Is the man with glasses in the selfies Abhishek Jain? (About page.)
 3. Can we quote the Google and LinkedIn reviews (#52, #56, #57, #65)? Is Pune a service area?
 4. The Drive folder "Dononman Images" may hold clean product shots in landscape, which the site needs for a wide hero.
+
+## Gallery-only update (11 Dec 2026)
+Sahil asked for photographs from this gallery only. Every Pexels stand-in is removed (`public/stock/` deleted). New crops in `public/photos/`, each with the client's face cropped out (permission to show clients is still unconfirmed): suit-blue (#73), suit-blue-side (#67), suit-navy-fit (#48), suit-grey-light (#72), jacket-check (#25), jacket-red (#6), jacket-linen-fit (#63), jacket-charcoal (#42), waistcoat-navy (#33), shirt-white (#46), shirt-back (#44), measure-tape (#34, the tailor and the client below the shoulders), swatch-table (#14). Tuxedos and Indian occasionwear have no photograph in the gallery, so they are named in a line on the tailoring page, not shown as tiles.

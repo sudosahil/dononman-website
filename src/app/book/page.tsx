@@ -3,7 +3,7 @@ import { Hero, Nav } from "@/components/kit";
 import { Pic } from "@/components/Pic";
 import { BookingForm } from "@/components/BookingForm";
 import { JsonLd } from "@/components/JsonLd";
-import { PENDING, PHOTO, SITE_URL, STOCK, WHATSAPP } from "@/lib/site";
+import { PENDING, PHOTO, SITE_URL, WHATSAPP } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Request a home fitting",
@@ -27,7 +27,7 @@ export default function BookPage() {
               {/* Placeholder: a reply-time promise shows here once Dononman gives it (question 6). */}
               {PENDING.replyTime ? <p>{PENDING.replyTime}</p> : null}
             </div>
-            <div className="frame frame--photo frame--fill span-6 start-7"><Pic className="frame__img" photo={STOCK.sleeve} sizes="(max-width: 1023px) 180vw, 85vw" /></div>
+            <div className="frame frame--photo frame--fill span-6 start-7"><Pic className="frame__img" photo={PHOTO.measureTape} sizes="(max-width: 1023px) 100vw, 50vw" /></div>
           </div>
         </section>
       </main>

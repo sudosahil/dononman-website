@@ -116,7 +116,7 @@ export function Footer() {
           <div className="footer__legal">
             <span>&copy; 2026 Dononman &nbsp; <a href="/privacy-return-policy/">Privacy and returns</a> &nbsp; <a href="/terms-and-conditions/">Terms</a></span>
             <div className="socials" />
-            <span className="credits">Photographs by Dononman and via Pexels</span>
+            <span className="credits">Photographs by Dononman</span>
           </div>
         </div>
       </div>

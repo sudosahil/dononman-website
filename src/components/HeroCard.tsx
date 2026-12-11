@@ -2,9 +2,9 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { MAIN_ACTION, STOCK } from "@/lib/site";
+import { MAIN_ACTION, PHOTO } from "@/lib/site";
 
-// The home hero Sahil liked on the earlier version: a photograph in a rounded card inset from the screen edges,
+// The home hero Sahil liked on the earlier version: Dononman's own photographs (three garments side by side) in a rounded card inset from the screen edges,
 // the nav laid over its top, the headline large and light on its dark lower half. As the page scrolls, the card
 // opens to the full screen and the photograph settles (Motion, spring-smoothed). The headline rises word by word
 // once on load. Reduced motion: the card at rest, no movement.
@@ -22,17 +22,19 @@ export function HeroCard() {
   return (
     <section ref={ref} className="hero hcard" data-enter aria-labelledby="hero-h">
       <motion.div className="hcard__frame" style={still ? undefined : { clipPath: inset }}>
-        <motion.img
-          className="hcard__img"
-          src={STOCK.lapel.src}
-          srcSet={`/stock/6766284-800.webp 800w, /stock/6766284-1200.webp 1200w, ${STOCK.lapel.src} 1800w`}
-          sizes="100vw"
-          alt={STOCK.lapel.alt}
-          width={STOCK.lapel.w}
-          height={STOCK.lapel.h}
-          fetchPriority="high"
-          style={still ? undefined : { scale }}
-        />
+        <motion.div className="hcard__trio" style={still ? undefined : { scale }}>
+          {[PHOTO.suitBlue, PHOTO.heroBlazer, PHOTO.jacketRed].map((ph, i) => (
+            <img
+              key={ph.src}
+              src={ph.src}
+              alt={ph.alt}
+              width={ph.w}
+              height={ph.h}
+              fetchPriority={i === 1 ? "high" : undefined}
+              style={{ objectPosition: ph.pos }}
+            />
+          ))}
+        </motion.div>
         <span className="hcard__shade" aria-hidden="true" />
       </motion.div>
       <div className="wrap hcard__wrap">

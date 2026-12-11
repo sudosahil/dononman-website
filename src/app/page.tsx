@@ -3,13 +3,13 @@ import { HeroCard } from "@/components/HeroCard";
 import { NavScroll } from "@/components/NavScroll";
 import { Rise, Uncover, ParallaxImg } from "@/components/MotionParts";
 import { Pic } from "@/components/Pic";
-import { GOOGLE_REVIEWS, MAIN_ACTION, PHOTO, REVIEWS, STOCK, TAILORING, type Photo } from "@/lib/site";
+import { GOOGLE_REVIEWS, MAIN_ACTION, PHOTO, REVIEWS, TAILORING, type Photo } from "@/lib/site";
 
 const STEPS: { title: string; text: string; photo: Photo }[] = [
-  { title: "Booking the home fitting", text: "Tell us your name, area and what you need by form, call or WhatsApp. We confirm a day and a time.", photo: STOCK.swatches },
-  { title: "Choose the fabric and be measured at home", text: "The tailor brings fabric samples to your home or office, takes your measurements and agrees the design with you.", photo: STOCK.sleeve },
-  { title: "Tailoring in our workshop", text: "Standard orders take 7 to 10 days. Express takes 3 days for select garments.", photo: PHOTO.blazerAngle },
-  { title: "Fitting and delivery at your door", text: "We bring the garment on the agreed date. If the fit needs adjusting, the alterations are free.", photo: STOCK.fitting },
+  { title: "Booking the home fitting", text: "Tell us your name, area and what you need by form, call or WhatsApp. We confirm a day and a time.", photo: PHOTO.swatchTable },
+  { title: "Choose the fabric and be measured at home", text: "The tailor brings fabric samples to your home or office, takes your measurements and agrees the design with you.", photo: PHOTO.measureTape },
+  { title: "Tailoring in our workshop", text: "Standard orders take 7 to 10 days. Express takes 3 days for select garments.", photo: PHOTO.tweedOpen },
+  { title: "Fitting and delivery at your door", text: "We bring the garment on the agreed date. If the fit needs adjusting, the alterations are free.", photo: PHOTO.jacketLinenFit },
 ];
 
 // Section compositions, each one different (after Henry Poole, Huntsman and Kiton, 11 Dec 2026):
@@ -43,7 +43,7 @@ export default function Home() {
           <div className="lux-grid">
             {TAILORING.map((t, i) => (
               <Uncover className="lux-tile" key={t.key} delay={i * 0.08}>
-                <a className="lux-tile__link" href={`/tailoring/#${t.key === "occasion" ? "occasionwear" : `${t.key}s`}`}>
+                <a className="lux-tile__link" href={`/tailoring/#${t.key}s`}>
                   <span className="lux-tile__img"><Pic photo={t.photo} sizes="(max-width: 1023px) 50vw, 20vw" /></span>
                   <span className="lux-tile__cap"><span>{t.name}</span><span>{t.from}</span></span>
                 </a>
@@ -69,7 +69,7 @@ export default function Home() {
 
         {/* 4. the band: one photograph across the screen, the words centred on its dark part */}
         <section className="section lux-band" id="visit" aria-labelledby="visit-h">
-          <ParallaxImg className="lux-band__media" src={STOCK.measuring.src} srcSet={`/stock/6766375-800.webp 800w, /stock/6766375-1200.webp 1200w, ${STOCK.measuring.src} 1800w`} sizes="100vw" alt="" loading="lazy" />
+          <ParallaxImg className="lux-band__media" src={PHOTO.swatchTable.src} srcSet={`/photos/swatch-table-800.webp 800w, ${PHOTO.swatchTable.src} 1200w`} sizes="100vw" alt="" loading="lazy" />
           <div className="wrap lux-band__text">
             <h2 id="visit-h">The tailor comes to your door</h2>
             <a className="lux-btn" href="/how-it-works/">See how it works</a>
