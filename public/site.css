@@ -462,7 +462,7 @@ main > .lux-bento { padding-block: clamp(80px, 12vh, 140px); }
 .hcard__frame { clip-path: inset(72px 16px 16px 16px); }
 @media (max-width: 639px) { .hcard__frame { clip-path: inset(68px 8px 8px 8px); } }
 .hero__media img, .frame__img, .lux-tile__img img, .mo-pc__visual img, .lux-half__img img, .develop img {
-  object-fit: contain !important; object-position: 50% 50% !important; background: var(--p-surface);
+  object-fit: contain !important; background: var(--p-surface);
 }
 .hero__media, .frame--photo, .lux-tile__img, .mo-pc__visual, .mo-pc__visuals { background: var(--p-surface); }
 .lux-collection .lux-tile__img, .lux-collection .lux-tile__img img { background: #1b1c21; }
@@ -480,4 +480,29 @@ main > .lux-bento { padding-block: clamp(80px, 12vh, 140px); }
 @media (max-width: 639px) { .bento { columns: 2; } }
 /* the hero card: the three garments whole, on black */
 .hcard__trio { background: #0f1014; }
-.hcard__trio img { object-fit: contain !important; object-position: 50% 50%; background: #0f1014; }
+.hcard__trio img { background: #0f1014; }
+
+/* ================================================================ filled frames that keep the people whole
+   (Sahil, 11 Dec 2026): every frame is filled, never letterboxed, and shaped 3:4 like the gallery's photographs,
+   so a filled frame still shows each person from head to foot. Rectangles, no rounded corners. */
+.hero__media img, .frame__img, .lux-tile__img img, .mo-pc__visual img, .lux-half__img img, .develop img, .hcard__trio img, .bento__cell img {
+  object-fit: cover !important; background: none !important;
+}
+.lux-tile__img { aspect-ratio: 3 / 4 !important; }
+/* the photo grid: one even row of 3:4 cells (two rows of five on a desktop where there are more) */
+.bento { display: grid !important; columns: auto !important; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; grid-auto-rows: auto; }
+.bento__cell, .bento__cell--big { margin: 0 !important; aspect-ratio: 3 / 4; grid-column: auto !important; grid-row: auto !important; }
+.bento__cell .uncover { height: 100% !important; }
+.bento__cell img { height: 100% !important; }
+@media (max-width: 1023px) { .bento { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bento__cell:last-child { grid-column: 1 / -1 !important; aspect-ratio: 3 / 2; } }
+/* split sections: the photograph's frame is 3:4, not square, so no one is cut at the head or feet */
+.frame--square { aspect-ratio: 3 / 4 !important; max-height: 760px; }
+.frame--square .frame__img {  }
+/* inner-page heroes: a 3:4 frame beside the words */
+main > section.hero.hero--split:not(.hcard) .hero__media { aspect-ratio: 3 / 4; min-height: 0 !important; max-height: calc(100svh - var(--nav) - 96px); height: auto !important; justify-self: end; width: 100%; }
+/* the hero card: each third shows its person whole, centred */
+.hcard__trio img {  }
+/* the price panel and the steps: filled, centred on the garment */
+.lux-half__img img {  max-height: none; }
+.lux-navy.is-live .mo-pc__visuals { aspect-ratio: 3 / 4 !important; }

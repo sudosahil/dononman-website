@@ -39,15 +39,15 @@ export const PHOTO = {
   tweedOpen: { src: "/photos/blazer-navy-tweed-lining-open.webp", alt: "A navy herringbone tweed jacket opened to show its lining and inside pocket", w: 899, h: 1599, pos: "50% 40%" },
   tweedLabel: { src: "/photos/blazer-navy-tweed-lining-label.webp", alt: "The inside of a navy tweed jacket with a Dononman label in the lining", w: 899, h: 1599, pos: "50% 55%" },
   liningLabel: { src: "/photos/lining-label-closeup.webp", alt: "A gold paisley jacket lining with the Dononman label", w: 1200, h: 1600, pos: "50% 45%" },
-  suitBlue: { src: "/photos/suit-blue.webp", alt: "A royal blue two-piece suit made by Dononman, worn by a client at a fitting in a hotel room", w: 1200, h: 1600, pos: "50% 30%" },
-  suitBlueSide: { src: "/photos/suit-blue-side.webp", alt: "The blue suit from the side, showing the line of the jacket and trousers", w: 1200, h: 1600, pos: "50% 30%" },
+  suitBlue: { src: "/photos/suit-blue.webp", alt: "A royal blue two-piece suit made by Dononman, worn by a client at a fitting in a hotel room", w: 1200, h: 1600, pos: "50% 25%" },
+  suitBlueSide: { src: "/photos/suit-blue-side.webp", alt: "The blue suit from the side, showing the line of the jacket and trousers", w: 1200, h: 1600, pos: "50% 25%" },
   suitNavyFit: { src: "/photos/suit-navy-fit.webp", alt: "A navy suit at its trial fitting, the jacket basted with white thread", w: 1200, h: 1600, pos: "50% 25%" },
-  suitGrey: { src: "/photos/suit-grey-light.webp", alt: "A light grey two-piece suit worn at a fitting", w: 1200, h: 1600, pos: "50% 30%" },
-  jacketCheck: { src: "/photos/jacket-check.webp", alt: "A grey and rust check sport jacket at a fitting", w: 1200, h: 1600, pos: "50% 30%" },
-  jacketRed: { src: "/photos/jacket-red.webp", alt: "A rust red wool jacket over a white shirt", w: 1200, h: 1600, pos: "50% 30%" },
-  jacketCharcoal: { src: "/photos/jacket-charcoal.webp", alt: "A charcoal tweed blazer with a red pocket square over a patterned shirt", w: 899, h: 1599, pos: "50% 35%" },
-  waistcoatNavy: { src: "/photos/waistcoat-navy.webp", alt: "A navy pinstripe waistcoat at its trial fitting", w: 750, h: 1600, pos: "50% 30%" },
-  shirtWhite: { src: "/photos/shirt-white.webp", alt: "A white made-to-measure shirt worn with navy trousers", w: 1200, h: 1600, pos: "50% 30%" },
+  suitGrey: { src: "/photos/suit-grey-light.webp", alt: "A light grey two-piece suit worn at a fitting", w: 1200, h: 1600, pos: "50% 25%" },
+  jacketCheck: { src: "/photos/jacket-check.webp", alt: "A grey and rust check sport jacket at a fitting", w: 1200, h: 1600, pos: "50% 20%" },
+  jacketRed: { src: "/photos/jacket-red.webp", alt: "A rust red wool jacket over a white shirt", w: 1200, h: 1600, pos: "50% 15%" },
+  jacketCharcoal: { src: "/photos/jacket-charcoal.webp", alt: "A charcoal tweed blazer with a red pocket square over a patterned shirt", w: 899, h: 1599, pos: "50% 20%" },
+  waistcoatNavy: { src: "/photos/waistcoat-navy.webp", alt: "A navy pinstripe waistcoat at its trial fitting", w: 750, h: 1600, pos: "50% 2%" },
+  shirtWhite: { src: "/photos/shirt-white.webp", alt: "A white made-to-measure shirt worn with navy trousers", w: 1200, h: 1600, pos: "50% 20%" },
 } satisfies Record<string, Photo>;
 
 
