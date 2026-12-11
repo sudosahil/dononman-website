@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BentoSection } from "@/components/Bento";
 import { Hero, Nav, SplitSection } from "@/components/kit";
 import { AREAS, PENDING, PHOTO } from "@/lib/site";
 
@@ -20,6 +21,7 @@ export default function AboutPage() {
             <h2 id="intro-h">A tailor comes to you with fabric samples. The garment is cut and stitched in our own workshop, and brought back to your door.</h2>
           </div>
         </section>
+        <BentoSection id="work" title="From our workshop" line="Every jacket is cut and stitched by our own tailors and carries the Dononman label." photos={[PHOTO.heroBlazer, PHOTO.blazerBeige, PHOTO.tweedOpen, PHOTO.liningLabel, PHOTO.suitNavyFit]} ground="sand" />
         <SplitSection id="what" title="What Dononman makes" photo={PHOTO.tweedOpen}>
           <p>Suits, tuxedos, blazers, shirts, trousers, waistcoats, Nehru jackets, and Jodhpuri and Prince suits, for clients in {AREAS}.</p>
           {/* Placeholder: the founder story and the team appear here once Dononman sends them (question 8). */}

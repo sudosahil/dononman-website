@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BentoSection } from "@/components/Bento";
 import { Hero, Nav, SplitSection } from "@/components/kit";
 import { CONSTRUCTION, PHOTO } from "@/lib/site";
 
@@ -23,6 +24,7 @@ export default function FabricsCraftPage() {
             ))}
           </ul>
         </SplitSection>
+        <BentoSection id="details" title="The details inside every jacket" line="Linings, pockets and the Dononman label, finished in our own workshop." photos={[PHOTO.liningLabel, PHOTO.tweedLabel, PHOTO.tweedOpen, PHOTO.blazerSide, PHOTO.jacketCharcoal]} ground="sand" />
         <SplitSection id="fabric" title="Fabric, priced by the metre" photo={PHOTO.tweedLabel} ground="surface">
           <p>Fabric is added to the stitching charge. Bring your own or choose ours at the visit.</p>
           <ul className="rows">

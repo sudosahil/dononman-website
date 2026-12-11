@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BentoSection } from "@/components/Bento";
 import { Hero, Nav } from "@/components/kit";
 import { GOOGLE_REVIEWS, PHOTO, REVIEWS } from "@/lib/site";
 
@@ -24,6 +25,7 @@ export default function ClientStoriesPage() {
             </div>
           </div>
         </section>
+        <BentoSection id="made" title="Garments made for our clients" line="Suits and jackets cut to measure and fitted at our clients' doors." photos={[PHOTO.suitBlue, PHOTO.jacketRed, PHOTO.jacketCheck, PHOTO.suitGrey, PHOTO.jacketCharcoal]} />
       </main>
     </>
   );

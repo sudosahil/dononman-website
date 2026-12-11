@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BentoSection } from "@/components/Bento";
 import { Hero, Nav, MArrow } from "@/components/kit";
 import { Pic } from "@/components/Pic";
 import { CONSTRUCTION, MAIN_ACTION, PHOTO, RATES, VISIT_CHARGE } from "@/lib/site";
@@ -29,6 +30,7 @@ export default function PricingPage() {
             <div className="frame frame--photo frame--square span-6 start-7"><Pic className="frame__img" photo={PHOTO.tweedOpen} /></div>
           </div>
         </section>
+        <BentoSection id="garments" title="What the rate card makes" line="Suits, blazers, waistcoats and shirts, each cut to your measurements." photos={[PHOTO.suitGrey, PHOTO.blazerBeige, PHOTO.jacketCharcoal, PHOTO.waistcoatNavy, PHOTO.shirtWhite]} ground="sand" />
         <section className="section" id="rates" aria-labelledby="rates-h">
           <div className="wrap grid grid--top">
             <div className="span-6">

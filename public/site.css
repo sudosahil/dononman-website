@@ -437,3 +437,19 @@ main > section.hero.hcard > .hcard__wrap { flex: 1 0 auto; height: auto; padding
 /* the price panel shows the whole photograph on the sand ground, never a crop of a corner */
 .lux-half__img { background: var(--p-surface); display: grid; place-items: center; }
 .lux-half__img img { object-fit: contain !important; width: 100%; height: 100%; max-height: 100svh; }
+
+/* ---------------------------------------------------------------- the photo grid (bento): no empty space */
+.bento { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(220px, 22vw, 340px); gap: 12px; }
+.bento__cell { margin: 0; overflow: hidden; border-radius: 4px; background: var(--p-surface); }
+.bento__cell--big { grid-column: span 2; grid-row: span 2; border-radius: 999px 999px 4px 4px; }
+.bento__cell:not(.bento__cell--big):nth-child(2), .bento__cell:not(.bento__cell--big):nth-child(3) { border-radius: 160px 160px 4px 4px; }
+.bento__cell .uncover { width: 100%; height: 100%; }
+.bento__cell img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; transition: transform 1.2s var(--ease-out); }
+.bento__cell:hover img { transform: scale(1.04); }
+@media (max-width: 1023px) {
+  .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: clamp(200px, 48vw, 360px); }
+  .bento__cell--big { grid-column: span 2; grid-row: span 2; border-radius: 280px 280px 4px 4px; }
+}
+main > .lux-bento { padding-block: clamp(80px, 12vh, 140px); }
+.lux-bento--sand { background: var(--p-surface); }
+.lux-bento--sand .bento__cell { background: var(--p-bg); }

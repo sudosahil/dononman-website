@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BentoSection } from "@/components/Bento";
 import { Hero, Nav } from "@/components/kit";
 import { Pic } from "@/components/Pic";
 import { BookingForm } from "@/components/BookingForm";
@@ -30,6 +31,7 @@ export default function BookPage() {
             <div className="frame frame--photo frame--fill span-6 start-7"><Pic className="frame__img" photo={PHOTO.suitBlue} sizes="(max-width: 1023px) 100vw, 50vw" /></div>
           </div>
         </section>
+        <BentoSection id="made" title="What we make at your door" line="Suits, blazers, waistcoats and shirts, measured at your home or office." photos={[PHOTO.suitGrey, PHOTO.blazerAngle, PHOTO.jacketRed, PHOTO.waistcoatNavy, PHOTO.shirtWhite]} ground="sand" />
       </main>
     </>
   );

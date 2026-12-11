@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BentoSection } from "@/components/Bento";
 import { Hero, Nav } from "@/components/kit";
 import { Reveal } from "@/components/Reveal";
 import { Pic } from "@/components/Pic";
@@ -40,6 +41,7 @@ export default function TailoringPage() {
             <p><b>Also made to measure:</b> two-piece tuxedos from ₹9,999, three-piece tuxedos from ₹18,000, Jodhpuri and Prince suits from ₹9,000, and Nehru jackets from ₹4,000.</p>
           </div>
         </section>
+        <BentoSection id="details" title="The details we finish by hand" line="Linings, labels and pockets on the jackets we make." photos={[PHOTO.tweedOpen, PHOTO.liningLabel, PHOTO.tweedLabel, PHOTO.heroBlazer, PHOTO.blazerBeige]} />
       </main>
       <Reveal />
     </>

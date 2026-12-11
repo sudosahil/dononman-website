@@ -2,6 +2,7 @@ import { Nav, MArrow } from "@/components/kit";
 import { HeroCard } from "@/components/HeroCard";
 import { Rise, Uncover } from "@/components/MotionParts";
 import { Pic } from "@/components/Pic";
+import { Bento } from "@/components/Bento";
 import { GOOGLE_REVIEWS, MAIN_ACTION, PHOTO, REVIEWS, TAILORING, type Photo } from "@/lib/site";
 
 const STEPS: { title: string; text: string; photo: Photo }[] = [
@@ -58,11 +59,7 @@ export default function Home() {
               <div><h2 id="work-h">Cut and stitched by our own tailors</h2></div>
               <p>Every jacket is made in the Dononman workshop and carries our label inside. Choose how it is built, from Classic to a fully handmade jacket, then the cloth.</p>
             </div>
-            <div className="lux-arch-row">
-              <Uncover as="figure" className="lux-arch lux-arch--wide"><Pic photo={PHOTO.tweedOpen} sizes="(max-width: 1023px) 100vw, 50vw" /></Uncover>
-              <Uncover as="figure" className="lux-arch" delay={0.12}><Pic photo={PHOTO.tweedLabel} sizes="(max-width: 1023px) 50vw, 25vw" /></Uncover>
-              <Uncover as="figure" className="lux-arch" delay={0.24}><Pic photo={PHOTO.blazerAngle} sizes="(max-width: 1023px) 50vw, 25vw" /></Uncover>
-            </div>
+            <Bento photos={[PHOTO.tweedOpen, PHOTO.tweedLabel, PHOTO.liningLabel, PHOTO.blazerSide, PHOTO.waistcoatNavy]} />
           </div>
         </section>
 
