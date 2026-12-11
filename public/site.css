@@ -364,3 +364,24 @@ h2 { font-size: var(--t-h2); line-height: 1.02; }
 /* tailoring page: the garments also made, as one line */
 .lux-also { padding-block: var(--s-7); color: #f5f2eb; }
 .lux-also p { font-size: 18px; max-width: 70ch; }
+
+/* Playfair Display: tighter tracking and line height at display sizes */
+h1, h2, h3 { letter-spacing: -0.015em; }
+.hcard h1 { letter-spacing: -0.025em; line-height: 0.98; font-weight: 700; }
+.lux-statement h2 { letter-spacing: -0.02em; line-height: 1.1; font-weight: 600; }
+.lux-band h2 { font-weight: 700; letter-spacing: -0.025em; line-height: 1; }
+
+/* visual fixes (11 Dec 2026) */
+/* Playfair's old-style figures read as "₹7oo": lining figures everywhere */
+html { font-variant-numeric: lining-nums; }
+h1, h2, h3, .lux-facts b, .lux-steps__n, blockquote { font-variant-numeric: lining-nums proportional-nums; }
+/* the footer grows with the larger close, so the button never lies on the links */
+footer.closing { height: auto !important; min-height: 100svh; padding-block: clamp(96px, 12vh, 140px) 48px !important; }
+footer.closing > .wrap { height: auto !important; display: grid; grid-template-rows: auto auto; row-gap: clamp(72px, 10vh, 120px); }
+/* collection captions: the name on its line, the price under it */
+.lux-tile__cap { flex-direction: column; align-items: flex-start; gap: 6px; }
+.lux-tile__cap span:last-child { padding-top: 0; opacity: 0.85; }
+/* the band photograph sits a little left of centre */
+.lux-band__media img { object-position: 40% 45%; }
+/* inner-page heroes: long titles stay within three or four lines */
+.hero--split:not(.hcard) h1 { font-size: clamp(40px, 4.4vw, 66px); line-height: 1.04; letter-spacing: -0.02em; }

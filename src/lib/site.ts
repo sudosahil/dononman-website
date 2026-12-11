@@ -51,7 +51,7 @@ export const PHOTO = {
   shirtWhite: { src: "/photos/shirt-white.webp", alt: "A white made-to-measure shirt worn with navy trousers", w: 888, h: 1088, pos: "50% 30%" },
   shirtBack: { src: "/photos/shirt-back.webp", alt: "The back of a white made-to-measure shirt, checked for fit", w: 1020, h: 1312, pos: "50% 30%" },
   measureTape: { src: "/photos/measure-tape.webp", alt: "A Dononman tailor with a tape measure beside a client in a basted jacket", w: 750, h: 1088, pos: "50% 30%" },
-  swatchTable: { src: "/photos/swatch-table.webp", alt: "Fabric swatch books and samples laid out on a table at a home fitting", w: 1200, h: 576, pos: "50% 50%" },
+  swatchTable: { src: "/photos/swatch-table.webp", alt: "Fabric swatch books and samples laid out on a table at a home fitting", w: 832, h: 600, pos: "50% 50%" },
 } satisfies Record<string, Photo>;
 
 

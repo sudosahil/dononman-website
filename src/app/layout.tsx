@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Instrument_Sans } from "next/font/google";
+import { Playfair_Display, Instrument_Sans } from "next/font/google";
 import { Footer } from "@/components/kit";
 import { KitScripts } from "@/components/KitScripts";
 import { Track } from "@/components/Track";
@@ -7,8 +7,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
 // The dealt pairing (start.mjs brand, instrument-serif), self-hosted by next/font as brief 4.3 asks.
-// Bold display face (Sahil, 11 Dec 2026: "make the site look bold"): Bodoni Moda, a high-contrast fashion serif.
-const display = Bodoni_Moda({ subsets: ["latin"], variable: "--nf-display", display: "swap", axes: ["opsz"], style: ["normal", "italic"], adjustFontFallback: false });
+// Bold display face (Sahil, 11 Dec 2026): Playfair Display, a high-contrast serif that holds its shape at 600 to 700.
+const display = Playfair_Display({ subsets: ["latin"], variable: "--nf-display", display: "swap", style: ["normal", "italic"], adjustFontFallback: false });
 const text = Instrument_Sans({ subsets: ["latin"], variable: "--nf-text", display: "swap", axes: ["wdth"], adjustFontFallback: false });
 
 const TITLE = "Dononman: custom suit tailoring at your door in Mumbai";
@@ -62,7 +62,7 @@ const ROOT = `:root {
   --p-accent: #0d204b; --p-accent-ink: #f5f2eb; --p-action: #0d204b; --p-action-ink: #f5f2eb;
   --p-inv-bg: #14161d; --p-inv-surface: #212229; --p-inv-ink: #f5f2eb; --p-inv-muted: #969695;
   --p-inv-accent: #f5f2eb; --p-inv-accent-ink: #14161d; --p-inv-action: #f5f2eb; --p-inv-action-ink: #14161d;
-  --font-display: var(--nf-display), "Bodoni Moda", Georgia, serif;
+  --font-display: var(--nf-display), "Playfair Display", Georgia, serif;
   --font-text: var(--nf-text), "Instrument Sans", system-ui, sans-serif;
   --display-weight: 600;
   --display-tracking: -0.012em;
