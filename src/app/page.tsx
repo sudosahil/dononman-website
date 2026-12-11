@@ -1,15 +1,14 @@
 import { Nav, MArrow } from "@/components/kit";
 import { HeroCard } from "@/components/HeroCard";
-import { NavScroll } from "@/components/NavScroll";
-import { Rise, Uncover, ParallaxImg } from "@/components/MotionParts";
+import { Rise, Uncover } from "@/components/MotionParts";
 import { Pic } from "@/components/Pic";
 import { GOOGLE_REVIEWS, MAIN_ACTION, PHOTO, REVIEWS, TAILORING, type Photo } from "@/lib/site";
 
 const STEPS: { title: string; text: string; photo: Photo }[] = [
-  { title: "Booking the home fitting", text: "Tell us your name, area and what you need by form, call or WhatsApp. We confirm a day and a time.", photo: PHOTO.swatchTable },
-  { title: "Choose the fabric and be measured at home", text: "The tailor brings fabric samples to your home or office, takes your measurements and agrees the design with you.", photo: PHOTO.measureTape },
-  { title: "Tailoring in our workshop", text: "Standard orders take 7 to 10 days. Express takes 3 days for select garments.", photo: PHOTO.tweedOpen },
-  { title: "Fitting and delivery at your door", text: "We bring the garment on the agreed date. If the fit needs adjusting, the alterations are free.", photo: PHOTO.jacketLinenFit },
+  { title: "Booking the home fitting", text: "Tell us your name, area and what you need by form, call or WhatsApp. We confirm a day and a time.", photo: PHOTO.jacketCheck },
+  { title: "Choose the fabric and be measured at home", text: "The tailor brings fabric samples to your home or office, takes your measurements and agrees the design with you.", photo: PHOTO.blazerSide },
+  { title: "Tailoring in our workshop", text: "Standard orders take 7 to 10 days. Express takes 3 days for select garments.", photo: PHOTO.liningLabel },
+  { title: "Fitting and delivery at your door", text: "We bring the garment on the agreed date. If the fit needs adjusting, the alterations are free.", photo: PHOTO.suitNavyFit },
 ];
 
 // Section compositions, each one different (after Henry Poole, Huntsman and Kiton, 11 Dec 2026):
@@ -60,16 +59,15 @@ export default function Home() {
               <p>Every jacket is made in the Dononman workshop and carries our label inside. Choose how it is built, from Classic to a fully handmade jacket, then the cloth.</p>
             </div>
             <div className="lux-arch-row">
-              <Uncover as="figure" className="lux-arch lux-arch--wide"><Pic photo={PHOTO.liningLabel} sizes="(max-width: 1023px) 100vw, 50vw" /></Uncover>
-              <Uncover as="figure" className="lux-arch" delay={0.12}><Pic photo={PHOTO.tweedOpen} sizes="(max-width: 1023px) 50vw, 25vw" /></Uncover>
-              <Uncover as="figure" className="lux-arch" delay={0.24}><Pic photo={PHOTO.tweedLabel} sizes="(max-width: 1023px) 50vw, 25vw" /></Uncover>
+              <Uncover as="figure" className="lux-arch lux-arch--wide"><Pic photo={PHOTO.tweedOpen} sizes="(max-width: 1023px) 100vw, 50vw" /></Uncover>
+              <Uncover as="figure" className="lux-arch" delay={0.12}><Pic photo={PHOTO.tweedLabel} sizes="(max-width: 1023px) 50vw, 25vw" /></Uncover>
+              <Uncover as="figure" className="lux-arch" delay={0.24}><Pic photo={PHOTO.blazerAngle} sizes="(max-width: 1023px) 50vw, 25vw" /></Uncover>
             </div>
           </div>
         </section>
 
         {/* 4. the band: one photograph across the screen, the words centred on its dark part */}
         <section className="section lux-band" id="visit" aria-labelledby="visit-h">
-          <ParallaxImg className="lux-band__media" src={PHOTO.swatchTable.src} srcSet={`/photos/swatch-table-800.webp 800w, ${PHOTO.swatchTable.src} 1200w`} sizes="100vw" alt="" loading="lazy" />
           <div className="wrap lux-band__text">
             <h2 id="visit-h">The tailor comes to your door</h2>
             <a className="lux-btn" href="/how-it-works/">See how it works</a>
@@ -131,7 +129,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-      <NavScroll />
     </>
   );
 }

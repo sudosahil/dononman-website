@@ -13,7 +13,9 @@ export function HeroCard() {
   const still = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
   const p = useSpring(useTransform(scrollYProgress, [0, 0.55], [0, 1], { clamp: true }), { stiffness: 140, damping: 30, mass: 0.4 });
-  const inset = useTransform(p, (v) => `inset(${(1 - v) * 16}px ${(1 - v) * 16}px ${(1 - v) * 16}px ${(1 - v) * 16}px round ${(1 - v) * 28}px)`);
+  // the card starts below the nav (nav height + 12px) and 16px in from the sides, and opens to the full section
+  const top = () => (typeof window !== "undefined" && window.innerWidth < 640 ? 68 : 72);
+  const inset = useTransform(p, (v) => `inset(${(1 - v) * top()}px ${(1 - v) * 16}px ${(1 - v) * 16}px ${(1 - v) * 16}px round ${(1 - v) * 24}px)`);
   const scale = useTransform(p, [0, 1], [1.08, 1]);
   const textY = useTransform(scrollYProgress, [0, 0.6], [0, -60]);
   const textO = useTransform(scrollYProgress, [0, 0.35], [1, 0]);
@@ -23,7 +25,7 @@ export function HeroCard() {
     <section ref={ref} className="hero hcard" data-enter aria-labelledby="hero-h">
       <motion.div className="hcard__frame" style={still ? undefined : { clipPath: inset }}>
         <motion.div className="hcard__trio" style={still ? undefined : { scale }}>
-          {[PHOTO.suitBlue, PHOTO.heroBlazer, PHOTO.jacketRed].map((ph, i) => (
+          {[PHOTO.suitBlue, PHOTO.heroBlazer, PHOTO.blazerBeige].map((ph, i) => (
             <img
               key={ph.src}
               src={ph.src}

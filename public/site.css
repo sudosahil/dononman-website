@@ -385,3 +385,55 @@ footer.closing > .wrap { height: auto !important; display: grid; grid-template-r
 .lux-band__media img { object-position: 40% 45%; }
 /* inner-page heroes: long titles stay within three or four lines */
 .hero--split:not(.hcard) h1 { font-size: clamp(40px, 4.4vw, 66px); line-height: 1.04; letter-spacing: -0.02em; }
+
+/* ================================================================ fit every screen (11 Dec 2026)
+   No section has a fixed height any more: each grows with what it holds, at every width and height, so nothing
+   lies over the next section. The pinned steps keep the height their moment gives them while it runs. */
+:root { --nav: 60px; }
+@media (max-width: 639px) { :root { --nav: 56px; } }
+main > section:not(.is-live), main > .section:not(.is-live) { height: auto !important; min-height: 0 !important; }
+main > section.section:not(.hcard):not(.hero):not([class*="lux-"]) { padding-block: clamp(72px, 10vh, 128px); }
+main > section.section:not(.hcard) > .wrap { height: auto !important; }
+footer.closing { min-height: 0 !important; }
+
+/* the nav: one thin solid bar on every page */
+header.nav { height: var(--nav); }
+header.nav .nav__link { font-size: 15px; }
+header.nav .nav__actions .btn { min-height: 40px; padding-inline: 18px; font-size: 14px; }
+.nav .logo-img img { height: 18px; }
+header.nav.nav--over { top: 0; background: var(--p-bg); border-bottom-color: var(--line); color: var(--ink); }
+
+/* inner-page heroes: below the nav, as tall as their content, at least most of a screen */
+main > section.hero.hero--split:not(.hcard) { height: auto !important; min-height: min(100svh, 920px) !important; padding: calc(var(--nav) + clamp(32px, 6vh, 64px)) 0 clamp(48px, 8vh, 80px); }
+main > section.hero.hero--split:not(.hcard) > .wrap { height: auto; }
+main > section.hero.hero--split:not(.hcard) .hero__grid { align-items: stretch; }
+main > section.hero.hero--split:not(.hcard) .hero__media { min-height: clamp(320px, 62vh, 720px); }
+
+/* the home hero card: starts below the nav, its words always inside it, type sized by width and height */
+main > section.hero.hcard { height: auto !important; min-height: max(100svh, 600px) !important; display: flex; flex-direction: column; }
+.hcard__frame { clip-path: inset(72px 16px 16px 16px round 24px); }
+main > section.hero.hcard > .hcard__wrap { flex: 1 0 auto; height: auto; padding-top: calc(var(--nav) + 12px + clamp(40px, 8vh, 96px)); padding-bottom: clamp(48px, 9vh, 104px); }
+.hcard h1 { font-size: clamp(40px, min(7.2vw, 11vh), 120px); }
+.hcard__lead { font-size: clamp(16px, min(1.4vw, 2.3vh), 21px); margin-top: clamp(16px, 3vh, 32px); }
+.hcard__btns { margin-top: clamp(20px, 4vh, 40px); }
+.hcard__btn { min-height: clamp(48px, 6.4vh, 60px); }
+@media (max-width: 639px) { .hcard__frame { clip-path: inset(68px 8px 8px 8px round 18px); } main > section.hero.hcard > .wrap { padding-inline: 12px; } }
+
+/* every photograph shows the whole garment: anchored at the top, never stretched */
+.lux-tile__img img, .lux-arch img, .frame__img, .hero__media img, .lux-half__img img, .mo-pc__visual img { object-position: 50% 18%; }
+.lux-half__img img { object-position: 50% 25%; }
+/* the steps' pictures are portrait garments: a portrait frame */
+.lux-navy.is-live .mo-pc__visuals { aspect-ratio: 4 / 5 !important; width: min(100%, calc((100svh - var(--nav) - 120px) * 0.8)) !important; max-height: none !important; justify-self: end; }
+.lux-navy .mo-pc__visual > img { object-fit: cover; }
+
+/* the band: bold type on black, no photograph */
+.lux-band { background: var(--ink-black); min-height: 0 !important; padding-block: clamp(96px, 16vh, 180px) !important; }
+.lux-band::after { display: none; }
+
+/* text never runs into the column beside it */
+.faq, .rows, .lux-half__text, .lux-head { min-width: 0; }
+.faq__item h3 { font-size: clamp(19px, 1.5vw, 22px); }
+
+/* the price panel shows the whole photograph on the sand ground, never a crop of a corner */
+.lux-half__img { background: var(--p-surface); display: grid; place-items: center; }
+.lux-half__img img { object-fit: contain !important; width: 100%; height: 100%; max-height: 100svh; }

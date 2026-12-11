@@ -56,9 +56,9 @@ export const PHOTO = {
 
 
 export const TAILORING = [
-  { key: "suit", name: "Suits", line: "Two-piece and three-piece suits made to your measurements.", from: "from ₹8,000", photo: PHOTO.suitBlue },
-  { key: "blazer", name: "Blazers", line: "Classic and high-end blazers, half-canvas or full-canvas on request.", from: "from ₹6,500", photo: PHOTO.jacketCharcoal },
-  { key: "jacket", name: "Sport jackets", line: "Tweed, linen and colour, cut like a blazer.", from: "from ₹6,500", photo: PHOTO.jacketRed },
+  { key: "suit", name: "Suits", line: "Two-piece and three-piece suits made to your measurements.", from: "from ₹8,000", photo: PHOTO.suitGrey },
+  { key: "blazer", name: "Blazers", line: "Classic and high-end blazers, half-canvas or full-canvas on request.", from: "from ₹6,500", photo: PHOTO.blazerAngle },
+  { key: "jacket", name: "Sport jackets", line: "Tweed, wool and colour, cut like a blazer.", from: "from ₹6,500", photo: PHOTO.jacketCharcoal },
   { key: "waistcoat", name: "Waistcoats", line: "Waistcoats and Nehru jackets.", from: "from ₹4,000", photo: PHOTO.waistcoatNavy },
   { key: "shirt", name: "Shirts", line: "Cut to your measurements from your own fabric or ours.", from: "from ₹1,250", photo: PHOTO.shirtWhite },
 ] as const;

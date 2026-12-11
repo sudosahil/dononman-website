@@ -15,7 +15,7 @@ export default function PricingPage() {
     <>
       <Nav current="/pricing/" />
       <main id="top">
-        <Hero title="Custom suit tailoring prices in Mumbai" lead="Your quotation is the stitching charge plus the fabric you choose. All prices are in rupees and include GST. The home visit costs ₹700, adjusted against your invoice." photo={PHOTO.jacketRed} secondary={{ href: "#rates", label: "See the rate card" }} />
+        <Hero title="Custom suit tailoring prices in Mumbai" lead="Your quotation is the stitching charge plus the fabric you choose. All prices are in rupees and include GST. The home visit costs ₹700, adjusted against your invoice." photo={PHOTO.jacketCharcoal} secondary={{ href: "#rates", label: "See the rate card" }} />
         <section className="section" id="tiers" aria-labelledby="tiers-h">
           <div className="wrap grid grid--top">
             <div className="span-6">

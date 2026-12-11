@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Hero, Nav, SplitSection } from "@/components/kit";
 import { JsonLd } from "@/components/JsonLd";
-import { Pic } from "@/components/Pic";
 import { Reveal } from "@/components/Reveal";
 import { AREAS, FAQ, PHOTO, STEPS } from "@/lib/site";
 
@@ -18,7 +17,7 @@ export default function HowItWorksPage() {
       <Nav current="/how-it-works/" />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
       <main id="top">
-        <Hero title="How custom tailoring at your door works" lead="Send your name, area and what you need. A tailor comes to your home or office with fabric samples, and the garment comes back to your door in 7 to 10 days." photo={PHOTO.measureTape} secondary={{ href: "/pricing/", label: "See the prices" }} />
+        <Hero title="How custom tailoring at your door works" lead="Send your name, area and what you need. A tailor comes to your home or office with fabric samples, and the garment comes back to your door in 7 to 10 days." photo={PHOTO.suitNavyFit} secondary={{ href: "/pricing/", label: "See the prices" }} />
         <section className="section lux-navy lux-steps" id="steps" aria-labelledby="steps-h">
           <div className="wrap">
             <h2 id="steps-h">A home fitting in 4 steps</h2>
@@ -34,7 +33,6 @@ export default function HowItWorksPage() {
           </div>
         </section>
         <section className="section lux-band" id="visit" aria-labelledby="band-h" data-reveal>
-          <Pic className="lux-band__img" photo={PHOTO.swatchTable} sizes="100vw" />
           <div className="wrap lux-band__text">
             <h2 id="band-h">No store visit. We come to you.</h2>
             <a className="lux-btn" href="/book/">Request a home fitting</a>
