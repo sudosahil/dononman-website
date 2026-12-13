@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { HeroFull } from "@/components/HeroFull";
-import { CatalogueSection } from "@/components/Catalogue";
 import { Nav, SplitSection } from "@/components/kit";
 import { CONSTRUCTION, PHOTO } from "@/lib/site";
 
@@ -16,8 +15,8 @@ export default function FabricsCraftPage() {
     <>
       <Nav current="/fabrics-craft/" />
       <main id="top">
-        <HeroFull title="Fabrics and craft" line="Choose how the jacket is built, then the cloth. Suiting from ₹1,200 a metre, or bring your own." photos={[PHOTO.tweedOpen, PHOTO.liningLabel, PHOTO.tweedLabel]} second={{ href: "/pricing/", label: "See the prices" }} />
-        <SplitSection id="construction" title="Four ways a jacket is built" photo={PHOTO.tweedOpen}>
+        <HeroFull title="Fabrics and craft" line="Choose how the jacket is built, then the cloth. Suiting from ₹1,200 a metre, or bring your own." photos={[PHOTO.craft]} second={{ href: "/pricing/", label: "See the prices" }} />
+        <SplitSection id="construction" title="Four ways a jacket is built" photo={PHOTO.greenBlazer}>
           <p>Prices are blazer stitching charges, including GST.</p>
           <ul className="rows">
             {CONSTRUCTION.map((t) => (
@@ -25,8 +24,7 @@ export default function FabricsCraftPage() {
             ))}
           </ul>
         </SplitSection>
-        <CatalogueSection label="The details inside every jacket" title="The details inside every jacket" rows={[{ kind: "wide", tiles: [{ title: "Finished in our own workshop", href: "/book/", cta: "Request a home fitting", photos: [PHOTO.tweedOpen, PHOTO.liningLabel, PHOTO.tweedLabel], line: "Linings, pockets and the Dononman label" }] }]} />
-        <SplitSection id="fabric" title="Fabric, priced by the metre" photo={PHOTO.tweedLabel} ground="surface">
+        <SplitSection id="fabric" title="Fabric, priced by the metre" photo={PHOTO.redJacket} ground="surface">
           <p>Fabric is added to the stitching charge. Bring your own or choose ours at the visit.</p>
           <ul className="rows">
             <li><span className="rows__name">Shirting</span><span className="rows__value">₹1,100 to ₹4,500 a metre</span></li>

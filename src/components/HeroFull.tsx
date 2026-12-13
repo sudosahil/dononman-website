@@ -5,14 +5,14 @@ import { motion, useReducedMotion } from "motion/react";
 import { MAIN_ACTION, PHOTO, type Photo } from "@/lib/site";
 
 // The home hero after Black Lapel (Sahil's pick, 11 Dec 2026): photographs edge to edge under a clear nav, the
-// words centred on them, one line with a fact, one outline pill button. Three of Dononman's garments side by
-// side, so no photograph is ever drawn larger than it is. It settles from a slight zoom once on load.
+// words centred on them, one line with a fact, one outline pill button. One restyled photograph of a Dononman
+// garment, or two side by side on inner pages. It settles from a slight zoom once on load.
 type Props = { title?: string; line?: string; photos?: Photo[]; cta?: { href: string; label: string } | null; second?: { href: string; label: string } };
 
 export function HeroFull({
   title = "Custom suits, tailored at your door",
   line = "Measured at your home or office in Mumbai. Delivered in 7 to 10 days.",
-  photos = [PHOTO.suitBlue, PHOTO.heroBlazer, PHOTO.jacketCharcoal],
+  photos = [PHOTO.hero],
   cta = { href: "/book/", label: MAIN_ACTION },
   second,
 }: Props) {
@@ -26,12 +26,13 @@ export function HeroFull({
     return () => window.removeEventListener("intro:done", go);
   }, []);
   const ease = [0.22, 1, 0.36, 1] as const;
-  const rise = (d: number) => (still ? {} : { initial: { opacity: 0, y: 24 }, animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }, transition: { duration: 0.9, delay: d, ease } });
+  // with reduced motion the words are shown at once (an empty prop set left them at the server-rendered opacity 0)
+  const rise = (d: number) => (still ? { initial: false as const, animate: { opacity: 1, y: 0 } } : { initial: { opacity: 0, y: 24 }, animate: ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }, transition: { duration: 0.9, delay: d, ease } });
   return (
-    <section className="hero hfull" data-enter aria-labelledby="hero-h">
+    <section className={`hero hfull hfull--${photos.length}`} data-enter aria-labelledby="hero-h">
       <motion.div className={`hfull__media hfull__media--${photos.length}`} aria-hidden="true" {...(still ? {} : { initial: { scale: 1.08 }, animate: ready ? { scale: 1 } : { scale: 1.08 }, transition: { duration: 2.2, ease } })}>
         {photos.map((ph, i) => (
-          <img key={ph.src} src={ph.src} alt="" width={ph.w} height={ph.h} fetchPriority={i === 1 ? "high" : undefined} style={{ objectPosition: ph.pos }} />
+          <img key={ph.src} src={ph.src} srcSet={`${ph.src.replace(/\.webp$/, "")}-800.webp 800w, ${ph.src.replace(/\.webp$/, "")}-1200.webp 1200w, ${ph.src} ${ph.w}w`} sizes={`${Math.round(100 / photos.length)}vw`} alt="" width={ph.w} height={ph.h} fetchPriority={i === 0 ? "high" : undefined} style={{ objectPosition: ph.pos }} />
         ))}
       </motion.div>
       <div className="wrap hfull__text">

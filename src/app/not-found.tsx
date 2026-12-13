@@ -9,7 +9,7 @@ export default function NotFound() {
     <>
       <Nav />
       <main id="top">
-        <Hero title="This page does not exist" lead="The link may be from our old website. Start from the home page, or request a home fitting." photo={PHOTO.heroBlazer} secondary={{ href: "/", label: "See the home page" }} />
+        <Hero title="This page does not exist" lead="The link may be from our old website. Start from the home page, or request a home fitting." photo={PHOTO.greenBlazer} secondary={{ href: "/", label: "See the home page" }} />
       </main>
     </>
   );

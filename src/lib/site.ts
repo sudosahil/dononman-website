@@ -28,35 +28,27 @@ export function sitePath(pathname: string): string {
 }
 
 // Every photo has smaller copies next to it: name-400.webp, name-800.webp, name-1200.webp (only those narrower than the original).
-export type Photo = { src: string; alt: string; w: number; h: number; pos?: string; standIn?: boolean };
+export type Photo = { src: string; alt: string; w: number; h: number; pos?: string; standIn?: boolean; restyled?: boolean };
 
-// Dononman's own photographs (see images/manifest.md)
+// Dononman's own garments, restyled with Nano Banana (Gemini) from the client's phone photographs on 13 Dec 2026:
+// the garment is kept, the setting, light and model are generated, and no client's face is shown.
+// Prompts and sources: updates/nano-banana-prompts.md. TODO(client): Dononman to approve these restyled photographs.
 export const PHOTO = {
-  heroBlazer: { src: "/photos/blazer-green-pinstripe-front.webp", alt: "A bottle-green pinstriped wool blazer on a tailor's mannequin, seen from the front", w: 899, h: 1599, pos: "50% 30%" },
-  blazerAngle: { src: "/photos/blazer-green-pinstripe-angle.webp", alt: "The same green pinstriped blazer turned to show the notch lapel and flap pockets", w: 899, h: 1599, pos: "50% 30%" },
-  blazerSide: { src: "/photos/blazer-green-pinstripe-side.webp", alt: "The green pinstriped blazer seen from the side, showing the sleeve buttons", w: 899, h: 1599, pos: "50% 35%" },
-  blazerBeige: { src: "/photos/blazer-beige-front.webp", alt: "A beige textured blazer on a mannequin", w: 1200, h: 1600, pos: "50% 35%" },
-  tweedOpen: { src: "/photos/blazer-navy-tweed-lining-open.webp", alt: "A navy herringbone tweed jacket opened to show its lining and inside pocket", w: 899, h: 1599, pos: "50% 40%" },
-  tweedLabel: { src: "/photos/blazer-navy-tweed-lining-label.webp", alt: "The inside of a navy tweed jacket with a Dononman label in the lining", w: 899, h: 1599, pos: "50% 55%" },
-  liningLabel: { src: "/photos/lining-label-closeup.webp", alt: "A gold paisley jacket lining with the Dononman label", w: 1200, h: 1600, pos: "50% 45%" },
-  suitBlue: { src: "/photos/suit-blue.webp", alt: "A royal blue two-piece suit made by Dononman, worn by a client at a fitting in a hotel room", w: 1200, h: 1600, pos: "50% 25%" },
-  suitBlueSide: { src: "/photos/suit-blue-side.webp", alt: "The blue suit from the side, showing the line of the jacket and trousers", w: 1200, h: 1600, pos: "50% 25%" },
-  suitNavyFit: { src: "/photos/suit-navy-fit.webp", alt: "A navy suit at its trial fitting, the jacket basted with white thread", w: 1200, h: 1600, pos: "50% 25%" },
-  suitGrey: { src: "/photos/suit-grey-light.webp", alt: "A light grey two-piece suit worn at a fitting", w: 1200, h: 1600, pos: "50% 25%" },
-  jacketCheck: { src: "/photos/jacket-check.webp", alt: "A grey and rust check sport jacket at a fitting", w: 1200, h: 1600, pos: "50% 20%" },
-  jacketRed: { src: "/photos/jacket-red.webp", alt: "A rust red wool jacket over a white shirt", w: 1200, h: 1600, pos: "50% 15%" },
-  jacketCharcoal: { src: "/photos/jacket-charcoal.webp", alt: "A charcoal tweed blazer with a red pocket square over a patterned shirt", w: 899, h: 1599, pos: "50% 20%" },
-  waistcoatNavy: { src: "/photos/waistcoat-navy.webp", alt: "A navy pinstripe waistcoat at its trial fitting", w: 750, h: 1600, pos: "50% 2%" },
-  shirtWhite: { src: "/photos/shirt-white.webp", alt: "A white made-to-measure shirt worn with navy trousers", w: 1200, h: 1600, pos: "50% 20%" },
+  hero: { src: "/photos/hero-blue-suit.webp", alt: "A royal blue two-piece suit by Dononman, worn with a white shirt by a tall window", w: 2400, h: 1350, pos: "72% 50%", restyled: true },
+  greySuit: { src: "/photos/tile-grey-suit.webp", alt: "A light grey two-piece suit by Dononman, worn with a pale blue shirt and brown suede loafers", w: 1500, h: 2000, pos: "50% 30%", restyled: true },
+  greenBlazer: { src: "/photos/tile-green-blazer.webp", alt: "A bottle-green chalk-stripe blazer by Dononman over a cream knit polo", w: 1500, h: 2000, pos: "50% 30%", restyled: true },
+  redJacket: { src: "/photos/tile-red-jacket.webp", alt: "A rust red wool sport jacket by Dononman with a white shirt and charcoal trousers", w: 1500, h: 2000, pos: "50% 30%", restyled: true },
+  fitting: { src: "/photos/fitting-navy.webp", alt: "A tailor pins the sleeve of a navy jacket at its trial fitting, the white basting thread still in the cloth", w: 1500, h: 2000, pos: "50% 40%", restyled: true },
+  craft: { src: "/photos/craft-lining.webp", alt: "A navy tweed jacket laid open on a cutting table to show its lining and the Dononman label, beside shears, chalk and a tape measure", w: 2400, h: 1350, pos: "60% 50%", restyled: true },
 } satisfies Record<string, Photo>;
 
 
 export const TAILORING = [
-  { key: "suit", name: "Suits", line: "Two-piece and three-piece suits made to your measurements.", from: "from ₹8,000", photo: PHOTO.suitGrey },
-  { key: "blazer", name: "Blazers", line: "Classic and high-end blazers, half-canvas or full-canvas on request.", from: "from ₹6,500", photo: PHOTO.blazerAngle },
-  { key: "jacket", name: "Sport jackets", line: "Tweed, wool and colour, cut like a blazer.", from: "from ₹6,500", photo: PHOTO.jacketCharcoal },
-  { key: "waistcoat", name: "Waistcoats", line: "Waistcoats and Nehru jackets.", from: "from ₹4,000", photo: PHOTO.waistcoatNavy },
-  { key: "shirt", name: "Shirts", line: "Cut to your measurements from your own fabric or ours.", from: "from ₹1,250", photo: PHOTO.shirtWhite },
+  { key: "suit", name: "Suits", line: "Two-piece and three-piece suits made to your measurements.", from: "from ₹8,000" },
+  { key: "blazer", name: "Blazers", line: "Classic and high-end blazers, half-canvas or full-canvas on request.", from: "from ₹6,500" },
+  { key: "jacket", name: "Sport jackets", line: "Tweed, wool and colour, cut like a blazer.", from: "from ₹6,500" },
+  { key: "waistcoat", name: "Waistcoats", line: "Waistcoats and Nehru jackets.", from: "from ₹4,000" },
+  { key: "shirt", name: "Shirts", line: "Cut to your measurements from your own fabric or ours.", from: "from ₹1,250" },
 ] as const;
 
 export const STEPS = [

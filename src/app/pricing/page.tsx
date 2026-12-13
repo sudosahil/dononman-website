@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { HeroFull } from "@/components/HeroFull";
-import { CatalogueSection } from "@/components/Catalogue";
 import { Nav, MArrow } from "@/components/kit";
 import { Pic } from "@/components/Pic";
 import { CONSTRUCTION, MAIN_ACTION, PHOTO, RATES, VISIT_CHARGE } from "@/lib/site";
@@ -17,7 +16,7 @@ export default function PricingPage() {
     <>
       <Nav current="/pricing/" />
       <main id="top">
-        <HeroFull title="Custom suit tailoring prices" line="Shirts from ₹1,250, suits from ₹8,000, prices with GST. The home visit costs ₹700, adjusted against your invoice." photos={[PHOTO.suitGrey, PHOTO.blazerBeige, PHOTO.jacketCharcoal]} second={{ href: "#rates", label: "See the rate card" }} />
+        <HeroFull title="Custom suit tailoring prices" line="Shirts from ₹1,250, suits from ₹8,000, prices with GST. The home visit costs ₹700, adjusted against your invoice." photos={[PHOTO.greySuit, PHOTO.greenBlazer]} second={{ href: "#rates", label: "See the rate card" }} />
         <section className="section" id="tiers" aria-labelledby="tiers-h">
           <div className="wrap grid grid--top">
             <div className="span-6">
@@ -28,10 +27,9 @@ export default function PricingPage() {
                 {CONSTRUCTION.slice(2).map((t) => <li key={t.name}><span className="rows__name">{t.name}<small>{t.line}</small></span><span className="rows__value">{t.price}</span></li>)}
               </ul>
             </div>
-            <div className="frame frame--photo frame--square span-6 start-7"><Pic className="frame__img" photo={PHOTO.tweedOpen} /></div>
+            <div className="frame frame--photo frame--square span-6 start-7"><Pic className="frame__img" photo={PHOTO.craft} /></div>
           </div>
         </section>
-        <CatalogueSection label="What the rate card makes" rows={[{ kind: "four", tiles: [{ title: "Suits", href: "/tailoring/#suits", cta: "From ₹8,000", photos: [PHOTO.suitGrey] }, { title: "Blazers", href: "/tailoring/#blazers", cta: "From ₹6,500", photos: [PHOTO.blazerBeige] }, { title: "Waistcoats", href: "/tailoring/#waistcoats", cta: "From ₹4,000", photos: [PHOTO.waistcoatNavy] }, { title: "Shirts", href: "/tailoring/#shirts", cta: "From ₹1,250", photos: [PHOTO.shirtWhite] }] }]} />
         <section className="section" id="rates" aria-labelledby="rates-h">
           <div className="wrap grid grid--top">
             <div className="span-6">
@@ -55,7 +53,7 @@ export default function PricingPage() {
           </div>
         </section>
         <section className="section lux-half" id="fabric" aria-labelledby="fabric-h">
-          <figure className="lux-half__img"><Pic photo={PHOTO.liningLabel} sizes="(max-width: 1023px) 100vw, 50vw" /></figure>
+          <figure className="lux-half__img"><Pic photo={PHOTO.redJacket} sizes="(max-width: 1023px) 100vw, 50vw" /></figure>
           <div className="lux-half__text">
             <h2 id="fabric-h">Fabric and the home visit</h2>
             <p>The stitching charge is not the price of a finished garment. Add the fabric you choose.</p>

@@ -21,7 +21,7 @@ export function Pic({ photo, sizes, priority, className, lazy = !priority }: Pro
       loading={lazy ? "lazy" : undefined}
       fetchPriority={priority ? "high" : undefined}
       decoding="async"
-      data-source={photo.standIn ? "library" : "client"}
+      data-source={photo.standIn ? "library" : photo.restyled ? "restyled" : "client"}
       style={{ objectPosition: photo.pos ?? "50% 40%" }}
     />
   );

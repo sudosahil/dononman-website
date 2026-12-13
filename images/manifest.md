@@ -68,3 +68,23 @@ Sahil asked for photographs from this gallery only. Every Pexels stand-in is rem
 
 ## Whole photographs (11 Dec 2026)
 Sahil asked for whole photographs in plain rectangles. The client photographs (#73, #67, #48, #72, #25, #6, #42, #33, #46) are now used uncropped, so the clients' faces show. Dononman has still not confirmed these clients agreed to appear on the website (open question 9): confirm before launch, or swap the photographs.
+
+## Update 13 Dec 2026: six restyled photographs replace all of the above on the site
+Sahil found the phone photographs were pulling the site down. Six were restyled in Gemini (Nano Banana 3) to match
+Black Lapel, Boggi and Canali: one calm, evenly lit photograph per slot on a warm stone or bone ground. Each kept
+Dononman's own garment (cloth, colour, cut, label) and replaced the room, the light and the person. **No client's face
+is shown**: every person is cropped at the chin or is a generated model. Prompts: `updates/nano-banana-prompts.md`.
+Gemini's corner mark was cropped off (6% from the right and bottom); copies at 400, 800 and 1200 px. The old processed
+copies were removed from `public/photos/`; the originals stay in `images/`.
+
+| File (`public/photos/`) | From (old processed copy) | Size | Slots |
+|---|---|---|---|
+| `hero-blue-suit.webp` | `suit-blue` | 2400x1350 | Home, tailoring, how-it-works and book heroes; share image |
+| `tile-grey-suit.webp` | `suit-grey-light` | 1500x2000 | Suits tiles; pricing and reviews heroes |
+| `tile-green-blazer.webp` | `blazer-green-pinstripe-front` | 1500x2000 | Blazers tiles; pricing hero; about and fabrics splits; nav menu card; 404 |
+| `tile-red-jacket.webp` | `jacket-red` | 1500x2000 | Sport jackets and Prices tiles; reviews hero; pricing and fabrics |
+| `fitting-navy.webp` | `suit-navy-fit` | 1500x2000 | Home fitting tiles; book page |
+| `craft-lining.webp` | `blazer-navy-tweed-lining-label` | 2400x1350 | Workshop band; about and fabrics heroes; pricing tiers; visitors |
+
+Known flaw: on `craft-lining` the small line under DONONMAN on the label is generated and illegible (unreadable at any
+size the site shows it). TODO(client): Dononman approves the restyled photographs and the footer credit.

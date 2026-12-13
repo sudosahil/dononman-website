@@ -19,8 +19,8 @@ export default function HowItWorksPage() {
       <Nav current="/how-it-works/" />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
       <main id="top">
-        <HeroFull title="How a home fitting works" line="A tailor comes to your home or office with fabric samples. Your garment is back at your door in 7 to 10 days." photos={[PHOTO.suitNavyFit, PHOTO.heroBlazer, PHOTO.jacketCheck]} second={{ href: "/pricing/", label: "See the prices" }} />
-        <CatalogueSection label="From the fitting to the finished suit" title="From the fitting to the finished suit" rows={[{ kind: "two", tiles: [{ title: "The trial fitting", href: "/book/", cta: "Request a home fitting", photos: [PHOTO.suitNavyFit], line: "Tried on at your door before it is finished" }, { title: "The finished suit", href: "/tailoring/#suits", cta: "See suits", photos: [PHOTO.suitBlue], line: "Altered free if the fit needs it" }] }]} />
+        <HeroFull title="How a home fitting works" line="A tailor comes to your home or office with fabric samples. Your garment is back at your door in 7 to 10 days." photos={[PHOTO.hero]} second={{ href: "/pricing/", label: "See the prices" }} />
+        <CatalogueSection label="From the fitting to the finished suit" title="From the fitting to the finished suit" rows={[{ kind: "two", tiles: [{ title: "The trial fitting", href: "/book/", cta: "Request a home fitting", photos: [PHOTO.fitting], line: "Tried on at your door before it is finished" }, { title: "The finished suit", href: "/tailoring/#suits", cta: "See suits", photos: [PHOTO.greySuit], line: "Altered free if the fit needs it" }] }]} />
         <section className="section lux-navy lux-steps" id="steps" aria-labelledby="steps-h">
           <div className="wrap">
             <h2 id="steps-h">A home fitting in 4 steps</h2>
@@ -52,7 +52,7 @@ export default function HowItWorksPage() {
             </div>
           </div>
         </section>
-        <SplitSection id="visitors" title="Fittings for visitors and expats" photo={PHOTO.liningLabel} ground="surface">
+        <SplitSection id="visitors" title="Fittings for visitors and expats" photo={PHOTO.craft} ground="surface">
           <p>Visiting Mumbai for a few days? Tell us your dates when you request a fitting.</p>
           <ul className="rows">
             <li><span className="rows__name">Where</span><span className="rows__value">{AREAS}</span></li>

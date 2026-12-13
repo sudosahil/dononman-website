@@ -58,7 +58,7 @@ export function Nav({ current }: { current?: string }) {
                   <a href="/fabrics-craft/">Fabrics and construction<span>Four ways a jacket is built</span></a>
                 </div>
                 <a className="menu-card span-3 start-10" href="/tailoring/#blazers">
-                  <div className="panel"><img className="frame__img" src="/photos/blazer-green-pinstripe-angle-400.webp" alt={PHOTO.blazerAngle.alt} loading="lazy" /></div>
+                  <div className="panel"><img className="frame__img" src="/photos/tile-green-blazer-400.webp" alt={PHOTO.greenBlazer.alt} loading="lazy" /></div>
                   <span className="t-card">Blazers from ₹6,500</span>
                   <span className="t-small muted">Stitching charge, fabric extra</span>
                 </a>
@@ -116,7 +116,7 @@ export function Footer() {
           <div className="footer__legal">
             <span>&copy; 2026 Dononman &nbsp; <a href="/privacy-return-policy/">Privacy and returns</a> &nbsp; <a href="/terms-and-conditions/">Terms</a></span>
             <div className="socials" />
-            <span className="credits">Photographs by Dononman</span>
+            {/* TODO(client): confirm this credit for the restyled photographs */}<span className="credits">Garments by Dononman. Photographs restyled from our own with AI.</span>
           </div>
         </div>
       </div>

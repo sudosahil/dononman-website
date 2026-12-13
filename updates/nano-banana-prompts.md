@@ -1,0 +1,27 @@
+# Nano Banana prompts: restyling Dononman's photos (13 Dec 2026)
+
+Why: the client's photos are phone snapshots from hotel rooms and a tiled workroom. Sahil's three references
+(Black Lapel for the hero, Boggi for the catalogue tiles, Canali for the type and colour) all show garments the
+same way: one calm, evenly lit photograph per slot, a warm neutral ground (stone, bone, warm grey), soft daylight
+from one side, no clutter, the cloth sharp enough to read, and a muted, slightly warm grade.
+
+Rules every prompt keeps:
+- The garment stays Dononman's garment: same cloth, colour, pattern, lapel, buttons, pockets and lining. Only
+  the setting, light and (where a person is shown) the person change.
+- No real client's face. Where a person wears the garment, the face is cropped out or turned away.
+- No text or invented logos; the only label is Dononman's own lining label where the source shows it.
+
+Shared style line (appended to every prompt):
+
+> Editorial menswear campaign photograph in the style of an Italian tailoring house. Shot on a medium-format
+> camera, soft natural window light from the left, warm neutral palette of stone, bone and warm grey, muted low
+> contrast grade, fine film grain, shallow depth of field. Quiet, expensive, uncluttered. No text, no watermark.
+
+| Output | Source (public/photos) | Ratio | Slot | Prompt |
+|---|---|---|---|---|
+| hero-blue-suit | suit-blue | 16:9 | Home hero, Black Lapel style | Using the royal blue two-piece suit in this photo exactly as it is (same blue cloth, notch lapels, two buttons, trouser line), show a tall man wearing it, standing three-quarter turned by a tall window in a calm apartment with pale limestone walls and a warm oak floor. Frame from the top of the shoulders down to the shoes so the face is out of frame, placed in the right third, the left two thirds left as quiet wall for a headline. White shirt, no tie, dark brown leather shoes. |
+| tile-grey-suit | suit-grey-light | 4:5 | Suits tile, Boggi style | Using the light grey two-piece suit in this photo exactly as it is, show a man wearing it against a plain warm grey seamless studio backdrop, full length, hands relaxed, head turned away and cropped at the chin. Light blue shirt open at the collar, brown suede loafers. Even soft studio light like a menswear catalogue. |
+| tile-green-blazer | blazer-green-pinstripe-front | 4:5 | Blazers tile | Using the bottle-green chalk-stripe blazer in this photo exactly as it is (same stripe spacing, notch lapel, flap pockets, ticket pocket), show it worn by a man against a plain bone-coloured studio backdrop, framed from the chin to mid-thigh, cream knit polo underneath, grey flannel trousers. Soft catalogue light. |
+| craft-lining | blazer-navy-tweed-lining-label | 16:9 | Workshop band, Canali style | Using the navy herringbone tweed jacket in this photo exactly as it is, lay it open on a tailor's oak cutting table so its navy lining, the triangular inside pocket and the DONONMAN label show clearly. Around it: a roll of cloth, tailor's shears, a yellow measuring tape and a piece of white chalk. Seen from above at a slight angle, soft daylight. |
+| fitting-navy | suit-navy-fit | 4:5 | Home fitting tile | Using the navy suit jacket at its trial fitting in this photo exactly as it is (white basting thread still visible), show a close crop of a tailor's hands pinning the sleeve of the client wearing it, in a calm living room with linen curtains. No faces; frame from the chest to the waist. A measuring tape hangs around the tailor's neck. |
+| tile-red-jacket | jacket-red | 4:5 | Sport jackets / Prices tile | Using the rust red wool jacket in this photo exactly as it is, show it worn by a man with a white shirt and charcoal trousers against a plain warm stone backdrop, framed from the chin to the knees, one hand in a trouser pocket. Soft catalogue light. |
