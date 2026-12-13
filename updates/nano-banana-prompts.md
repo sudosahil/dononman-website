@@ -25,3 +25,13 @@ Shared style line (appended to every prompt):
 | craft-lining | blazer-navy-tweed-lining-label | 16:9 | Workshop band, Canali style | Using the navy herringbone tweed jacket in this photo exactly as it is, lay it open on a tailor's oak cutting table so its navy lining, the triangular inside pocket and the DONONMAN label show clearly. Around it: a roll of cloth, tailor's shears, a yellow measuring tape and a piece of white chalk. Seen from above at a slight angle, soft daylight. |
 | fitting-navy | suit-navy-fit | 4:5 | Home fitting tile | Using the navy suit jacket at its trial fitting in this photo exactly as it is (white basting thread still visible), show a close crop of a tailor's hands pinning the sleeve of the client wearing it, in a calm living room with linen curtains. No faces; frame from the chest to the waist. A measuring tape hangs around the tailor's neck. |
 | tile-red-jacket | jacket-red | 4:5 | Sport jackets / Prices tile | Using the rust red wool jacket in this photo exactly as it is, show it worn by a man with a white shirt and charcoal trousers against a plain warm stone backdrop, framed from the chin to the knees, one hand in a trouser pocket. Soft catalogue light. |
+
+## Round 2 (13 Dec 2026): faces in
+The client wanted the models' faces shown. Each of the five photographs with a person was edited in its own Gemini
+chat ("Edit the image you just generated"), keeping the garment, pose, set, light, grade and ratio and only
+reframing to include a full head and face. The faces are of generic generated models, never a real client:
+- hero: early thirties, dark hair, trimmed beard, olive skin, looking towards the window;
+- grey suit: early thirties, brown hair, clean-shaven, slight smile;
+- green blazer: early thirties, dark hair swept back, short beard, light brown skin;
+- rust jacket: mid thirties, dark side-parted hair, stubble, tanned;
+- fitting: the client (early thirties, light brown skin) looking at his sleeve, with a grey-haired tailor in glasses.

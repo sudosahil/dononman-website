@@ -72,8 +72,8 @@ Sahil asked for whole photographs in plain rectangles. The client photographs (#
 ## Update 13 Dec 2026: six restyled photographs replace all of the above on the site
 Sahil found the phone photographs were pulling the site down. Six were restyled in Gemini (Nano Banana 3) to match
 Black Lapel, Boggi and Canali: one calm, evenly lit photograph per slot on a warm stone or bone ground. Each kept
-Dononman's own garment (cloth, colour, cut, label) and replaced the room, the light and the person. **No client's face
-is shown**: every person is cropped at the chin or is a generated model. Prompts: `updates/nano-banana-prompts.md`.
+Dononman's own garment (cloth, colour, cut, label) and replaced the room, the light and the person. Later the same day the client asked for faces: the five photographs with a person were re-edited in Gemini to show
+the full head of a **generated model** (never a real client). Prompts: `updates/nano-banana-prompts.md`.
 Gemini's corner mark was cropped off (6% from the right and bottom); copies at 400, 800 and 1200 px. The old processed
 copies were removed from `public/photos/`; the originals stay in `images/`.
 
