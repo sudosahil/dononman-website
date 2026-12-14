@@ -53,7 +53,7 @@ export function Nav({ current }: { current?: string }) {
                 </div>
                 <div className="menu-col span-3">
                   <p className="t-label">Occasions and more</p>
-                  <a href="/tailoring/#occasionwear">Indian occasionwear<span>Jodhpuri, Prince, Nehru</span></a>
+                  <a href="/tailoring/#occasionwear">Occasionwear<span>Jodhpuri, Prince, Nehru</span></a>
                   <a href="/tailoring/#trousers">Trousers and waistcoats<span>Made to go with a jacket</span></a>
                   <a href="/fabrics-craft/">Fabrics and construction<span>Four ways a jacket is built</span></a>
                 </div>
@@ -89,7 +89,7 @@ export function Footer() {
       <div className="wrap">
         <div className="closing__cta close--type">
           <div className="section-head">
-            <h2 id="close-h">A home fitting in Mumbai, Thane or Navi Mumbai</h2>
+            <h2 id="close-h">Bespoke tailoring, at your door</h2>
             <p>{VISIT_CHARGE}</p>
           </div>
           <a className="btn btn--primary btn--xl" href="/book/">{MAIN_ACTION}<MArrow /></a>
@@ -104,7 +104,7 @@ export function Footer() {
               <li><a href="/tailoring/#suits">Suits</a></li><li><a href="/tailoring/#tuxedos">Tuxedos</a></li>
               <li><a href="/tailoring/#blazers">Blazers</a></li><li><a href="/tailoring/#shirts">Shirts</a></li></ul></div>
             <div className="span-2 footer__col"><h3>Process</h3><ul>
-              <li><a href="/how-it-works/">How it works</a></li><li><a href="/how-it-works/#visitors">Visitors to Mumbai</a></li>
+              <li><a href="/how-it-works/">How it works</a></li><li><a href="/how-it-works/#visitors">International clients</a></li>
               <li><a href="/fabrics-craft/">Fabrics</a></li><li><a href="/about-dononman/">About</a></li></ul></div>
             <div className="span-2 footer__col"><h3>Pricing</h3><ul>
               <li><a href="/pricing/">Rate card</a></li><li><a href="/client-stories/">Reviews</a></li>

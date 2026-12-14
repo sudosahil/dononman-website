@@ -5,16 +5,16 @@ import { KitScripts } from "@/components/KitScripts";
 import { Intro } from "@/components/Intro";
 import { Track } from "@/components/Track";
 import { JsonLd } from "@/components/JsonLd";
-import { EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { EMAIL, SITE_NAME, SITE_URL, STREET_ADDRESS } from "@/lib/site";
 
 // The dealt pairing (start.mjs brand, instrument-serif), self-hosted by next/font as brief 4.3 asks.
 // Canali's type (Sahil's pick, 11 Dec 2026): Bodoni Moda at its regular weight for headings, Jost for text.
 const display = Bodoni_Moda({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--nf-display", display: "swap", adjustFontFallback: false });
 const text = Jost({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--nf-text", display: "swap", adjustFontFallback: false });
 
-const TITLE = "Dononman: custom suit tailoring at your door in Mumbai";
+const TITLE = "Dononman: bespoke suits, tailored at your door";
 const DESCRIPTION =
-  "A tailor measures you at home or in your office, and Dononman makes your suit, tuxedo or shirt in its workshop and delivers it. Mumbai, Thane and Navi Mumbai.";
+  "A tailor measures you at your home, hotel or office. Your suit, tuxedo or shirt is cut and stitched in the Dononman workshop and brought back to your door.";
 
 // Staging stays out of search until launch. Set NEXT_PUBLIC_INDEXABLE=1 for the production build.
 const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === "1";
@@ -48,10 +48,11 @@ const SCHEMA = {
       logo: `${SITE_URL}/logo/dononman-logo.png`,
       telephone: "+918879121121",
       email: EMAIL,
-      description: "Custom suit tailoring at the client's door: a tailor measures at home or office, garments are made in the Dononman workshop.",
-      address: { "@type": "PostalAddress", addressLocality: "Sewri, Mumbai", addressRegion: "Maharashtra", postalCode: "400015", addressCountry: "IN" },
+      description: "Bespoke tailoring at the client's door: a tailor measures at home, hotel or office, and garments are made in the Dononman workshop.",
+      address: { "@type": "PostalAddress", streetAddress: STREET_ADDRESS, addressLocality: "Mumbai", addressRegion: "Maharashtra", postalCode: "400015", addressCountry: "IN" },
       areaServed: ["Mumbai", "Thane", "Navi Mumbai"],
-      // TODO(client): openingHours and the street address (question 7). No AggregateRating until confirmed.
+      // areaServed stays in the schema only, for search engines; the page copy names no city (Sahil, 14 Dec 2026).
+      // TODO(client): openingHours (question 7). No AggregateRating until confirmed.
     },
   ],
 };

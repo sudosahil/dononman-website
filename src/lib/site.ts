@@ -9,8 +9,10 @@ export const PHONE_TEL = "tel:+918879121121";
 export const WHATSAPP_NUMBER = "918879121121"; // TODO(client): confirm the WhatsApp business number to use (question 12)
 export const WHATSAPP = `https://wa.me/${WHATSAPP_NUMBER}`;
 export const EMAIL = "info@dononman.com";
-export const ADDRESS_LINE = "Sewri, Mumbai 400015"; // TODO(client): full street address for the schema and footer
-export const AREAS = "Mumbai, Thane and Navi Mumbai"; // TODO(client): is Pune a service area? (question 1)
+// The workshop address, from Dononman's own contact page (dononman.com/get-in-touch, read 14 Dec 2026). By Sahil's
+// instruction (14 Dec 2026) the city is named only here and in the schema, never in the page copy.
+export const STREET_ADDRESS = "116, V. J. Doshi Building, Gala No. 1, Tokersey Jivraj Road, Sewri";
+export const ADDRESS_LINE = `Workshop: ${STREET_ADDRESS}, Mumbai 400015`;
 export const GOOGLE_REVIEWS = "https://www.google.com/search?q=Dononman+men%27s+tailor+reviews";
 
 export const SISTER_SITES = [
@@ -54,7 +56,7 @@ export const TAILORING = [
 
 export const STEPS = [
   { title: "Send a request by form, call or WhatsApp", text: "Send your name, area and what you need by form, call or WhatsApp. We confirm a day and a time." },
-  { title: "Choose the fabric and be measured at home", text: "The tailor comes to your home or office with fabric samples, takes your measurements and agrees the design with you." },
+  { title: "Choose the fabric and be measured at home", text: "The tailor comes to your home, hotel or office with fabric samples, takes your measurements and agrees the design with you." },
   { title: "Cut and stitched in our workshop", text: "Your garment is cut and stitched in our workshop. Standard orders take 7 to 10 days; express takes 3 days for select garments." }, // TODO(client): express days, garments, charge (question 2)
   { title: "Fitting and delivery at your door", text: "We bring the finished garment to your door on the agreed date. If the fit needs adjusting, the alterations are free." },
 ] as const;
@@ -86,7 +88,7 @@ export const REVIEWS = [
 ] as const;
 
 export const FAQ = [
-  { q: "Which cities get delivery and fittings?", a: "Mumbai, Thane and Navi Mumbai." },
+  { q: "Where do you come for a fitting?", a: "To your home, hotel or office. Tell us the address when you book, and we confirm the visit." }, // TODO(client): service area no longer named on the page (Sahil, 14 Dec 2026); confirm visits outside it are refused politely
   { q: "Do I need to visit a store?", a: "No. We have no store. Fabric selection, measurements and delivery all happen at your door." },
   { q: "Can I use my own fabric for an order?", a: "Yes. Bring your own, or choose from our collection during the visit." },
   { q: "How long does an order take?", a: "Standard orders take 7 to 10 days. Express takes 3 days for select garments, depending on the fabric and the design." },
@@ -107,7 +109,6 @@ export const NAV = [
 // until then the site shows nothing in its place, never a guess.
 export const PENDING = {
   openingHours: null as string | null,      // question 7
-  streetAddress: null as string | null,     // question 7: printed with Sewri, Mumbai 400015 once given
   replyTime: null as string | null,         // question 6, e.g. "We reply within two hours, 10:00 to 20:00"
   foreignPayment: null as string | null,    // question 5
   expressDetails: null as string | null,    // question 2

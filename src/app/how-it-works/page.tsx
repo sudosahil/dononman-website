@@ -4,7 +4,7 @@ import { CatalogueSection } from "@/components/Catalogue";
 import { Nav, SplitSection } from "@/components/kit";
 import { JsonLd } from "@/components/JsonLd";
 import { Reveal } from "@/components/Reveal";
-import { AREAS, FAQ, PHOTO, STEPS } from "@/lib/site";
+import { FAQ, PHOTO, STEPS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "How a home fitting works",
@@ -19,7 +19,7 @@ export default function HowItWorksPage() {
       <Nav current="/how-it-works/" />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
       <main id="top">
-        <HeroFull title="How a home fitting works" line="A tailor comes to your home or office with fabric samples. Your garment is back at your door in 7 to 10 days." photos={[PHOTO.hero]} second={{ href: "/pricing/", label: "See the prices" }} />
+        <HeroFull title="How a home fitting works" line="A tailor comes to your home, hotel or office with fabric samples. Your garment is back at your door in 7 to 10 days." photos={[PHOTO.hero]} second={{ href: "/pricing/", label: "See the prices" }} />
         <CatalogueSection label="From the fitting to the finished suit" title="From the fitting to the finished suit" rows={[{ kind: "two", tiles: [{ title: "The trial fitting", href: "/book/", cta: "Request a home fitting", photos: [PHOTO.fitting], line: "Tried on at your door before it is finished" }, { title: "The finished suit", href: "/tailoring/#suits", cta: "See suits", photos: [PHOTO.greySuit], line: "Altered free if the fit needs it" }] }]} />
         <section className="section lux-navy lux-steps" id="steps" aria-labelledby="steps-h">
           <div className="wrap">
@@ -52,11 +52,10 @@ export default function HowItWorksPage() {
             </div>
           </div>
         </section>
-        <SplitSection id="visitors" title="Fittings for visitors and expats" photo={PHOTO.craft} ground="surface">
-          <p>Visiting Mumbai for a few days? Tell us your dates when you request a fitting.</p>
+        <SplitSection id="visitors" title="For international clients" photo={PHOTO.craft} ground="surface">
+          <p>In town for a few days? Tell us your dates and where you are staying when you request a fitting, and we plan the measuring and the trial around them.</p>
           <ul className="rows">
-            <li><span className="rows__name">Where</span><span className="rows__value">{AREAS}</span></li>
-            <li><span className="rows__name">Fitting</span><span className="rows__value">At your home or office</span></li>
+            <li><span className="rows__name">Fitting</span><span className="rows__value">At your home, hotel or office</span></li>
             <li><span className="rows__name">Standard orders</span><span className="rows__value">7 to 10 days</span></li>
             <li><span className="rows__name">Alterations</span><span className="rows__value">Free</span></li>
             <li><span className="rows__name">Prices</span><span className="rows__value">In rupees, with GST</span></li>

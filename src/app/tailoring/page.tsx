@@ -6,9 +6,9 @@ import { PHOTO } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Suits, tuxedos, blazers and shirts made to measure",
-  description: "Suits, tuxedos, blazers, shirts and Indian occasionwear, measured by a tailor at your home or office in Mumbai and made in the Dononman workshop.",
+  description: "Suits, tuxedos, blazers, shirts and Indian occasionwear, measured by a tailor at your home, hotel or office and made in the Dononman workshop.",
   alternates: { canonical: "/tailoring/" },
-  openGraph: { title: "Dononman tailoring: suits, tuxedos, blazers and shirts", description: "Measured at your home or office in Mumbai, made in our workshop." },
+  openGraph: { title: "Dononman tailoring: suits, tuxedos, blazers and shirts", description: "Measured at your home, hotel or office, made in our workshop." },
 };
 
 
@@ -17,7 +17,7 @@ export default function TailoringPage() {
     <>
       <Nav current="/tailoring/" />
       <main id="top">
-        <HeroFull title="Suits, blazers and shirts made to measure" line="Cut to measurements a tailor takes at your home or office in Mumbai, then stitched in our workshop. Stitching prices, fabric extra." photos={[PHOTO.hero]} second={{ href: "/pricing/", label: "See the prices" }} />
+        <HeroFull title="Suits, blazers and shirts made to measure" line="Cut to measurements a tailor takes at your home, hotel or office, then stitched in our workshop. Stitching prices, fabric extra." photos={[PHOTO.hero]} second={{ href: "/pricing/", label: "See the prices" }} />
         <CatalogueSection label="The garments" rows={[
           { kind: "two", tiles: [
             { title: "Suits", href: "/book/", cta: "Request a fitting", line: "Two-piece from ₹8,000, three-piece from ₹9,999", photos: [PHOTO.greySuit], id: "suits" },
@@ -33,7 +33,7 @@ export default function TailoringPage() {
           { name: "Shirts", line: "Your fabric or ours", price: "from ₹1,250", href: "/book/", id: "shirts" },
           { name: "Trousers", line: "Made to go with a jacket", price: "from ₹1,500", href: "/book/", id: "trousers" },
           { name: "Tuxedos", line: "Two-piece from ₹9,999, three-piece ₹18,000", price: "from ₹9,999", href: "/book/", id: "tuxedos" },
-          { name: "Jodhpuri and Prince suits", line: "Indian occasionwear", price: "from ₹9,000", href: "/book/", id: "occasionwear" },
+          { name: "Jodhpuri and Prince suits", line: "Occasionwear for weddings and ceremonies", price: "from ₹9,000", href: "/book/", id: "occasionwear" },
         ]} note="Prices are stitching charges with GST; fabric is extra." />
       </main>
     </>

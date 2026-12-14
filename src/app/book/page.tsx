@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Request a home fitting",
   description: "Tell us your name, area and what you need. We reply by phone or WhatsApp to confirm a day and a time. The home visit costs ₹700, adjusted against your invoice.",
   alternates: { canonical: "/book/" },
-  openGraph: { title: "Request a Dononman home fitting", description: "A tailor comes to your home or office in Mumbai, Thane or Navi Mumbai." },
+  openGraph: { title: "Request a Dononman home fitting", description: "A tailor comes to your home, hotel or office." },
 };
 
 export default function BookPage() {
@@ -19,7 +19,7 @@ export default function BookPage() {
       <Nav />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` }, { "@type": "ListItem", position: 2, name: "Request a home fitting", item: `${SITE_URL}/book/` }] }} />
       <main id="top">
-        <HeroFull title="Request a home fitting" line="A tailor comes to your home or office in Mumbai, Thane or Navi Mumbai. We confirm a day and a time by phone or WhatsApp." photos={[PHOTO.hero]} cta={{ href: "#request", label: "Fill in the request" }} second={{ href: WHATSAPP, label: "Message on WhatsApp" }} />
+        <HeroFull title="Request a home fitting" line="A tailor comes to your home, hotel or office. We confirm a day and a time by phone or WhatsApp." photos={[PHOTO.hero]} cta={{ href: "#request", label: "Fill in the request" }} second={{ href: WHATSAPP, label: "Message on WhatsApp" }} />
         <section className="section" id="request" aria-labelledby="request-h" style={{ "--hm": 2 } as React.CSSProperties}>
           <div className="wrap grid grid--top">
             <div className="span-6 stack-6">

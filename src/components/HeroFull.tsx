@@ -11,7 +11,7 @@ type Props = { title?: string; line?: string; photos?: Photo[]; cta?: { href: st
 
 export function HeroFull({
   title = "Custom suits, tailored at your door",
-  line = "Measured at your home or office in Mumbai. Delivered in 7 to 10 days.",
+  line = "Measured at your home, hotel or office. Delivered in 7 to 10 days.",
   photos = [PHOTO.hero],
   cta = { href: "/book/", label: MAIN_ACTION },
   second,
