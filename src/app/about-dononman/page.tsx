@@ -15,7 +15,7 @@ export default function AboutPage() {
     <>
       <Nav current="/about-dononman/" />
       <main id="top">
-        <HeroFull title="About Dononman" line="Bespoke tailoring that comes to you, since 2021. No store: the tailor visits your home, hotel or office, and we make the garment in our own workshop." photos={[PHOTO.craft]} />
+        <HeroFull title="About Dononman" line="Bespoke tailoring that comes to you, since 2021. No store: the tailor visits your home, hotel or office, and we make the garment in our own workshop." photos={[PHOTO.stitching]} />
         <section className="section lux-statement" id="intro" aria-labelledby="intro-h">
           <div className="wrap">
             <h2 id="intro-h">A tailor comes to you with fabric samples. The garment is cut and stitched in our own workshop, and brought back to your door.</h2>

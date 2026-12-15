@@ -34,14 +34,16 @@ export type Photo = { src: string; alt: string; w: number; h: number; pos?: stri
 
 // Dononman's own garments, restyled with Nano Banana (Gemini) from the client's phone photographs on 13 Dec 2026:
 // the garment is kept; the setting, light and models are generated. Models' faces show (client's wish, 13 Dec 2026);
-// they are generated people, never a real client.
+// they are generated people, never a real client. The tailor in `fitting` and `stitching` is Dononman's real head tailor
+// (client's wish, 15 Dec 2026), from his two photographs in the album; the scenes are generated.
 // Prompts and sources: updates/nano-banana-prompts.md. TODO(client): Dononman to approve these restyled photographs.
 export const PHOTO = {
   hero: { src: "/photos/hero-blue-suit.webp", alt: "A man in a royal blue two-piece suit by Dononman and a white shirt, standing by a tall window", w: 2400, h: 1350, pos: "72% 30%", restyled: true },
   greySuit: { src: "/photos/tile-grey-suit.webp", alt: "A man in a light grey two-piece suit by Dononman, a pale blue shirt and brown suede loafers", w: 1500, h: 2000, pos: "50% 12%", restyled: true },
   greenBlazer: { src: "/photos/tile-green-blazer.webp", alt: "A man in a bottle-green chalk-stripe blazer by Dononman over a cream knit polo", w: 1500, h: 2000, pos: "50% 12%", restyled: true },
   redJacket: { src: "/photos/tile-red-jacket.webp", alt: "A man in a rust red wool sport jacket by Dononman, a white shirt and charcoal trousers", w: 1500, h: 2000, pos: "50% 12%", restyled: true },
-  fitting: { src: "/photos/fitting-navy.webp", alt: "A tailor pins the sleeve of a navy jacket at its trial fitting while the client looks on, the white basting thread still in the cloth", w: 1500, h: 2000, pos: "50% 15%", restyled: true },
+  fitting: { src: "/photos/fitting-navy.webp", alt: "Dononman's head tailor pins the sleeve of a navy jacket at its trial fitting while the client looks on, the white basting thread still in the cloth", w: 1500, h: 2000, pos: "50% 25%", restyled: true },
+  stitching: { src: "/photos/workshop-stitching.webp", alt: "Dononman's head tailor hand-stitches the lapel of a navy tweed jacket at his cutting table, a measuring tape around his neck", w: 2400, h: 1350, pos: "72% 6%", restyled: true },
   craft: { src: "/photos/craft-lining.webp", alt: "A navy tweed jacket laid open on a cutting table to show its lining and the Dononman label, beside shears, chalk and a tape measure", w: 2400, h: 1350, pos: "60% 50%", restyled: true },
 } satisfies Record<string, Photo>;
 

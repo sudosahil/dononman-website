@@ -35,3 +35,13 @@ reframing to include a full head and face. The faces are of generic generated mo
 - green blazer: early thirties, dark hair swept back, short beard, light brown skin;
 - rust jacket: mid thirties, dark side-parted hair, stubble, tanned;
 - fitting: the client (early thirties, light brown skin) looking at his sleeve, with a grey-haired tailor in glasses.
+
+## Round 3 (15 Dec 2026): the real head tailor
+The client wants their head tailor's face wherever a man measures or stitches. He is the man on the right in
+`WhatsApp Image 2026-12-09 at 4.11.02 PM.jpeg` and `4.11.00 PM (2).jpeg`, the only two album photographs of him.
+Only crops of him were uploaded to Gemini, never the clients beside him.
+- `fitting-navy`: the round 2 picture, with the grey-haired tailor replaced by him in his own white short-sleeved
+  shirt, pinning the sleeve. A second edit corrected his hairline and turned his face to three-quarter view.
+- `workshop-stitching` (new, 16:9): he hand-stitches the lapel of the navy tweed jacket from `craft-lining` at the oak table.
+Every prompt said: keep his identity exactly (face shape, skin tone, hairline, salt-and-pepper stubble, about 50),
+do not beautify, lighten or make him younger.

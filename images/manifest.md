@@ -88,3 +88,9 @@ copies were removed from `public/photos/`; the originals stay in `images/`.
 
 Known flaw: on `craft-lining` the small line under DONONMAN on the label is generated and illegible (unreadable at any
 size the site shows it). TODO(client): Dononman approves the restyled photographs and the footer credit.
+
+## Update 15 Dec 2026: the head tailor in the working photographs
+`fitting-navy.webp` was remade and `workshop-stitching.webp` (2400x1350) added, both showing Dononman's real head tailor
+(sources: 4.11.02 PM and 4.11.00 PM (2)); the scenes are generated. `workshop-stitching` is the home workshop band and the
+about hero; `craft-lining` stays on fabrics, pricing and how-it-works. Known flaw: the numbers on the measuring tape are
+generated and out of order. TODO(client): the head tailor agrees to these pictures of him; his name and title for the site.

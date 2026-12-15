@@ -5,7 +5,7 @@ import { Rise } from "@/components/MotionParts";
 import { GOOGLE_REVIEWS, PHOTO, REVIEWS } from "@/lib/site";
 
 // Home, after Sahil's picks (11 Dec 2026): Black Lapel's hero, Boggi's catalogue of photo tiles, Canali's type
-// and colours. Six photographs in all: Dononman's garments restyled with Nano Banana (13 Dec 2026).
+// and colours. Seven photographs on the site: Dononman's garments restyled with Nano Banana (13 Dec 2026).
 export default function Home() {
   return (
     <>
@@ -30,7 +30,7 @@ export default function Home() {
 
         <section className="catsec" aria-label="Our workshop">
           <CatalogueRow kind="wide" tiles={[
-            { title: "Made in our own workshop", href: "/fabrics-craft/", cta: "See fabrics and craft", line: "Every jacket is cut and stitched by our tailors and carries the Dononman label.", photos: [PHOTO.craft] },
+            { title: "Made in our own workshop", href: "/fabrics-craft/", cta: "See fabrics and craft", line: "Every jacket is cut and stitched by our tailors and carries the Dononman label.", photos: [PHOTO.stitching] },
           ]} />
         </section>
 
