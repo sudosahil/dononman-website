@@ -5,13 +5,13 @@ import { Rise } from "@/components/MotionParts";
 import { GOOGLE_REVIEWS, PHOTO, REVIEWS } from "@/lib/site";
 
 // Home, after Sahil's picks (11 Dec 2026): Black Lapel's hero, Boggi's catalogue of photo tiles, Canali's type
-// and colours. Seven photographs on the site: Dononman's garments restyled with Nano Banana (13 Dec 2026).
+// and colours. Garments are restyled with Nano Banana (13 Dec 2026); the tailor at work is real, from Dononman's own footage.
 export default function Home() {
   return (
     <>
       <Nav />
       <main id="top">
-        <HeroFull />
+        <HeroFull second={{ href: "/pricing/", label: "See the prices" }} />
 
         <section className="catsec" aria-label="Suits and blazers">
           <CatalogueRow kind="two" tiles={[
@@ -28,15 +28,15 @@ export default function Home() {
           { name: "Tuxedos", line: "For evenings and weddings", price: "from ₹9,999", href: "/tailoring/#tuxedos" },
         ]} />
 
-        <section className="catsec" aria-label="Our workshop">
+        <section className="catsec" aria-label="The home fitting">
           <CatalogueRow kind="wide" tiles={[
-            { title: "Made in our own workshop", href: "/fabrics-craft/", cta: "See fabrics and craft", line: "Every jacket is cut and stitched by our tailors and carries the Dononman label.", photos: [PHOTO.stitching] },
+            { title: "The home fitting", href: "/how-it-works/", cta: "See the four steps", line: "The tailor comes to you with fabric samples, and checks the fit on you before the suit is finished.", photos: [PHOTO.fittingWide], align: "left" },
           ]} />
         </section>
 
-        <section className="catsec" aria-label="How it works and prices">
+        <section className="catsec" aria-label="Our workshop and prices">
           <CatalogueRow kind="two" tiles={[
-            { title: "The home fitting", href: "/how-it-works/", cta: "See the four steps", line: "The tailor comes to you with fabric samples", photos: [PHOTO.fitting] },
+            { title: "Made in our own workshop", href: "/fabrics-craft/", cta: "See fabrics and craft", line: "Cut and stitched by our own tailors", photos: [PHOTO.stitching] },
             { title: "Prices", href: "/pricing/", cta: "See the rate card", line: "Home visit ₹700, adjusted against your invoice", photos: [PHOTO.redJacket] },
           ]} />
         </section>

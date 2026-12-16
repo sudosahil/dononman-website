@@ -645,7 +645,6 @@ html.intro.intro--lifting body::before { opacity: 0; }
 /* inner-page heroes after Black Lapel; catalogue blocks with a heading */
 .hfull__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: clamp(24px, 4vh, 40px); }
 .hfull__btns .hfull__btn { margin-top: 0; }
-.hfull__btn--ghost { border-color: rgb(255 255 255 / 0.6); }
 .hfull__media--1 { grid-template-columns: 1fr; }
 .hfull__media--2 { grid-template-columns: 1fr 1fr; }
 main > section.catsec--head { padding-top: clamp(56px, 9vh, 104px); }
@@ -702,3 +701,28 @@ main > section.garments { padding-block: clamp(64px, 10vh, 112px); }
   .garments__price { grid-column: 2; grid-row: 1; }
 }
 .garments__note { margin: 24px auto 0; max-width: 980px; text-align: center; color: var(--muted); }
+
+/* 15 Dec 2026, hero buttons: the main one is a cloth label sewn on with a running stitch, the second a quiet text link. */
+.hfull__btns { align-items: center; gap: 16px 36px; }
+.hfull__btn { position: relative; min-height: 60px; padding: 0 36px; border: 0; border-radius: 0; background: #f5f2eb; color: #111; letter-spacing: 1.2px; transition: background-color 0.35s, color 0.35s; }
+.hfull__btn:hover { background: #111; color: #f5f2eb; }
+.hfull__stitch { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); overflow: visible; pointer-events: none; }
+.hfull__stitch rect { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-opacity: 0.55; stroke-width: 1.25; stroke-dasharray: 7 5; }
+.hfull__btn:hover .hfull__stitch rect { animation: stitch 1.2s linear infinite; }
+@keyframes stitch { to { stroke-dashoffset: -24; } }
+.hfull__more { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; color: #fff; font: 500 14px/1 var(--font-text); letter-spacing: 1.2px; text-transform: uppercase; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 calc(50% + 13px) / 100% 1px no-repeat; transition: background-size 0.4s var(--ease-out); }
+.hfull__more:hover { background-size: 0 1px; background-position-x: 100%; }
+.hfull__arrow { transition: transform 0.4s var(--ease-out); }
+.hfull__more:hover .hfull__arrow { transform: translateX(6px); }
+:is(.hfull__btn, .hfull__more):focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (max-width: 639px) { .hfull__btns { flex-direction: column; } }
+@media (prefers-reduced-motion: reduce) { .hfull__btn:hover .hfull__stitch rect { animation: none; } .hfull__arrow { transition: none; } }
+
+/* the four steps stand apart from the photographs above and the black band below, as a panel with white around it */
+main > section.lux-steps { margin: clamp(56px, 9vh, 104px) 8px; padding-block: clamp(64px, 10vh, 112px); }
+
+/* 16 Dec 2026: a wide tile with its words on the empty wall at the left, so they never cover the tailor's hands */
+@media (min-width: 1024px) {
+  .ctile--left .ctile__text { justify-items: start; text-align: left; right: auto; width: 34%; padding: 0 0 0 clamp(40px, 5vw, 96px); }
+  .ctile--left .ctile__shade { background: linear-gradient(90deg, rgb(0 0 0 / 0.74) 0%, rgb(0 0 0 / 0.5) 30%, transparent 58%); }
+}

@@ -94,3 +94,37 @@ size the site shows it). TODO(client): Dononman approves the restyled photograph
 (sources: 4.11.02 PM and 4.11.00 PM (2)); the scenes are generated. `workshop-stitching` is the home workshop band and the
 about hero; `craft-lining` stays on fabrics, pricing and how-it-works. Known flaw: the numbers on the measuring tape are
 generated and out of order. TODO(client): the head tailor agrees to these pictures of him; his name and title for the site.
+
+## Later on 15 Dec 2026: real photographs of the tailor replace the generated ones
+Sahil found the two generated tailor pictures looked AI-made; both are removed (`fitting-navy`, `workshop-stitching`).
+Real photographs from Dononman's own site (dononman.com media library), copies in `images/dononman-site/`:
+| File (`public/photos/`) | Source | Slot |
+|---|---|---|
+| `measuring-length` | 2025/03 IMG_9137 | Home, "The home fitting" |
+| `measuring-shoulder` | 2025/03 IMG_9136 | About, "What Dononman makes" |
+| `measuring-waist` | 2025/03 IMG_9138-scaled | Book, beside the form |
+| `trial-fitting` | 2026/10 WhatsApp 2026-10-05 9.32.21 AM-1 | How it works and Tailoring, trial fitting tiles |
+Only cropped and colour-graded. The album video 4.10.53 PM also shows him fitting the navy jacket (720x1280, soft).
+No real photograph of him stitching was found. TODO(client): confirm the tailor in the 2025 shoot is the head tailor;
+confirm the client in `trial-fitting` agrees to appear; send a photograph of him stitching if there is one.
+
+## 16 Dec 2026: stills from Dononman's own footage (two Drive folders from Sahil)
+Folder A "Raw": 48 photographs, 35 videos. Folder B "RAW DOn video"
+(not linked here: this repository is public): 45 videos of one home visit on 13 March 2025, landscape, up to 4K.
+All were judged from thumbnails; 23 videos were opened frame by frame. Source stills: `images/dononman-drive/`.
+Only cropped and graded, nothing generated. These replace `measuring-length`, `measuring-waist` and `trial-fitting`.
+| File (`public/photos/`) | Source video (frame) | Slot |
+|---|---|---|
+| `fitting-lapel-wide` | 20250313_165610 (103) | Home, wide band "The home fitting" |
+| `fitting-lapel` | same frame, square | How it works and Tailoring, trial fitting tiles |
+| `measuring-collar` | 20250313_161452 (132) | Book, beside the form |
+| `fabric-samples` | 20250313_154616 (137) | Fabrics hero (supplier sample books show their own names) |
+| `stitching` | VID20250521173723 (32) | Home, "Made in our own workshop". 1080p and a little soft: keep it under about 720 px wide |
+
+Not used: A, grey, brown check and black jackets on a mannequin in a tiled room with a fan, some with client name labels;
+A, 31 May 2025 workshop (knitwear machines and bulk orders, not suits); A, hotel fitting of 2 June 2025 (recognisable
+client, TV news on); A, embroidered shirts, a wedding dress and a courier box; B, lift, lobby and street shots.
+Good spares in B: 161414 (shoulders), 172110 (jacket going on), 172147 (cuff), 172204 (hem), 173036 (finished suit).
+The footage has no shot of the master tailor himself stitching. TODO(client): send one (phone, landscape, by a window,
+eyes on the cloth). TODO(client): the tailor, the consultant and the client in the March 2025 film agree to be on the
+website; confirm the machine in `stitching` is in Dononman's workshop.

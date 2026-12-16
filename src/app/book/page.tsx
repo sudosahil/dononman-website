@@ -28,7 +28,7 @@ export default function BookPage() {
               {/* Placeholder: a reply-time promise shows here once Dononman gives it (question 6). */}
               {PENDING.replyTime ? <p>{PENDING.replyTime}</p> : null}
             </div>
-            <div className="frame frame--photo frame--fill span-6 start-7"><Pic className="frame__img" photo={PHOTO.fitting} sizes="(max-width: 1023px) 100vw, 50vw" /></div>
+            <div className="frame frame--photo frame--fill span-6 start-7"><Pic className="frame__img" photo={PHOTO.measureCollar} sizes="(max-width: 1023px) 100vw, 50vw" /></div>
           </div>
         </section>
       </main>

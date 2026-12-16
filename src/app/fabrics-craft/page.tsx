@@ -15,7 +15,7 @@ export default function FabricsCraftPage() {
     <>
       <Nav current="/fabrics-craft/" />
       <main id="top">
-        <HeroFull title="Fabrics and craft" line="Choose how the jacket is built, then the cloth. Suiting from ₹1,200 a metre, or bring your own." photos={[PHOTO.craft]} second={{ href: "/pricing/", label: "See the prices" }} />
+        <HeroFull title="Fabrics and craft" line="Choose how the jacket is built, then the cloth. Suiting from ₹1,200 a metre, or bring your own." photos={[PHOTO.samples]} second={{ href: "/pricing/", label: "See the prices" }} />
         <SplitSection id="construction" title="Four ways a jacket is built" photo={PHOTO.greenBlazer}>
           <p>Prices are blazer stitching charges, including GST.</p>
           <ul className="rows">

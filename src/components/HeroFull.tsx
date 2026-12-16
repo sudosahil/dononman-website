@@ -5,9 +5,14 @@ import { motion, useReducedMotion } from "motion/react";
 import { MAIN_ACTION, PHOTO, type Photo } from "@/lib/site";
 
 // The home hero after Black Lapel (Sahil's pick, 11 Dec 2026): photographs edge to edge under a clear nav, the
-// words centred on them, one line with a fact, one outline pill button. One restyled photograph of a Dononman
+// words centred on them, one line with a fact, a main button like a sewn label and a quiet text link. One restyled photograph of a Dononman
 // garment, or two side by side on inner pages. It settles from a slight zoom once on load.
 type Props = { title?: string; line?: string; photos?: Photo[]; cta?: { href: string; label: string } | null; second?: { href: string; label: string } };
+
+// The running stitch inside the main button's edge, like a label sewn onto cloth; it moves along on hover.
+function Stitch() {
+  return <svg className="hfull__stitch" aria-hidden="true"><rect /></svg>;
+}
 
 export function HeroFull({
   title = "Custom suits, tailored at your door",
@@ -40,8 +45,8 @@ export function HeroFull({
         <motion.p {...rise(0.35)}>{line}</motion.p>
         {cta || second ? (
           <motion.div className="hfull__btns" {...rise(0.5)}>
-            {cta ? <a className="hfull__btn" href={cta.href}>{cta.label}</a> : null}
-            {second ? <a className="hfull__btn hfull__btn--ghost" href={second.href}>{second.label}</a> : null}
+            {cta ? <a className="hfull__btn" href={cta.href}><Stitch />{cta.label}</a> : null}
+            {second ? <a className="hfull__more" href={second.href}>{second.label}<span className="hfull__arrow" aria-hidden="true">&rarr;</span></a> : null}
           </motion.div>
         ) : null}
       </div>

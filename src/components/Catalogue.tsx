@@ -3,13 +3,13 @@ import type { Photo } from "@/lib/site";
 
 // Catalogue tiles after Boggi (Sahil's pick, 11 Dec 2026): photographs almost edge to edge with thin gaps, a large
 // title and a solid white button on each. Two big tiles, a row of four, or one wide banner.
-export type TileData = { title: string; href: string; cta: string; photos: Photo[]; line?: string; id?: string };
+export type TileData = { title: string; href: string; cta: string; photos: Photo[]; line?: string; id?: string; align?: "left" };
 
 export function CatalogueRow({ tiles, kind }: { tiles: TileData[]; kind: "two" | "four" | "wide" }) {
   return (
     <div className={`catrow catrow--${kind}`}>
       {tiles.map((t, i) => (
-        <Uncover key={t.title} className="ctile" delay={i * 0.08} id={t.id}>
+        <Uncover key={t.title} className={`ctile${t.align ? " ctile--left" : ""}`} delay={i * 0.08} id={t.id}>
           <a className="ctile__link" href={t.href}>
             <span className={`ctile__media${t.photos.length > 1 ? " ctile__media--strip" : ""}`}>
               {t.photos.map((ph) => (

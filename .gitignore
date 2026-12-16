@@ -59,6 +59,8 @@ next-env.d.ts
 # client originals and private source documents (the manifest is kept)
 /images/*.jpeg
 /images/*.mp4
+/images/dononman-drive/
+/images/dononman-site/
 /updates/sources/
 
 .env*

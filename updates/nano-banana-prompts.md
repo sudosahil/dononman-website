@@ -45,3 +45,5 @@ Only crops of him were uploaded to Gemini, never the clients beside him.
 - `workshop-stitching` (new, 16:9): he hand-stitches the lapel of the navy tweed jacket from `craft-lining` at the oak table.
 Every prompt said: keep his identity exactly (face shape, skin tone, hairline, salt-and-pepper stubble, about 50),
 do not beautify, lighten or make him younger.
+
+Later the same day both round 3 pictures were removed for real photographs: see images/manifest.md.
