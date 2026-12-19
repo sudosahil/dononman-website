@@ -15,17 +15,17 @@ export default function AboutPage() {
     <>
       <Nav current="/about-dononman/" />
       <main id="top">
-        <HeroFull title="About Dononman" line="Bespoke tailoring that comes to you, since 2021. No store: the tailor visits your home, hotel or office, and we make the garment in our own workshop." photos={[PHOTO.craft]} />
+        <HeroFull compact title="About Us" line="Bespoke tailoring that comes to you, since 2021. No store: the tailor visits your home, hotel or office, and we make the garment in our own workshop." photos={[PHOTO.stitching, PHOTO.measureShoulder]} />
         <section className="section lux-statement" id="intro" aria-labelledby="intro-h">
           <div className="wrap">
             <h2 id="intro-h">A tailor comes to you with fabric samples. The garment is cut and stitched in our own workshop, and brought back to your door.</h2>
           </div>
         </section>
-        <SplitSection id="what" title="What Dononman makes" photo={PHOTO.measureShoulder}>
+        <SplitSection id="what" title="What Dononman Makes" photo={PHOTO.craft}>
           <p>Suits, tuxedos, blazers, shirts, trousers, waistcoats, Nehru jackets, and Jodhpuri and Prince suits, cut to your measurements in premium Italian fabrics or your own cloth.</p>
           {/* TODO(client): confirm this list, taken from the footer of dononman.com (question 13) */}
           <p>Our clients have come to us from the United Kingdom, Italy, France, Spain, the United States, Canada, Australia, New Zealand and Singapore.</p>
-          {/* Placeholder: the founder story and the team appear here once Dononman sends them (question 8). */}
+          {/* TODO(client): how Dononman started, the founder, the master tailors' experience, the workshop, team photographs, the vision (feedback section 11, question 8) */}
           {PENDING.founderStory ? <p>{PENDING.founderStory}</p> : null}
           {PENDING.team.length ? (
             <ul className="rows">{PENDING.team.map((m) => <li key={m.name}><span className="rows__name">{m.name}</span><span className="rows__value">{m.role}</span></li>)}</ul>

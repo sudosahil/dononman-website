@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 
 export const SITE_URL = "https://dononman.com";
 export const SITE_NAME = "Dononman";
-export const MAIN_ACTION = "Request a home fitting";
+export const MAIN_ACTION = "Request a Home Fitting";
 export const VISIT_CHARGE = "A ₹700 master-visit charge is adjusted against your final invoice.";
 export const PHONE_DISPLAY = "+91 88791 21121";
 export const PHONE_TEL = "tel:+918879121121";
@@ -13,7 +13,24 @@ export const EMAIL = "info@dononman.com";
 // instruction (14 Dec 2026) the city is named only here and in the schema, never in the page copy.
 export const STREET_ADDRESS = "116, V. J. Doshi Building, Gala No. 1, Tokersey Jivraj Road, Sewri";
 export const ADDRESS_LINE = `Workshop: ${STREET_ADDRESS}, Mumbai 400015`;
-export const GOOGLE_REVIEWS = "https://www.google.com/search?q=Dononman+men%27s+tailor+reviews";
+// Dononman's Google Business Profile, as the old site's review widget links it (read 19 Dec 2026).
+export const GOOGLE_REVIEWS = "https://maps.google.com/?cid=14794294592362078263";
+export const MAPS_WORKSHOP = "https://maps.app.goo.gl/jJwdHhK3Tp4ScXT86";
+// From dononman.com's footer and contact page (19 Dec 2026). TODO(client): LinkedIn, if active.
+export const SOCIALS = [
+  { href: "https://www.instagram.com/donon_man/", label: "Instagram" },
+  { href: "https://www.facebook.com/Dononmanmenstailoratdoorstep/", label: "Facebook" },
+] as const;
+// The visit hours on dononman.com/get-in-touch and its terms page (19 Dec 2026). TODO(client): confirm.
+export const HOURS = "10 AM to 9 PM, 7 days a week";
+export const FABRIC_NOTE = "Fabric charges are additional and depend on your selection.";
+// Team feedback (19 Dec 2026, section 14): subject to operational confirmation. TODO(client): confirm Pune.
+export const LOCATIONS = [
+  { name: "Mumbai", line: "Home, hotel and office visits across the city" },
+  { name: "Navi Mumbai", line: "Home and office visits" },
+  { name: "Thane", line: "Home and office visits" },
+  { name: "Pune", line: "Visits by appointment" },
+] as const;
 
 export const SISTER_SITES = [
   { href: "https://dononmaninternational.com", label: "Dononman International" },
@@ -30,7 +47,7 @@ export function sitePath(pathname: string): string {
 }
 
 // Every photo has smaller copies next to it: name-400.webp, name-800.webp, name-1200.webp (only those narrower than the original).
-export type Photo = { src: string; alt: string; w: number; h: number; pos?: string; standIn?: boolean; restyled?: boolean };
+export type Photo = { src: string; alt: string; w: number; h: number; pos?: string; standIn?: boolean; restyled?: boolean; generated?: boolean };
 
 // Dononman's own garments, restyled with Nano Banana (Gemini) from the client's phone photographs on 13 Dec 2026:
 // the garment is kept; the setting, light and models are generated. Models' faces show (client's wish, 13 Dec 2026);
@@ -49,23 +66,55 @@ export const PHOTO = {
   measureCollar: { src: "/photos/measuring-collar.webp", alt: "A tailor's hands hold a tape measure around the collar of a client's white shirt", w: 1600, h: 1600, pos: "30% 40%" },
   samples: { src: "/photos/fabric-samples.webp", alt: "A client and a Dononman consultant go through a book of fabric samples at the client's home", w: 2400, h: 1173, pos: "75% 50%" },
   stitching: { src: "/photos/stitching.webp", alt: "A tailor guides grey cloth under the needle of a sewing machine", w: 960, h: 1080, pos: "50% 0%" },
+  // Generated with Nano Banana (Gemini) on 19 Dec 2026 for the team's feedback (sections 5 and 6): campaign pictures
+  // of generic models, not Dononman's own garments. Prompts: updates/nano-banana-prompts.md.
+  // TODO(client): approve these, or replace them with photographs of Dononman's own garments.
+  heroCampaign: { src: "/photos/hero-campaign.webp", alt: "Three men in a stone hall: one in a black tuxedo, one in a navy two-piece suit, one in an ivory Jodhpuri suit", w: 2400, h: 1350, pos: "72% 45%", generated: true },
+  heroCampaignTall: { src: "/photos/hero-campaign-tall.webp", alt: "Three men in a stone hall: one in a black tuxedo, one in a navy two-piece suit, one in an ivory Jodhpuri suit", w: 1440, h: 1802, pos: "50% 60%", generated: true },
+  threePiece: { src: "/photos/tile-three-piece.webp", alt: "A man in a charcoal three-piece suit, the jacket open over the matching waistcoat, with a burgundy tie", w: 1500, h: 2000, pos: "50% 12%", generated: true },
+  tuxedo: { src: "/photos/tile-tuxedo.webp", alt: "A man in a black peak-lapel tuxedo with a white dress shirt and a black bow tie", w: 1500, h: 2000, pos: "50% 12%", generated: true },
+  trousers: { src: "/photos/tile-trousers.webp", alt: "A man in grey flannel tailored trousers with a sharp crease, a light blue shirt and brown suede loafers", w: 1500, h: 2000, pos: "50% 30%", generated: true },
+  waistcoat: { src: "/photos/tile-waistcoat.webp", alt: "A man in a navy five-button waistcoat over a white shirt and grey tie, with matching trousers", w: 1500, h: 2000, pos: "50% 15%", generated: true },
+  nehru: { src: "/photos/tile-nehru.webp", alt: "A man in a bottle-green Nehru jacket over an ivory kurta and churidar", w: 1500, h: 2000, pos: "50% 15%", generated: true },
+  jodhpuri: { src: "/photos/tile-jodhpuri.webp", alt: "A man in a midnight navy Jodhpuri bandhgala suit with a closed mandarin collar", w: 1500, h: 2000, pos: "50% 12%", generated: true },
   craft: { src: "/photos/craft-lining.webp", alt: "A navy tweed jacket laid open on a cutting table to show its lining and the Dononman label, beside shears, chalk and a tape measure", w: 2400, h: 1350, pos: "60% 50%", restyled: true },
 } satisfies Record<string, Photo>;
 
 
-export const TAILORING = [
-  { key: "suit", name: "Suits", line: "Two-piece and three-piece suits made to your measurements.", from: "from ₹8,000" },
-  { key: "blazer", name: "Blazers", line: "Classic and high-end blazers, half-canvas or full-canvas on request.", from: "from ₹6,500" },
-  { key: "jacket", name: "Sport jackets", line: "Tweed, wool and colour, cut like a blazer.", from: "from ₹6,500" },
-  { key: "waistcoat", name: "Waistcoats", line: "Waistcoats and Nehru jackets.", from: "from ₹4,000" },
-  { key: "shirt", name: "Shirts", line: "Cut to your measurements from your own fabric or ours.", from: "from ₹1,250" },
+// The collection (team feedback, 19 Dec 2026, section 6). Prices are Classic stitching charges from the rate card;
+// a garment without a photograph of its own shows a type card until Dononman sends one (TODO(client)).
+export type Garment = { id: string; name: string; line: string; from: string; photo?: Photo };
+export const COLLECTION: Garment[] = [
+  { id: "two-piece-suits", name: "Two-Piece Suits", line: "Jacket and trousers, cut to your measurements.", from: "Stitching from ₹8,000", photo: PHOTO.greySuit },
+  { id: "three-piece-suits", name: "Three-Piece Suits", line: "A suit with a matching waistcoat.", from: "Stitching from ₹9,999", photo: PHOTO.threePiece },
+  { id: "tuxedos", name: "Tuxedos", line: "Two-piece and three-piece, for evenings and weddings.", from: "Stitching from ₹9,999", photo: PHOTO.tuxedo },
+  { id: "blazers", name: "Blazers", line: "Wool, tweed and colour, worn with trousers or denim.", from: "Stitching from ₹6,500", photo: PHOTO.greenBlazer },
+  { id: "formal-shirts", name: "Formal Shirts", line: "Your fabric or ours.", from: "Stitching from ₹1,250", photo: PHOTO.measureCollar },
+  { id: "trousers", name: "Trousers", line: "Made alone or to go with a jacket.", from: "Stitching from ₹1,500", photo: PHOTO.trousers },
+  { id: "waistcoats", name: "Waistcoats", line: "To wear alone or with a suit.", from: "Stitching from ₹4,000", photo: PHOTO.waistcoat },
+  { id: "nehru-jackets", name: "Nehru Jackets", line: "A band collar, for festive and formal days.", from: "Stitching from ₹4,000", photo: PHOTO.nehru },
+  { id: "jodhpuri-suits", name: "Jodhpuri Suits", line: "Jodhpuri and Prince suits for weddings and ceremonies.", from: "Stitching from ₹9,000", photo: PHOTO.jodhpuri },
+];
+
+export const OCCASIONS = [
+  { name: "Business & Corporate", products: "Formal suits, shirts and trousers", href: "#two-piece-suits" },
+  { name: "Weddings", products: "Tuxedos, three-piece suits and Jodhpuri suits", href: "#jodhpuri-suits" },
+  { name: "Black Tie & Evening", products: "Tuxedos and evening jackets", href: "#tuxedos" },
+  { name: "Smart Casual", products: "Blazers, sport jackets and trousers", href: "#blazers" },
 ] as const;
 
 export const STEPS = [
-  { title: "Send a request by form, call or WhatsApp", text: "Send your name, area and what you need by form, call or WhatsApp. We confirm a day and a time." },
-  { title: "Choose the fabric and be measured at home", text: "The tailor comes to your home, hotel or office with fabric samples, takes your measurements and agrees the design with you." },
-  { title: "Cut and stitched in our workshop", text: "Your garment is cut and stitched in our workshop. Standard orders take 7 to 10 days; express takes 3 days for select garments." }, // TODO(client): express days, garments, charge (question 2)
-  { title: "Fitting and delivery at your door", text: "We bring the finished garment to your door on the agreed date. If the fit needs adjusting, the alterations are free." },
+  { title: "Request a Home Fitting", text: "Share your requirements and preferred location by form, call or WhatsApp. We confirm a day and a time." },
+  { title: "Consultation & Measurements", text: "Our master tailor visits your home, hotel or office with fabric samples, takes your measurements and agrees the design with you." },
+  { title: "Tailoring & Trial", text: "Your garment is cut and stitched in our workshop and fitted on you at a trial. Standard orders take 7 to 10 days." }, // TODO(client): express days, garments, charge (question 2); trials included
+  { title: "Final Delivery", text: "Your finished garment is delivered to your doorstep. If the fit needs adjusting, alterations are free." },
+] as const;
+
+export const WHY = [
+  { title: "We come to you", text: "Fabric selection, measurements and trials at your home, hotel or office. There is no store to visit." },
+  { title: "Our own workshop", text: "Every garment is cut and stitched by our own tailors, not sent out." },
+  { title: "A trial before it is finished", text: "The fit is checked on you before the garment is completed." },
+  { title: "Prices published", text: "Stitching charges with GST are on the rate card. Fabric is priced by the metre." },
 ] as const;
 
 export const CONSTRUCTION = [
@@ -94,23 +143,32 @@ export const REVIEWS = [
   { quote: "Trials were arranged on time and the final delivery was exactly as promised.", name: "Akshay Ranalkar" },
 ] as const;
 
+// Homepage FAQ (team feedback, section 16). Only questions with a confirmed answer are shown.
+// TODO(client): answers for "What happens if I do not place an order after the visit?" (question 4) and
+// "How many trials are included?"; until then they are not shown.
 export const FAQ = [
-  { q: "Where do you come for a fitting?", a: "To your home, hotel or office. Tell us the address when you book, and we confirm the visit." }, // TODO(client): service area no longer named on the page (Sahil, 14 Dec 2026); confirm visits outside it are refused politely
-  { q: "Do I need to visit a store?", a: "No. We have no store. Fabric selection, measurements and delivery all happen at your door." },
-  { q: "Can I use my own fabric for an order?", a: "Yes. Bring your own, or choose from our collection during the visit." },
-  { q: "How long does an order take?", a: "Standard orders take 7 to 10 days. Express takes 3 days for select garments, depending on the fabric and the design." },
-  { q: "What if the order does not fit?", a: "We make alterations free of charge." },
+  { q: "How does doorstep tailoring work?", a: "You request a home fitting. Our master tailor visits you with fabric samples and takes your measurements. The garment is made in our workshop, tried on you, and delivered to your door." },
+  { q: "How much does a customised suit cost?", a: "Two-piece suit stitching starts at ₹8,000 (Classic) and ₹12,000 (High-end), including GST. Fabric is added to that, depending on the cloth you choose." },
+  { q: "Is fabric included in the stitching charges?", a: "No. Fabric charges are additional and depend on your selection: suiting from ₹1,200 to ₹13,000 a metre, shirting from ₹1,100 to ₹4,500 a metre." },
+  { q: "Is there a home visit charge?", a: "Yes. A ₹700 master-visit charge is adjusted against your final invoice." },
+  { q: "Can I provide my own fabric?", a: "Yes. Bring your own, or choose from our collection during the visit." },
+  { q: "How long does delivery take?", a: "Standard orders take 7 to 10 days." },
+  { q: "Do you provide express tailoring?", a: "Yes, in 3 days for select garments, depending on the fabric and the design." },
+  { q: "Are alterations included?", a: "Yes. If the fit needs adjusting after delivery, we make alterations free of charge." },
+  { q: "Which locations do you cover?", a: "Mumbai, Navi Mumbai, Thane and Pune." },
+  { q: "Do you visit hotels and offices?", a: "Yes. We come to your home, hotel or office. Tell us the address when you book." },
   { q: "How do I pay for an order?", a: "By cash, UPI or online transfer. Premium fabrics and bulk orders may need a partial advance." }, // TODO(client): payment methods for foreign clients (question 5)
 ] as const;
 
 export const NAV = [
-  { href: "/tailoring/", label: "Tailoring" },
-  { href: "/how-it-works/", label: "Process" },
-  { href: "/fabrics-craft/", label: "Fabrics" },
+  { href: "/tailoring/", label: "Our Tailoring" },
+  { href: "/how-it-works/", label: "How It Works" },
+  { href: "/fabrics-craft/", label: "Fabrics & Craftsmanship" },
   { href: "/pricing/", label: "Pricing" },
-  { href: "/client-stories/", label: "Reviews" },
-  { href: "/about-dononman/", label: "About" },
+  { href: "/client-stories/", label: "Client Stories" },
+  { href: "/about-dononman/", label: "About Us" },
 ] as const;
+
 
 // Facts still to come from Dononman (report, open questions). Each is used only when it is filled in;
 // until then the site shows nothing in its place, never a guess.

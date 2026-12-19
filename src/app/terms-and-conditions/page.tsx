@@ -13,8 +13,8 @@ export default function TermsPage() {
     <>
     <Nav />
     <main id="top">
-      <section className="section" aria-labelledby="page-h"><div className="wrap stack-4"><h1 id="page-h">Terms and conditions</h1><p className="t-lead">What we confirm today. The full terms from the previous website are being moved over.</p></div></section>
-      {/* TODO(client): migrate the full terms text from the old site. Nothing here is invented. */}
+      <section className="section" aria-labelledby="page-h"><div className="wrap stack-4"><h1 id="page-h">Terms and conditions</h1><p className="t-lead">Prices, the home visit, timing and payment for Dononman orders.</p></div></section>
+      {/* TODO(client): the full approved terms. The old site's terms (50% payment after the visit, ₹1,000 or ₹300 visiting charges, express at +10%) conflict with the current rate card: to be confirmed before launch. */}
       <section className="section">
         <div className="wrap"><div className="stack-4" style={{ maxWidth: "62ch" }}>
           <h2 className="h3">Prices</h2>

@@ -47,3 +47,18 @@ Every prompt said: keep his identity exactly (face shape, skin tone, hairline, s
 do not beautify, lighten or make him younger.
 
 Later the same day both round 3 pictures were removed for real photographs: see images/manifest.md.
+
+## Round 4 (19 Dec 2026): the team's feedback, sections 5 and 6
+Generated from scratch (not from Dononman's garments) at gemini.google.com/image, Sahil's account. Originals:
+`images/generated/`; web copies in `public/photos/` with the Gemini sparkle patched out.
+- `hero-campaign` (16:9): three realistic Indian men in their thirties in a limestone hall with an arched doorway and
+  oak herringbone floor, window light from the left; black shawl-lapel tuxedo, navy two-piece suit, ivory Jodhpuri
+  bandhgala; the group in the right half, the left half quiet wall for the headline. Medium-format, warm neutral
+  grade, natural skin, no text.
+- `hero-campaign-tall` (4:5): the same scene recomposed for phones, the men full length in the lower two thirds.
+- Garment tiles (3:4, one chat, "same catalogue series"): one man on a warm beige-grey seamless backdrop, full length,
+  even studio light. Charcoal three-piece suit (jacket open over the waistcoat); black peak-lapel tuxedo; grey
+  flannel trousers with a light blue shirt; navy five-button waistcoat; bottle-green Nehru jacket over an ivory
+  kurta; midnight navy Jodhpuri bandhgala. Gemini first kept one model for all six; at Sahil's request five were
+  redone in separate chats with different men (older man with glasses, East African, European, Sikh, East Asian);
+  the three-piece suit keeps the first model.

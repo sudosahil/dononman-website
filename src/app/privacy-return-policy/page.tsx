@@ -13,11 +13,12 @@ export default function PrivacyPage() {
     <>
     <Nav />
     <main id="top">
-      <section className="section" aria-labelledby="page-h"><div className="wrap stack-4"><h1 id="page-h">Privacy and return policy</h1><p className="t-lead">What we confirm today. The full policy text from the previous website is being moved over.</p></div></section>
-      {/* TODO(client): migrate the full privacy and return policy text from the old site (section 5, item 7). Nothing here is invented. */}
+      <section className="section" aria-labelledby="page-h"><div className="wrap stack-4"><h1 id="page-h">Privacy and return policy</h1><p className="t-lead">How we handle your details, and what we do if a garment needs adjusting.</p></div></section>
+      {/* TODO(client): the full approved privacy and return policy. The old site's text names a ₹1,000 visiting charge and a 7-day alteration window, which conflict with the current rate card: to be confirmed before launch. */}
       <section className="section">
         <div className="wrap"><div className="stack-4" style={{ maxWidth: "62ch" }}>
-          <h2 className="h3">Fit and alterations</h2>
+          <h2 className="h3" id="returns">Returns and alterations</h2>
+          <p>Every garment is made to your measurements, so it cannot be returned once the order is confirmed.</p>
           <p>If the fit needs adjusting, we make alterations free of charge.</p>
           <h2 className="h3">Home visit charge</h2>
           <p>{VISIT_CHARGE}</p>
