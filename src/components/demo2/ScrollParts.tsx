@@ -67,7 +67,7 @@ export function PinnedSteps({ steps }: { steps: Step[] }) {
         {steps.map((s, i) => (
           <li key={s.title} className={i === on ? "is-on" : undefined}>
             <img src={s.photo.src.replace(".webp", "-800.webp")} alt={s.photo.alt} width={s.photo.w} height={s.photo.h} loading="lazy" style={{ objectPosition: s.photo.pos }} />
-            <span aria-hidden="true">{i + 1}</span><h3>{s.title}</h3><p>{s.line}</p>
+            <h3>{s.title}</h3><p>{s.line}</p>
           </li>
         ))}
       </ol>

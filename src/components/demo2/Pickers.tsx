@@ -54,14 +54,13 @@ const POINTS = [
   { name: "Initials", line: "Your initials, sewn inside the jacket.", x: 58.9, y: 54 },
 ];
 
-// The points on the jacket and the list beside it are the same five choices.
+// Choosing a detail brings the photograph closer to that part of the jacket.
 export function JacketPoints() {
   const [on, setOn] = useState(0);
   return (
     <div className="points">
       <div className="points__frame"><div className="points__photo">
-        <img src={PHOTO.craft.src} srcSet="/photos/craft-lining-1200.webp 1200w, /photos/craft-lining.webp 2400w" sizes="(max-width: 899px) 190vw, 100vw" alt={PHOTO.craft.alt} width={PHOTO.craft.w} height={PHOTO.craft.h} loading="lazy" />
-        {POINTS.map((p, i) => <button key={p.name} type="button" className={i === on ? "is-on" : undefined} style={{ left: `${p.x}%`, top: `${p.y}%` }} aria-label={p.name} aria-pressed={i === on} onClick={() => setOn(i)} onPointerEnter={() => setOn(i)} />)}
+        <img src={PHOTO.craft.src} srcSet="/photos/craft-lining-1200.webp 1200w, /photos/craft-lining.webp 2400w" sizes="(max-width: 899px) 190vw, 100vw" alt={PHOTO.craft.alt} width={PHOTO.craft.w} height={PHOTO.craft.h} loading="lazy" style={{ transformOrigin: `${POINTS[on].x}% ${POINTS[on].y}%` }} />
       </div></div>
       <div className="points__card">
         <h2 id="detail-h">Every Detail, Tailored to You</h2>
@@ -90,7 +89,6 @@ export function Quotes({ reviews }: { reviews: readonly { name: string; quote: s
       </div>
       <div className="say__nav">
         <Arrow back label="Previous review" onClick={() => go(-1)} /><Arrow label="Next review" onClick={() => go(1)} />
-        <span aria-hidden="true">{reviews.map((r, i) => <i key={r.name} className={i === on ? "is-on" : undefined} />)}</span>
       </div>
     </div>
   );

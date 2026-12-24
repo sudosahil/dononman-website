@@ -6,7 +6,7 @@ import { ABOUT, collection, occasions, type DemoBase, type DemoLink } from "./me
 const Links = ({ links }: { links: readonly DemoLink[] }) => <ul>{links.map(([href, label]) => <li key={label}><a href={href}>{label}</a></li>)}</ul>;
 
 // Sticky header. Panels open on hover or on a press of their button; Escape, a link or a press outside closes them.
-export function DemoHeader({ base = "/demo" }: { base?: DemoBase }) {
+export function DemoHeader({ base = "/demo", tools }: { base?: DemoBase; tools?: React.ReactNode }) {
   const COLLECTION = collection(base);
   const OCCASIONS = occasions(base);
   const FITTING = `${base}/home/#fitting`;
@@ -54,6 +54,7 @@ export function DemoHeader({ base = "/demo" }: { base?: DemoBase }) {
             {panel("about", "About Us", <Links links={ABOUT} />)}
           </ul>
         </nav>
+        {tools}
         <a className="button top__cta" href={FITTING}>Request a Home Fitting</a>
         <button className="top__toggle" type="button" aria-expanded={menu} aria-controls="menu-phone" onClick={() => setOpen(menu ? null : "menu")}>{menu ? "Close" : "Menu"}</button>
       </div>
