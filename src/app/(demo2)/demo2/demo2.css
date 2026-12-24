@@ -187,7 +187,7 @@ main, .foot, .top__panel, .sheet { text-align: center; }
 .prices caption, .prices :is(th, td), .prices :is(td, thead th:not(:first-child)) { text-align: center; padding-inline: 8px; }
 .index__list a { justify-content: center; }
 .index__list a > span { text-align: center; }
-@media (min-width: 900px) { .index__list .is-on strong { transform: scale(1.06); } #occasions-h + .index .index__list a { flex-direction: column; align-items: center; gap: 6px; } }
+@media (min-width: 900px) { .index__list .is-on strong { transform: scale(1.06); } }
 @media (max-width: 899px) { .index__list a { grid-template-columns: 1fr; justify-items: center; gap: 6px; padding-block: 20px; } .index__list a > img { grid-row: auto; width: 132px; height: 164px; margin-bottom: 6px; } }
 .points__card li button { text-align: center; }
 .points__card li.is-on button { font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 7px; }

@@ -3,10 +3,10 @@ import { BookingForm } from "@/components/BookingForm";
 import { HeroFull } from "@/components/HeroFull";
 import { Pic } from "@/components/Pic";
 import { DemoFaqs } from "@/components/demo/DemoParts";
-import { COLLECTION, OCCASIONS, tile } from "@/components/demo2/items";
+import { COLLECTION, tile } from "@/components/demo2/items";
 import { Tiles } from "@/components/demo2/Original";
 import { PinnedSteps, type Step } from "@/components/demo2/PinnedSteps";
-import { IndexList, JacketPoints, Panels, Quotes } from "@/components/demo2/Pickers";
+import { JacketPoints, Panels, Quotes } from "@/components/demo2/Pickers";
 import { FAQ_HOME } from "@/lib/faqs";
 import { PLACES } from "@/lib/locations";
 import { GOOGLE_REVIEWS, PHONE_DISPLAY, PHONE_TEL, PHOTO, RATES, REVIEWS, WHATSAPP } from "@/lib/site";
@@ -31,15 +31,11 @@ export default function Demo2Home() {
 
       <section aria-label="Suits and blazers"><Tiles items={[COLLECTION[0], COLLECTION[2]].map((g) => tile(g))} /></section>
 
-      <section className="band" id="collection" aria-labelledby="collection-h">
-        <div className="wrap"><div className="head"><h2 id="collection-h">Explore Our Collection</h2><a className="more" href="/demo2/tailoring/">View All Collections</a></div><IndexList items={COLLECTION} /></div>
-      </section>
-
       <section aria-label="The home fitting"><Tiles wide items={[{ name: "The Home Fitting", line: "The tailor comes to you with fabric samples, and checks the fit on you before the suit is finished.", cta: "See How It Works", href: "/how-it-works/", photo: PHOTO.fittingWide }]} /></section>
 
-      <section className="band band--flush" aria-labelledby="occasions-h">
-        <div className="wrap head"><h2 id="occasions-h">Tailored for Every Occasion</h2></div>
-        <Panels items={OCCASIONS} />
+      <section className="band band--flush" id="collection" aria-labelledby="occasions-h">
+        <div className="wrap head"><h2 id="occasions-h">Tailored for Every Occasion</h2><a className="more" href="/demo2/tailoring/">View All Collections</a></div>
+        <Panels items={COLLECTION} />
       </section>
 
       <section className="band band--ivory" aria-labelledby="steps-h">

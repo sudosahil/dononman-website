@@ -67,6 +67,9 @@ export const PHOTO = {
   threePiece: { src: "/photos/tile-three-piece.webp", alt: "A man in a charcoal three-piece suit, the jacket open over the matching waistcoat, with a burgundy tie", w: 1500, h: 2000, pos: "50% 12%", generated: true },
   tuxedo: { src: "/photos/tile-tuxedo.webp", alt: "A man in a black peak-lapel tuxedo with a white dress shirt and a black bow tie", w: 1500, h: 2000, pos: "50% 12%", generated: true },
   trousers: { src: "/photos/tile-trousers.webp", alt: "A man in grey flannel tailored trousers with a sharp crease, a light blue shirt and brown suede loafers", w: 1500, h: 2000, pos: "50% 30%", generated: true },
+  // two crops of the photograph above, so a shirt and trousers can stand side by side without the same face twice
+  blueShirt: { src: "/photos/tile-blue-shirt.webp", alt: "A man in a light blue button-down shirt, the sleeves turned back, with grey tailored trousers", w: 1200, h: 1600, pos: "50% 10%", generated: true },
+  flannelTrousers: { src: "/photos/tile-flannel-trousers.webp", alt: "Grey flannel tailored trousers with a sharp crease, worn with a brown belt and suede loafers", w: 1200, h: 1600, pos: "42% 50%", generated: true },
   waistcoat: { src: "/photos/tile-waistcoat.webp", alt: "A man in a navy five-button waistcoat over a white shirt and grey tie, with matching trousers", w: 1500, h: 2000, pos: "50% 15%", generated: true },
   nehru: { src: "/photos/tile-nehru.webp", alt: "A man in a bottle-green Nehru jacket over an ivory kurta and churidar", w: 1500, h: 2000, pos: "50% 15%", generated: true },
   jodhpuri: { src: "/photos/tile-jodhpuri.webp", alt: "A man in a midnight navy Jodhpuri bandhgala suit with a closed mandarin collar", w: 1500, h: 2000, pos: "50% 12%", generated: true },

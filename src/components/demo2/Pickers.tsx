@@ -15,7 +15,7 @@ export function Panels({ items }: { items: Item[] }) {
         <li key={g.name} className={i === on ? "is-on" : undefined}>
           <a href={g.href} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)}>
             <img src={small(g.photo, 800)} alt={g.photo.alt} width={g.photo.w} height={g.photo.h} loading="lazy" style={{ objectPosition: g.photo.pos }} />
-            <span className="panels__text"><strong>{g.name}</strong><span>{g.from ? `Stitching from ${g.from}` : g.line}</span></span>
+            <span className="panels__text"><strong>{g.name}</strong><span>Stitching from {g.from}</span></span>
           </a>
         </li>
       ))}
@@ -33,7 +33,7 @@ export function IndexList({ items }: { items: Item[] }) {
           <li key={o.name} className={i === on ? "is-on" : undefined}>
             <a href={o.href} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)}>
               <img src={small(o.photo, 400)} alt="" width={400} height={533} loading="lazy" style={{ objectPosition: o.photo.pos }} />
-              <strong>{o.name}</strong><span>{o.from ? `from ${o.from}` : o.line}</span>
+              <strong>{o.name}</strong><span>from {o.from}</span>
             </a>
           </li>
         ))}
