@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { Pic } from "@/components/Pic";
 import { DemoFaqs } from "@/components/demo/DemoParts";
-import { INDIAN, SUITS, WESTERN } from "@/components/demo2/items";
-import { IndexList, Rail, type Item } from "@/components/demo2/Pickers";
+import { INDIAN, SUITS, WESTERN, tile } from "@/components/demo2/items";
+import { Hero, Tiles } from "@/components/demo2/Original";
+import { IndexList, Rail } from "@/components/demo2/Pickers";
 import { FAQ_FABRIC } from "@/lib/faqs";
 import { PHOTO } from "@/lib/site";
 
@@ -16,33 +17,18 @@ const TIERS = [
   ["Full bespoke", "Handmade, with a full canvas.", "₹35,000"],
 ];
 
-// Sahil's edge-to-edge tiles: the name on the photograph, a white button under it.
-function Tiles({ items }: { items: Item[] }) {
-  return (
-    <ul className="tiles">
-      {items.map((g) => (
-        <li key={g.name} id={g.id}><a href={g.href}>
-          <Pic photo={g.photo} sizes="(max-width: 699px) 100vw, 50vw" />
-          <span className="tiles__text"><strong>{g.name}</strong><span>Stitching from {g.from}</span><span className="button button--white">See {g.name}</span></span>
-        </a></li>
-      ))}
-    </ul>
-  );
-}
-
 export default function Demo2Tailoring() {
   return (
     <>
-      <section className="indexhero" aria-labelledby="hero-h">
-        <div className="wrap">
-          <div className="indexhero__head"><h1 id="hero-h">Our Collection</h1><p>Measured at your home, hotel or office, and made in our own workshop. Prices are for stitching, fabric is extra.</p></div>
-          <IndexList items={INDEX} />
-        </div>
+      <Hero title="Our Collection" line="Suits, blazers, shirts and occasionwear, cut to measurements a tailor takes at your home, hotel or office." action="/demo2/home/#fitting" second={{ href: "/pricing/", label: "View Pricing" }} />
+
+      <section className="band" aria-labelledby="all-h">
+        <div className="wrap"><div className="head"><h2 id="all-h">Everything We Make</h2><p>Prices are for stitching, with GST. Fabric is extra.</p></div><IndexList items={INDEX} /></div>
       </section>
 
       <section className="band band--flush" id="suits" aria-labelledby="suits-h">
         <div className="wrap head"><h2 id="suits-h">Suits</h2><p>For work, weddings and travel.</p></div>
-        <Tiles items={SUITS} />
+        <Tiles items={SUITS.map((g) => tile(g))} />
       </section>
 
       <section className="band band--ivory" id="western-wear" aria-labelledby="western-h">
@@ -52,7 +38,7 @@ export default function Demo2Tailoring() {
 
       <section className="band band--flush" id="indian-occasionwear" aria-labelledby="indian-h">
         <div className="wrap head"><h2 id="indian-h">Indian Occasionwear</h2><p>Closed collars for weddings and ceremonies.</p></div>
-        <Tiles items={INDIAN} />
+        <Tiles items={INDIAN.map((g) => tile(g))} />
       </section>
 
       <section className="band band--navy" id="construction" aria-labelledby="construction-h">

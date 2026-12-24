@@ -15,7 +15,7 @@ export function Panels({ items }: { items: Item[] }) {
         <li key={g.name} className={i === on ? "is-on" : undefined}>
           <a href={g.href} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)}>
             <img src={small(g.photo, 800)} alt={g.photo.alt} width={g.photo.w} height={g.photo.h} loading="lazy" style={{ objectPosition: g.photo.pos }} />
-            <span className="panels__text"><strong>{g.name}</strong><span>Stitching from {g.from}</span></span>
+            <span className="panels__text"><strong>{g.name}</strong><span>{g.from ? `Stitching from ${g.from}` : g.line}</span></span>
           </a>
         </li>
       ))}

@@ -10,7 +10,7 @@ import { animate } from "motion";
 // a returning visit skip it entirely (the head script decides before the first paint: html.intro).
 const KEY = "dn-intro-seen";
 
-export function Intro() {
+export function Intro({ logoAt = "header.nav .logo-img .logo-ink" }: { logoAt?: string }) {
   const [on, setOn] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -36,7 +36,7 @@ export function Intro() {
     const fly = async () => {
       if (done.current) return;
       const el = root.current, v = video.current, l = logo.current;
-      const target = document.querySelector<HTMLImageElement>("header.nav .logo-img .logo-ink");
+      const target = document.querySelector<HTMLImageElement>(logoAt);
       if (!el || !v || !l || !target) return finish();
       // where the wordmark sits in the film: centred, about 78% of the film's width
       const vr = v.getBoundingClientRect();
@@ -77,7 +77,7 @@ export function Intro() {
     window.addEventListener("keydown", onKey);
     root.current?.addEventListener("click", skip);
     return () => { clearTimeout(guard); window.removeEventListener("keydown", onKey); v?.removeEventListener("ended", fly); v?.removeEventListener("timeupdate", onTime); };
-  }, [on]);
+  }, [on, logoAt]);
 
   if (!on) return null;
   return (

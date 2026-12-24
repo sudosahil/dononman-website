@@ -1,15 +1,13 @@
 "use client";
 
-const KEY = "dononman-theme";
-// Runs before the first paint, so a page chosen dark never flashes light. Light is the default.
-export const THEME_SCRIPT = `try{if(localStorage.getItem("${KEY}")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}`;
+import { THEME_KEY } from "./boot";
 
 export function ThemeToggle() {
   const flip = () => {
     const root = document.documentElement;
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
-    try { localStorage.setItem(KEY, next); } catch { /* private windows may refuse storage; the choice then lasts for this page */ }
+    try { localStorage.setItem(THEME_KEY, next); } catch { /* private windows may refuse storage; the choice then lasts for this page */ }
   };
   return (
     <button className="theme" type="button" onClick={flip} aria-label="Switch between light and dark">

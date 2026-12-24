@@ -12,7 +12,7 @@ export function StickyCta({ base = "/demo" }: { base?: DemoBase }) {
       for (const e of entries) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); }
       setShow(seen.size === 0);
     });
-    document.querySelectorAll(".hero, .open, .indexhero, #fitting, .closing, .foot").forEach((el) => io.observe(el));
+    document.querySelectorAll(".hero, .hfull, #fitting, .closing, .foot").forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, []);
   return <a className="stickycta button" href={`${base}/home/#fitting`} hidden={!show}>Request a Home Fitting</a>;

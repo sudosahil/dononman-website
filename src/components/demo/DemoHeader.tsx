@@ -6,7 +6,7 @@ import { ABOUT, collection, occasions, type DemoBase, type DemoLink } from "./me
 const Links = ({ links }: { links: readonly DemoLink[] }) => <ul>{links.map(([href, label]) => <li key={label}><a href={href}>{label}</a></li>)}</ul>;
 
 // Sticky header. Panels open on hover or on a press of their button; Escape, a link or a press outside closes them.
-export function DemoHeader({ base = "/demo", tools }: { base?: DemoBase; tools?: React.ReactNode }) {
+export function DemoHeader({ base = "/demo", logo = "/logo/dononman-wordmark.png", tools }: { base?: DemoBase; logo?: string; tools?: React.ReactNode }) {
   const COLLECTION = collection(base);
   const OCCASIONS = occasions(base);
   const FITTING = `${base}/home/#fitting`;
@@ -38,7 +38,7 @@ export function DemoHeader({ base = "/demo", tools }: { base?: DemoBase; tools?:
   return (
     <header className="top" ref={root} onClick={(e: React.MouseEvent<HTMLElement>) => { if ((e.target as Element).closest("a")) setOpen(null); }}>
       <div className="wrap top__bar">
-        <a className="top__logo" href={`${base}/home/`}><img src="/logo/dononman-wordmark.png" alt="Dononman, home" width={640} height={89} /></a>
+        <a className="top__logo" href={`${base}/home/`}><img src={logo} alt="Dononman, home" width={640} height={89} /></a>
         <nav className="top__nav" aria-label="Main">
           <ul>
             {panel("collection", "Our Collection", (
