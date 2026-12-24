@@ -9,12 +9,12 @@ const LINKS: { label: string; href?: string; d: string }[] = [
   { label: "YouTube", href: "https://www.youtube.com/@DONONMANBESPOKETAILORONDOOR", d: "M21.600 7.200a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4a2.500 2.500 0 0 0-1.800 1.800C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800ZM10 15V9l5.200 3L10 15Z" },
 ];
 
-export function Social({ dark = false }: { dark?: boolean }) {
+export function Social({ float = false }: { float?: boolean }) {
   return (
-    <ul className={`social${dark ? " social--dark" : ""}`} aria-label="Dononman on social media">
+    <ul className={`social${float ? " social--float" : ""}`} aria-label={float ? "Follow or message Dononman" : "Dononman on social media"}>
       {LINKS.map(({ label, href, d }) => {
         const icon = <svg viewBox="0 0 24 24" aria-hidden="true"><path fillRule="evenodd" d={d} /></svg>;
-        return <li key={label}>{href ? <a href={href} aria-label={label}>{icon}</a> : <span role="img" aria-label={label}>{icon}</span>}</li>;
+        return <li key={label}>{href ? <a href={href} aria-label={label} title={label}>{icon}</a> : <span role="img" aria-label={label}>{icon}</span>}</li>;
       })}
     </ul>
   );

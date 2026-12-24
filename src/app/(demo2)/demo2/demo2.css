@@ -58,25 +58,6 @@ h2 { font-size: clamp(32px, 3.9vw, 60px); line-height: 1.08; }
   .index__list a > span { align-self: start; text-align: left; }
 }
 
-/* steps beside a photograph that stays */
-.pin { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 7vw, 120px); margin-top: clamp(28px, 4vw, 56px); }
-.pin__photo { position: sticky; top: calc(var(--bar) + 32px); height: calc(100svh - var(--bar) - 64px); max-height: 760px; overflow: hidden; }
-.pin__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.6s; }
-.pin__photo img.is-on { opacity: 1; }
-.pin__steps li { display: grid; align-content: center; gap: 14px; min-height: 68svh; transition: opacity 0.4s; }
-.pin__steps img { display: none; }
-.pin__steps h3 { font-size: clamp(30px, 3.3vw, 50px); line-height: 1.1; }
-.pin__steps p { max-width: 36ch; font-size: 18px; }
-@media (min-width: 900px) { .pin__steps li:not(.is-on) { opacity: 0.6; } }
-@media (max-width: 899px) {
-  .pin { grid-template-columns: 1fr; }
-  .pin__photo { display: none; }
-  .pin__steps { display: grid; gap: 48px; }
-  .pin__steps li { min-height: 0; gap: 10px; }
-  .pin__steps img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3.4; object-fit: cover; margin-bottom: 10px; }
-  .pin__steps p { font-size: 16px; }
-}
-
 /* points on the jacket */
 .points { position: relative; background: var(--ivory); }
 .points__frame { overflow: hidden; }
@@ -248,7 +229,6 @@ html.intro .top__logo img { visibility: hidden; }
 @media (max-width: 899px) { .panels strong { font-size: 26px; } }
 .tiers strong { font-weight: 500; }
 .foot h2 { font: 600 16px/1.3 var(--font), sans-serif; letter-spacing: 0; }
-.pin__steps li { justify-items: center; }
 
 /* ---- the main site's navbar and hero, at its measurements (public/site.css) ---- */
 @media (max-width: 1023px) { :root { --side: 48px; } }

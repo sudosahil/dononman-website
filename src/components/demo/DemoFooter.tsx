@@ -29,11 +29,11 @@ export function DemoFooter({ base = "/demo" }: { base?: DemoBase }) {
           {columns(base).map((c) => <nav key={c.title} aria-label={c.title}><h2>{c.title}</h2><ul>{c.links.map(([href, label]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></nav>)}
         </div>
         <div className="foot__lists">
-          <p><span>We visit</span>{PLACES.map((p) => <a key={p.slug} href={`/locations/${p.slug}/`}>{p.name}</a>)}</p>
+          {base === "/demo2" ? <p><span>We visit</span>{PLACES.map((p) => <a key={p.slug} href={`/locations/${p.slug}/`}>{p.name}</a>)}</p> : null}
           <p><span>Our group</span>{SISTER_SITES.map((s) => <a key={s.href} href={s.href}>{s.label}</a>)}</p>
           <p><span>Follow us</span>{SOCIALS.map((s) => <a key={s.href} href={s.href}>{s.label}</a>)}</p>
         </div>
-        <p className="foot__legal"><span>&copy; 2026 Dononman</span><span>Some photographs are created or restyled with AI.</span></p>
+        <p className="foot__legal"><span>&copy; 2026 Dononman</span>{base === "/demo2" ? <span>Some photographs are created or restyled with AI.</span> : null}</p>
       </div>
     </footer>
   );
