@@ -146,23 +146,28 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; le
 @media (max-width: 899px) { .cards--four, .cards--three { grid-template-columns: 1fr 1fr; } .card__photo { margin-bottom: 12px; } .cards--four .card__price { font-size: 14px; } .cards--three .card__options { display: none; } }
 @media (max-width: 599px) { .cards--two { grid-template-columns: 1fr; } }
 
-/* occasions: wide cards that stack; each stays put while the next one slides up over it */
-.stack { display: grid; gap: 20px; margin-top: clamp(28px, 3.4vw, 48px); padding-inline: clamp(12px, 1.6vw, 28px); }
-.stack li { position: sticky; top: calc(var(--bar) + 12px + var(--i) * 12px); height: min(calc(100svh - var(--bar) - 72px), 820px); min-height: 440px; }
-.stack a { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; color: #fff; text-decoration: none; background: #b0a391; box-shadow: 0 -10px 30px rgb(6 12 34 / 0.32); }
-.stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 0; }
-.stack a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 34 79 / 0.92) 0%, rgb(20 34 79 / 0.78) 34%, transparent 64%); }
-.stack__text { position: relative; z-index: 1; display: grid; justify-items: start; gap: clamp(12px, 1.4vw, 22px); width: min(54%, 900px); padding-left: clamp(24px, 5vw, 88px); }
-.stack strong { font-weight: 500; font-size: clamp(40px, 5.6vw, 96px); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
-.stack__text > span { font-size: clamp(17px, 1.5vw, 24px); line-height: 1.45; }
-.stack__text > .more { margin-top: 6px; font-size: 17px; color: #fff; }
+/* occasions: one full screen that holds still while its photographs fade into each other; the first lies on top and fades
+   away to show the next behind it */
+.fade { position: relative; height: calc(100svh - var(--bar) + var(--last) * 90svh); min-height: calc(480px + var(--last) * 90svh); }
+.fade__stage { position: sticky; top: var(--bar); display: flex; align-items: center; height: calc(100svh - var(--bar)); min-height: 480px; overflow: hidden; isolation: isolate; background: #b0a391; }
+.fade__stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 0; transition: opacity 0.9s ease-in-out; }
+.fade__stage > img.is-past { opacity: 0; }
+.fade__panel { position: relative; z-index: 5; width: min(50%, 790px); margin-left: max(var(--gut), calc((100vw - 1440px) / 2 + var(--gut))); padding: clamp(28px, 3.6vw, 64px); background: rgb(20 34 79 / 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); color: #fff; }
+.fade__panel h2 { color: #ecdcbc; font-size: clamp(17px, 1.4vw, 22px); line-height: 1.3; letter-spacing: 0; }
+.fade__texts { display: grid; margin-top: clamp(16px, 2vw, 32px); }
+.fade__texts li { grid-area: 1 / 1; visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0.3s; }
+.fade__texts li.is-on { visibility: visible; opacity: 1; transition: opacity 0.5s 0.3s, visibility 0s 0.3s; }
+.fade__texts h3 { color: #fff; font-weight: 500; font-size: clamp(38px, 5vw, 88px); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
+.fade__texts p { margin-top: clamp(12px, 1.4vw, 22px); font-size: clamp(17px, 1.5vw, 24px); line-height: 1.45; }
+.fade__texts .more { margin-top: 12px; color: #fff; font-size: 17px; }
+.fade__nav { display: flex; gap: 8px; margin-top: clamp(12px, 1.6vw, 28px); }
+.fade__nav button { position: relative; flex: 0 1 56px; height: 32px; padding: 0; border: 0; background: linear-gradient(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.4)) center / 100% 3px no-repeat; cursor: pointer; }
+.fade__nav button[aria-current] { background-image: linear-gradient(#fff, #fff); }
+.fade :focus-visible { outline-color: #fff; }
 @media (max-width: 899px) {
-  .stack { gap: 14px; }
-  .stack li { height: min(calc(100svh - var(--bar) - 130px), 600px); min-height: 380px; }
-  .stack a { align-items: flex-end; }
-  .stack img { object-position: 73% 0; }
-  .stack a::after { background: linear-gradient(transparent 34%, rgb(20 34 79 / 0.82) 66%, rgb(20 34 79 / 0.96)); }
-  .stack__text { width: 100%; padding: 0 22px 26px; gap: 10px; }
+  .fade__stage { align-items: flex-end; }
+  .fade__stage > img { object-position: 73% 0; }
+  .fade__panel { width: auto; flex: 1; margin: 0 16px 76px; padding: 22px 20px 12px; }
 }
 
 /* expanding garment panels */
@@ -288,11 +293,22 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; le
 
 /* social icons; one that is not a link waits for the client's address */
 .social { display: flex; flex-wrap: wrap; gap: 10px; }
-.social :is(a, span) { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgb(184 155 106 / 0.7); border-radius: 50%; color: #fff; transition: background-color 0.25s, color 0.25s; }
+.social :is(a, span) { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--navy); transition: background-color 0.25s; }
 .social a:hover { background: var(--gold); color: var(--navy); }
-.social svg { width: 22px; height: 22px; fill: currentColor; }
+.social svg { width: 25px; height: 25px; fill: currentColor; }
 .foot .social { margin-top: 22px; }
 .foot .social li { padding: 0; }
-.foot .social a { display: grid; padding: 0; }
+.foot .social a { display: grid; padding: 0; color: var(--navy); }
 .social--dark { margin-top: 24px; }
-.social--dark :is(a, span) { color: var(--navy); border-color: var(--rule); }
+.social--dark :is(a, span) { background: var(--navy); color: #fff; }
+/* the strip above the menu */
+.strip { background: var(--navy); color: #fff; font-size: 15px; }
+.strip .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+.strip a { text-decoration: none; }
+.strip .social { gap: 4px; }
+.strip .social :is(a, span) { width: 44px; height: 44px; background: none; color: #fff; }
+.strip .social a:hover { color: #dcc79f; }
+.strip .social svg { width: 23px; height: 23px; }
+.strip ~ main .hero:not(.hero--inner) { min-height: min(calc(100svh - var(--bar) - 48px), 860px); }
+@media (max-width: 899px) { .strip ~ main .hero:not(.hero--inner) { min-height: 0; } }
+.strip ~ .top .sheet { padding-bottom: 88px; }

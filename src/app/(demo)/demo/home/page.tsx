@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { BookingForm } from "@/components/BookingForm";
 import { Pic } from "@/components/Pic";
 import { DemoFaqs } from "@/components/demo/DemoParts";
-import { OccasionCards } from "@/components/demo/OccasionCards";
+import { OccasionFade } from "@/components/demo/OccasionFade";
 import { Social } from "@/components/demo/Social";
 import { collection } from "@/components/demo2/items";
 import { Panels } from "@/components/demo2/Pickers";
@@ -54,10 +54,7 @@ export default function DemoHome() {
         <Panels items={collection("/demo")} />
       </section>
 
-      <section className="band band--navy" aria-labelledby="occasions-h">
-        <div className="wrap"><h2 id="occasions-h">Tailored for Every Occasion</h2></div>
-        <OccasionCards />
-      </section>
+      <OccasionFade />
 
       <section className="band" aria-labelledby="steps-h">
         <div className="wrap split">
