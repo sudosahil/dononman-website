@@ -73,6 +73,12 @@ export const PHOTO = {
   waistcoat: { src: "/photos/tile-waistcoat.webp", alt: "A man in a navy five-button waistcoat over a white shirt and grey tie, with matching trousers", w: 1500, h: 2000, pos: "50% 15%", generated: true },
   nehru: { src: "/photos/tile-nehru.webp", alt: "A man in a bottle-green Nehru jacket over an ivory kurta and churidar", w: 1500, h: 2000, pos: "50% 15%", generated: true },
   jodhpuri: { src: "/photos/tile-jodhpuri.webp", alt: "A man in a midnight navy Jodhpuri bandhgala suit with a closed mandarin collar", w: 1500, h: 2000, pos: "50% 12%", generated: true },
+  // The four occasions as one matching set (24 Dec 2026): the studio pictures above with their plain backdrop widened and
+  // the men brought to one size and place. Nothing about the men or the clothes was changed.
+  occasionBusiness: { src: "/photos/occasion-business.webp", alt: "A man in a light grey two-piece suit and a pale blue shirt", w: 2400, h: 1350, restyled: true },
+  occasionWeddings: { src: "/photos/occasion-weddings.webp", alt: "A man in a midnight navy Jodhpuri suit with a closed collar", w: 2400, h: 1350, generated: true },
+  occasionEvening: { src: "/photos/occasion-evening.webp", alt: "A man in a black tuxedo with a black bow tie", w: 2400, h: 1350, generated: true },
+  occasionCasual: { src: "/photos/occasion-casual.webp", alt: "A man in a rust red wool sport jacket and an open white shirt", w: 2400, h: 1350, restyled: true },
   craft: { src: "/photos/craft-lining.webp", alt: "A navy tweed jacket laid open on a cutting table to show its lining and the Dononman label, beside shears, chalk and a tape measure", w: 2400, h: 1350, pos: "60% 50%", restyled: true },
 } satisfies Record<string, Photo>;
 

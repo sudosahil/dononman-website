@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { BookingForm } from "@/components/BookingForm";
 import { Pic } from "@/components/Pic";
-import { DemoFaqs, GarmentCard } from "@/components/demo/DemoParts";
-import { OccasionPicker } from "@/components/demo/OccasionPicker";
+import { DemoFaqs } from "@/components/demo/DemoParts";
+import { OccasionCards } from "@/components/demo/OccasionCards";
+import { Social } from "@/components/demo/Social";
+import { collection } from "@/components/demo2/items";
+import { Panels } from "@/components/demo2/Pickers";
 import { FAQ_HOME } from "@/lib/faqs";
-import { GARMENTS } from "@/lib/garments";
 import { PLACES } from "@/lib/locations";
 import { GOOGLE_REVIEWS, PHONE_DISPLAY, PHONE_TEL, PHOTO, RATES, REVIEWS, WHATSAPP } from "@/lib/site";
 
@@ -26,7 +28,6 @@ const WHY = [
   ["Published prices", "Stitching charges are on the rate card, GST included."],
 ];
 const DETAILS = ["Lapel styles", "Button options", "Pocket styles", "Inner lining", "Personal initials", "Collar styles", "Sleeve finishing", "Trouser details"];
-const name = (n: string) => n.replace(/\b[a-z]/g, (c) => c.toUpperCase());
 const PRICED = ["Shirt", "Blazer", "Two-piece suit", "Three-piece suit", "Jodhpuri or Prince suit"];
 
 export default function DemoHome() {
@@ -49,14 +50,13 @@ export default function DemoHome() {
       <section className="band" id="collection" aria-labelledby="collection-h">
         <div className="wrap">
           <div className="head"><h2 id="collection-h">Explore Our Collection</h2><a className="more" href="/demo/tailoring/">View All Collections</a></div>
-          <ul className="cards cards--four">
-            {GARMENTS.map((g) => <GarmentCard key={g.slug} sizes="(max-width: 899px) 50vw, 25vw" card={{ name: name(g.name), from: g.from, photo: g.photo, href: g.slug === "suits" ? "/demo/tailoring/#suits" : `/demo/tailoring/#${g.slug}` }} />)}
-          </ul>
         </div>
+        <Panels items={collection("/demo")} />
       </section>
 
       <section className="band band--navy" aria-labelledby="occasions-h">
-        <div className="wrap"><h2 id="occasions-h">Tailored for Every Occasion</h2><OccasionPicker /></div>
+        <div className="wrap"><h2 id="occasions-h">Tailored for Every Occasion</h2></div>
+        <OccasionCards />
       </section>
 
       <section className="band" aria-labelledby="steps-h">
@@ -151,6 +151,7 @@ export default function DemoHome() {
             <h2 id="fitting-h">Experience Personalised Tailoring at Your Doorstep</h2>
             <p>Schedule a consultation with our master tailor and explore fabrics, styles and garment options at your convenience.</p>
             <p>Prefer to talk? <a href={PHONE_TEL}>{PHONE_DISPLAY}</a> or <a href={WHATSAPP}>WhatsApp</a>.</p>
+            <Social dark />
           </div>
           <BookingForm action="Request a Home Fitting" />
         </div>

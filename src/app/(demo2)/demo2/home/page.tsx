@@ -3,7 +3,7 @@ import { BookingForm } from "@/components/BookingForm";
 import { HeroFull } from "@/components/HeroFull";
 import { Pic } from "@/components/Pic";
 import { DemoFaqs } from "@/components/demo/DemoParts";
-import { COLLECTION } from "@/components/demo2/items";
+import { collection } from "@/components/demo2/items";
 import { Tiles } from "@/components/demo2/Original";
 import { PinnedSteps, type Step } from "@/components/demo2/PinnedSteps";
 import { JacketPoints, Panels, Quotes } from "@/components/demo2/Pickers";
@@ -31,7 +31,7 @@ export default function Demo2Home() {
 
       <section className="band band--flush" id="collection" aria-labelledby="occasions-h">
         <div className="wrap head"><h2 id="occasions-h">Tailored for Every Occasion</h2><a className="more" href="/demo2/tailoring/">View All Collections</a></div>
-        <Panels items={COLLECTION} />
+        <Panels items={collection("/demo2")} />
       </section>
 
       <section className="band band--ivory" aria-labelledby="steps-h">

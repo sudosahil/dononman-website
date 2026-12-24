@@ -146,22 +146,50 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; le
 @media (max-width: 899px) { .cards--four, .cards--three { grid-template-columns: 1fr 1fr; } .card__photo { margin-bottom: 12px; } .cards--four .card__price { font-size: 14px; } .cards--three .card__options { display: none; } }
 @media (max-width: 599px) { .cards--two { grid-template-columns: 1fr; } }
 
-/* occasions */
-.occ { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 104px); align-items: center; margin-top: 28px; }
-.occ__list li { border-bottom: 1px solid rgb(184 155 106 / 0.45); }
-.occ__list a { display: flex; gap: 18px; align-items: center; padding-block: clamp(20px, 2.3vw, 32px); text-decoration: none; }
-.occ__list a > img { display: none; }
-.occ__list a > span { display: grid; gap: 6px; }
-.occ__list strong { font-weight: 500; font-size: clamp(22px, 2.5vw, 36px); line-height: 1.2; letter-spacing: -0.015em; color: #fff; transition: transform 0.4s; }
-.occ__photo { position: relative; aspect-ratio: 4 / 4.7; overflow: hidden; }
-.occ__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; opacity: 0; transition: opacity 0.5s; }
-.occ__photo img.is-on { opacity: 1; }
-@media (min-width: 900px) { .occ__list .is-on strong { transform: translateX(14px); color: #dcc79f; } }
+/* occasions: wide cards that stack; each stays put while the next one slides up over it */
+.stack { display: grid; gap: 20px; margin-top: clamp(28px, 3.4vw, 48px); padding-inline: clamp(12px, 1.6vw, 28px); }
+.stack li { position: sticky; top: calc(var(--bar) + 12px + var(--i) * 12px); height: min(calc(100svh - var(--bar) - 72px), 820px); min-height: 440px; }
+.stack a { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; color: #fff; text-decoration: none; background: #b0a391; box-shadow: 0 -10px 30px rgb(6 12 34 / 0.32); }
+.stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 0; }
+.stack a::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(20 34 79 / 0.92) 0%, rgb(20 34 79 / 0.78) 34%, transparent 64%); }
+.stack__text { position: relative; z-index: 1; display: grid; justify-items: start; gap: clamp(12px, 1.4vw, 22px); width: min(54%, 900px); padding-left: clamp(24px, 5vw, 88px); }
+.stack strong { font-weight: 500; font-size: clamp(40px, 5.6vw, 96px); line-height: 1.04; letter-spacing: -0.025em; text-wrap: balance; }
+.stack__text > span { font-size: clamp(17px, 1.5vw, 24px); line-height: 1.45; }
+.stack__text > .more { margin-top: 6px; font-size: 17px; color: #fff; }
 @media (max-width: 899px) {
-  .occ { grid-template-columns: 1fr; margin-top: 16px; }
-  .occ__photo { display: none; }
-  .occ__list a > img { display: block; flex: none; width: 84px; height: 104px; object-fit: cover; object-position: 50% 10%; }
+  .stack { gap: 14px; }
+  .stack li { height: min(calc(100svh - var(--bar) - 130px), 600px); min-height: 380px; }
+  .stack a { align-items: flex-end; }
+  .stack img { object-position: 73% 0; }
+  .stack a::after { background: linear-gradient(transparent 34%, rgb(20 34 79 / 0.82) 66%, rgb(20 34 79 / 0.96)); }
+  .stack__text { width: 100%; padding: 0 22px 26px; gap: 10px; }
 }
+
+/* expanding garment panels */
+.panels { display: flex; gap: 6px; padding-inline: 6px; height: clamp(520px, 74svh, 720px); }
+.panels li { position: relative; flex: 1 1 0; min-width: 0; transition: flex-grow 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+.panels li.is-on { flex-grow: 4.6; }
+.panels a { position: absolute; inset: 0; overflow: hidden; color: #fff; text-decoration: none; background: #a89a86; }
+.panels a::after { content: ""; position: absolute; inset: 45% 0 0; background: linear-gradient(transparent, rgb(10 10 12 / 0.82)); }
+.panels img { width: 100%; height: 100%; object-fit: cover; }
+.panels__text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 28px; display: grid; justify-items: center; gap: 6px; text-align: center; white-space: nowrap; }
+.panels strong { font-size: clamp(22px, 1.9vw, 30px); line-height: 1.1; }
+.panels__text > span { opacity: 0; transition: opacity 0.3s; }
+.panels .is-on .panels__text > span { opacity: 1; transition-delay: 0.25s; }
+@media (min-width: 900px) {
+  .panels li:not(.is-on) strong { writing-mode: vertical-rl; transform: rotate(180deg); }
+  .panels li:not(.is-on) .panels__text > span { display: none; }
+  .panels .is-on strong { font-size: clamp(32px, 3vw, 46px); }
+}
+@media (max-width: 899px) {
+  .panels { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .panels { height: auto; padding-inline: var(--gut); scroll-padding-inline: var(--gut); padding-bottom: 64px; }
+  .panels li, .panels li.is-on { flex: none; width: min(74vw, 340px); aspect-ratio: 3 / 4.3; scroll-snap-align: start; }
+  .panels__text { bottom: 22px; }
+  .panels strong { font-size: 30px; }
+  .panels__text > span { opacity: 1; }
+}
+
 
 /* the four steps run in order, so they are numbered */
 .steps { counter-reset: s; margin-block: 8px 24px; }
@@ -257,3 +285,14 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; le
 @media (max-width: 1099px) { .foot__main { grid-template-columns: repeat(4, 1fr); } .foot__brand { grid-column: 1 / -1; } }
 @media (max-width: 899px) { .foot__main { grid-template-columns: 1fr 1fr; } .foot li a { padding-block: 9px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* social icons; one that is not a link waits for the client's address */
+.social { display: flex; flex-wrap: wrap; gap: 10px; }
+.social :is(a, span) { display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid rgb(184 155 106 / 0.7); border-radius: 50%; color: #fff; transition: background-color 0.25s, color 0.25s; }
+.social a:hover { background: var(--gold); color: var(--navy); }
+.social svg { width: 22px; height: 22px; fill: currentColor; }
+.foot .social { margin-top: 22px; }
+.foot .social li { padding: 0; }
+.foot .social a { display: grid; padding: 0; }
+.social--dark { margin-top: 24px; }
+.social--dark :is(a, span) { color: var(--navy); border-color: var(--rule); }

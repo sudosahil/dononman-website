@@ -1,5 +1,6 @@
 import { EMAIL, HOURS, MAPS_WORKSHOP, PHONE_DISPLAY, PHONE_TEL, SISTER_SITES, SOCIALS, STREET_ADDRESS, WHATSAPP } from "@/lib/site";
 import { PLACES } from "@/lib/locations";
+import { Social } from "./Social";
 import type { DemoBase, DemoLink } from "./menu";
 
 const columns = (base: DemoBase, C = `${base}/tailoring/`): { title: string; links: DemoLink[] }[] => [
@@ -23,6 +24,7 @@ export function DemoFooter({ base = "/demo" }: { base?: DemoBase }) {
               <li><a href={MAPS_WORKSHOP}>Workshop: {STREET_ADDRESS}, Mumbai 400015</a></li>
               <li>Visits {HOURS}</li>
             </ul>
+            {base === "/demo" ? <Social /> : null}
           </div>
           {columns(base).map((c) => <nav key={c.title} aria-label={c.title}><h2>{c.title}</h2><ul>{c.links.map(([href, label]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></nav>)}
         </div>

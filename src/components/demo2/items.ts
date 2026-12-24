@@ -21,7 +21,7 @@ export const INDIAN = [
   item("jodhpuri-suits", "Jodhpuri Suits", "jodhpuri-suits", { line: "Jodhpuri and Prince suits for formal days." }),
   item("nehru-jackets", "Nehru Jackets", "nehru-jackets"),
 ];
-// The home page's panels: each opens its place on the collection page.
-export const COLLECTION = [{ ...SUITS[0], name: "Suits", id: "suits" }, ...WESTERN.filter((g) => g.id !== "sport-jackets"), ...INDIAN].map((g) => ({ ...g, href: `/demo2/tailoring/#${g.id}` }));
+// The home pages' panels: each opens its place on that demo's collection page.
+export const collection = (base: "/demo" | "/demo2") => [{ ...SUITS[0], name: "Suits", id: "suits" }, ...WESTERN.filter((g) => g.id !== "sport-jackets"), ...INDIAN].map((g) => ({ ...g, href: `${base}/tailoring/#${g.id}` }));
 
 export const tile = (g: Item, name = g.name) => ({ id: g.id, name, line: `Stitching from ${g.from}`, cta: `See ${name}`, href: g.href, photo: g.photo });
