@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   // TODO(client): Search Console and Bing verification codes
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#0d204b" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };
 
 const SCHEMA = {
   "@context": "https://schema.org",
@@ -50,22 +50,20 @@ const SCHEMA = {
       email: EMAIL,
       description: "Bespoke tailoring at the client's door: a tailor measures at home, hotel or office, and garments are made in the Dononman workshop.",
       address: { "@type": "PostalAddress", streetAddress: STREET_ADDRESS, addressLocality: "Mumbai", addressRegion: "Maharashtra", postalCode: "400015", addressCountry: "IN" },
-      areaServed: ["Mumbai", "Thane", "Navi Mumbai", "Pune"], // TODO(client): confirm Pune
-      openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "10:00", closes: "21:00" },
-      sameAs: ["https://www.instagram.com/donon_man/", "https://www.facebook.com/Dononmanmenstailoratdoorstep/"],
-      // Hours from dononman.com/get-in-touch (19 Dec 2026). No AggregateRating until confirmed.
+      areaServed: ["Mumbai", "Thane", "Navi Mumbai"],
+      // areaServed stays in the schema only, for search engines; the page copy names no city (Sahil, 14 Dec 2026).
+      // TODO(client): openingHours (question 7). No AggregateRating until confirmed.
     },
   ],
 };
 
-// Dononman's brand colours (team feedback, 19 Dec 2026, section 1): navy for buttons, headings, nav and footer;
-// warm ivory for section grounds and forms; gold for dividers, icons and small highlights; charcoal for text; white.
+// The kit's palette as start.mjs brand printed it (the logo's navy as the one accent, an ivory ground),
+// the faces pointed at next/font's self-hosted files.
 const ROOT = `:root {
-  --navy: #0d204b; --navy-2: #172c5e; --ivory: #f7f3ea; --ivory-2: #efe7d6; --gold: #b4975a; --gold-lt: #d4bc85; --charcoal: #2e2e30;
-  --p-bg: #ffffff; --p-surface: #f7f3ea; --p-ink: #2e2e30; --p-muted: #5a5a5e;
-  --p-accent: #0d204b; --p-accent-ink: #ffffff; --p-action: #0d204b; --p-action-ink: #ffffff;
-  --p-inv-bg: #0d204b; --p-inv-surface: #172c5e; --p-inv-ink: #ffffff; --p-inv-muted: #c9cfdd;
-  --p-inv-accent: #ffffff; --p-inv-accent-ink: #0d204b; --p-inv-action: #ffffff; --p-inv-action-ink: #0d204b;
+  --p-bg: #ffffff; --p-surface: #f2f1ee; --p-ink: #111111; --p-muted: #555555;
+  --p-accent: #111111; --p-accent-ink: #ffffff; --p-action: #111111; --p-action-ink: #ffffff;
+  --p-inv-bg: #14161d; --p-inv-surface: #212229; --p-inv-ink: #f5f2eb; --p-inv-muted: #969695;
+  --p-inv-accent: #f5f2eb; --p-inv-accent-ink: #14161d; --p-inv-action: #f5f2eb; --p-inv-action-ink: #14161d;
   --font-display: var(--nf-display), "Bodoni Moda", Georgia, serif;
   --font-text: var(--nf-text), "Jost", system-ui, sans-serif;
   --display-weight: 400;
@@ -102,7 +100,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             picture-develops (home #prices) */}
         {children}
         <Footer />
-        <nav className="actionbar" aria-label="Quick actions"><a className="btn btn--primary" href="/book/">Request a Home Fitting</a></nav>
+        <nav className="actionbar" aria-label="Quick actions"><a className="btn btn--primary" href="/book/">Request a home fitting</a></nav>
         <Intro />
         <KitScripts />
         <Track />

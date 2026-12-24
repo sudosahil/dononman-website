@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { HeroFull } from "@/components/HeroFull";
+import { CatalogueSection } from "@/components/Catalogue";
 import { Nav, SplitSection } from "@/components/kit";
 import { JsonLd } from "@/components/JsonLd";
-import { Faq, Steps } from "@/components/Sections";
-import { FAQ, HOURS, PHOTO } from "@/lib/site";
+import { Reveal } from "@/components/Reveal";
+import { FAQ, PHOTO, STEPS } from "@/lib/site";
+
 export const metadata: Metadata = {
   title: "How a home fitting works",
   description: "Request a fitting, be measured at home, and receive your finished garment at your door. Standard orders take 7 to 10 days. Free alterations.",
@@ -17,23 +19,51 @@ export default function HowItWorksPage() {
       <Nav current="/how-it-works/" />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }} />
       <main id="top">
-        <HeroFull compact title="How It Works" line="Our master tailor comes to your home, hotel or office with fabric samples. Your garment is back at your door in 7 to 10 days." photos={[PHOTO.fittingWide]} second={{ href: "/pricing/", label: "See the Prices" }} />
-        <Steps id="steps" title="Four Steps to Your Garment" />
-        <SplitSection id="visitors" title="Visiting Mumbai? Have Your Suit Tailored During Your Stay." photo={PHOTO.samples} ground="surface">
-          <p>Tell us your dates and where you are staying when you request a fitting, even before you arrive in India. We plan the measuring, the fabric selection and the trial around your stay.</p>
+        <HeroFull title="How a home fitting works" line="A tailor comes to your home, hotel or office with fabric samples. Your garment is back at your door in 7 to 10 days." photos={[PHOTO.hero]} second={{ href: "/pricing/", label: "See the prices" }} />
+        <CatalogueSection label="From the fitting to the finished suit" title="From the fitting to the finished suit" rows={[{ kind: "two", tiles: [{ title: "The trial fitting", href: "/book/", cta: "Request a home fitting", photos: [PHOTO.fitting], line: "Tried on at your door before it is finished" }, { title: "The finished suit", href: "/tailoring/#suits", cta: "See suits", photos: [PHOTO.greySuit], line: "Altered free if the fit needs it" }] }]} />
+        <section className="section lux-navy lux-steps" id="steps" aria-labelledby="steps-h">
+          <div className="wrap">
+            <h2 id="steps-h">A home fitting in 4 steps</h2>
+            <ol className="lux-steps__list">
+              {STEPS.map((s, i) => (
+                <li key={s.title} data-reveal style={{ "--d": `${i * 100}ms` } as React.CSSProperties}>
+                  <span className="lux-steps__n">{String(i + 1).padStart(2, "0")}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+        <section className="section lux-band" id="visit" aria-labelledby="band-h" data-reveal>
+          <div className="wrap lux-band__text">
+            <h2 id="band-h">No store visit. We come to you.</h2>
+            <a className="lux-btn" href="/book/">Request a home fitting</a>
+          </div>
+        </section>
+        <section className="section" id="questions" aria-labelledby="questions-h">
+          <div className="wrap grid grid--top">
+            <div className="span-5 stack-6">
+              <div className="section-head"><h2 id="questions-h">Questions before the first visit</h2><p>What clients ask before we come to their door.</p></div>
+              <a className="link" href="/book/">Request a home fitting</a>
+            </div>
+            <div className="faq span-6 start-7">
+              {FAQ.map((f) => <div className="faq__item" key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>)}
+            </div>
+          </div>
+        </section>
+        <SplitSection id="visitors" title="For international clients" photo={PHOTO.craft} ground="surface">
+          <p>In town for a few days? Tell us your dates and where you are staying when you request a fitting, and we plan the measuring and the trial around them.</p>
           <ul className="rows">
-            <li><span className="rows__name">Fittings</span><span className="rows__value">At your hotel, apartment or office</span></li>
+            <li><span className="rows__name">Fitting</span><span className="rows__value">At your home, hotel or office</span></li>
             <li><span className="rows__name">Standard orders</span><span className="rows__value">7 to 10 days</span></li>
-            <li><span className="rows__name">Express</span><span className="rows__value">3 days, select garments</span></li>
-            <li><span className="rows__name">Visit hours</span><span className="rows__value">{HOURS}</span></li>
-            <li><span className="rows__name">Contact</span><span className="rows__value">International numbers welcome on WhatsApp</span></li>
+            <li><span className="rows__name">Alterations</span><span className="rows__value">Free</span></li>
             <li><span className="rows__name">Prices</span><span className="rows__value">In rupees, with GST</span></li>
           </ul>
-          {/* TODO(client): shipping abroad, express charge, trial arrangements for short stays, payment for foreign clients (questions 1, 2, 5) */}
-          <a className="link" href="/book/">Request a Home Fitting</a>
+          {/* TODO(client): hotel fittings, shipping abroad, express details, payment for foreign clients (questions 1, 2, 5) */}
         </SplitSection>
-        <Faq id="questions" />
       </main>
+      <Reveal />
     </>
   );
 }

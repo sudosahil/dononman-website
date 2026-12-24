@@ -2,8 +2,7 @@
 // system.css, motion and layout files style them; KitScripts runs system.js, motion.js and layout.js.
 import { Pic } from "./Pic";
 import {
-  ADDRESS_LINE, COLLECTION, EMAIL, FABRIC_NOTE, HOURS, MAIN_ACTION, MAPS_WORKSHOP, NAV, PHONE_DISPLAY, PHONE_TEL, PHOTO, SISTER_SITES,
-  SOCIALS, VISIT_CHARGE, WHATSAPP, type Photo,
+  ADDRESS_LINE, EMAIL, MAIN_ACTION, NAV, PHONE_DISPLAY, PHONE_TEL, PHOTO, SISTER_SITES, VISIT_CHARGE, WHATSAPP, type Photo,
 } from "@/lib/site";
 
 export function MArrow() {
@@ -15,16 +14,15 @@ export function MArrow() {
   );
 }
 
-// The approved logo (team feedback, 19 Dec 2026): navy wordmark in the header, the white logo with its tagline on
-// the navy footer. TODO(client): vector (SVG) logo files (question 10); these are high-resolution PNGs.
 function Logo({ full }: { full?: boolean }) {
   return full ? (
     <a className="nav__logo logo-img" href="/" aria-label="Dononman, home">
-      <img src="/logo/dononman-logo-white.png" alt="Dononman. You deserve a better you." width={900} height={210} loading="lazy" />
+      <img src="/logo/dononman-logo.png" alt="Dononman. You deserve a better you." width={900} height={210} loading="lazy" />
     </a>
   ) : (
     <a className="nav__logo logo-img" href="/" aria-label="Dononman, home">
-      <img src="/logo/dononman-wordmark.png" alt="Dononman" width={640} height={89} />
+      <img className="logo-ink" src="/logo/dononman-wordmark-black.png" alt="Dononman" width={640} height={89} />
+      <img className="logo-ivory" src="/logo/dononman-wordmark-ivory.png" alt="" width={640} height={89} />
     </a>
   );
 }
@@ -47,21 +45,22 @@ export function Nav({ current }: { current?: string }) {
             <div className="nav__menu">
               <div className="wrap grid">
                 <div className="menu-col span-3">
-                  <p className="t-label">Suits and jackets</p>
-                  {COLLECTION.filter((g) => ["two-piece-suits", "three-piece-suits", "tuxedos", "blazers"].includes(g.id)).map((g) => (
-                    <a key={g.id} href={`/tailoring/#${g.id}`}>{g.name}<span>{g.from}</span></a>
-                  ))}
+                  <p className="t-label">Garments</p>
+                  <a href="/tailoring/#suits">Suits<span>Two-piece and three-piece</span></a>
+                  <a href="/tailoring/#tuxedos">Tuxedos<span>For evenings and weddings</span></a>
+                  <a href="/tailoring/#blazers">Blazers<span>Half or full canvas</span></a>
+                  <a href="/tailoring/#shirts">Shirts<span>Your fabric or ours</span></a>
                 </div>
                 <div className="menu-col span-3">
-                  <p className="t-label">Shirts, trousers and occasionwear</p>
-                  {COLLECTION.filter((g) => ["formal-shirts", "trousers", "waistcoats", "nehru-jackets", "jodhpuri-suits"].includes(g.id)).map((g) => (
-                    <a key={g.id} href={`/tailoring/#${g.id}`}>{g.name}<span>{g.from}</span></a>
-                  ))}
+                  <p className="t-label">Occasions and more</p>
+                  <a href="/tailoring/#occasionwear">Occasionwear<span>Jodhpuri, Prince, Nehru</span></a>
+                  <a href="/tailoring/#trousers">Trousers and waistcoats<span>Made to go with a jacket</span></a>
+                  <a href="/fabrics-craft/">Fabrics and construction<span>Four ways a jacket is built</span></a>
                 </div>
                 <a className="menu-card span-3 start-10" href="/tailoring/#blazers">
                   <div className="panel"><img className="frame__img" src="/photos/tile-green-blazer-400.webp" alt={PHOTO.greenBlazer.alt} loading="lazy" /></div>
-                  <span className="t-card">Blazer stitching from ₹6,500</span>
-                  <span className="t-small muted">{FABRIC_NOTE}</span>
+                  <span className="t-card">Blazers from ₹6,500</span>
+                  <span className="t-small muted">Stitching charge, fabric extra</span>
                 </a>
               </div>
             </div>
@@ -83,50 +82,41 @@ export function Nav({ current }: { current?: string }) {
   );
 }
 
-// The footer (team feedback, 19 Dec 2026, section 17): navy, the white logo, gold hairlines, four link columns,
-// then every way to reach us.
+// footer.closing: close-type (row 1) and footer-columns (row 2)
 export function Footer() {
   return (
     <footer className="footer closing" id="contact" aria-labelledby="close-h">
       <div className="wrap">
         <div className="closing__cta close--type">
           <div className="section-head">
-            <h2 id="close-h">Premium tailoring, brought to your doorstep</h2>
+            <h2 id="close-h">Bespoke tailoring, at your door</h2>
             <p>{VISIT_CHARGE}</p>
           </div>
           <a className="btn btn--primary btn--xl" href="/book/">{MAIN_ACTION}<MArrow /></a>
         </div>
         <div className="closing__links">
-          <div className="foot">
-            <div className="foot__brand">
+          <div className="grid">
+            <div className="span-4 stack-4">
               <Logo full />
-              <ul className="foot__contact">
-                <li><a href={PHONE_TEL}>{PHONE_DISPLAY}</a></li>
-                <li><a href={WHATSAPP}>WhatsApp {PHONE_DISPLAY}</a></li>
-                <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-                <li><a href={MAPS_WORKSHOP}>{ADDRESS_LINE}</a></li>
-                <li>Visits {HOURS}</li>
-              </ul>
-              <ul className="foot__social">{SOCIALS.map((s) => <li key={s.href}><a href={s.href}>{s.label}</a></li>)}</ul>
+              <p className="footer__lede">Custom suits made at your door.</p>
             </div>
-            <div className="footer__col"><h3>Our Collection</h3><ul>
-              <li><a href="/tailoring/#two-piece-suits">Suits</a></li><li><a href="/tailoring/#tuxedos">Tuxedos</a></li>
-              <li><a href="/tailoring/#blazers">Blazers</a></li><li><a href="/tailoring/#formal-shirts">Shirts</a></li>
-              <li><a href="/tailoring/#trousers">Trousers</a></li><li><a href="/tailoring/#waistcoats">Waistcoats</a></li></ul></div>
-            <div className="footer__col"><h3>Company</h3><ul>
-              <li><a href="/about-dononman/">About Us</a></li><li><a href="/fabrics-craft/">Our Craftsmanship</a></li>
-              <li><a href="/client-stories/">Client Stories</a></li><li><a href="/how-it-works/">How It Works</a></li>
-              <li><a href="/#locations">Service Locations</a></li></ul></div>
-            <div className="footer__col"><h3>Customer Support</h3><ul>
-              <li><a href="/book/#contact-h">Contact Us</a></li><li><a href="/#faq">FAQs</a></li>
-              <li><a href="/pricing/">Pricing</a></li><li><a href="/privacy-return-policy/">Privacy Policy</a></li>
-              <li><a href="/terms-and-conditions/">Terms &amp; Conditions</a></li><li><a href="/privacy-return-policy/#returns">Returns &amp; Alterations</a></li></ul></div>
-            <div className="footer__col"><h3>Our Brands</h3><ul>
+            <div className="span-2 footer__col"><h3>Tailoring</h3><ul>
+              <li><a href="/tailoring/#suits">Suits</a></li><li><a href="/tailoring/#tuxedos">Tuxedos</a></li>
+              <li><a href="/tailoring/#blazers">Blazers</a></li><li><a href="/tailoring/#shirts">Shirts</a></li></ul></div>
+            <div className="span-2 footer__col"><h3>Process</h3><ul>
+              <li><a href="/how-it-works/">How it works</a></li><li><a href="/how-it-works/#visitors">International clients</a></li>
+              <li><a href="/fabrics-craft/">Fabrics</a></li><li><a href="/about-dononman/">About</a></li></ul></div>
+            <div className="span-2 footer__col"><h3>Pricing</h3><ul>
+              <li><a href="/pricing/">Rate card</a></li><li><a href="/client-stories/">Reviews</a></li>
               {SISTER_SITES.map((s) => <li key={s.href}><a href={s.href}>{s.label}</a></li>)}</ul></div>
+            <div className="span-2 footer__col"><h3>Contact</h3><ul>
+              <li><a href={PHONE_TEL}>{PHONE_DISPLAY}</a></li><li><a href={WHATSAPP}>WhatsApp</a></li>
+              <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li><li>{ADDRESS_LINE}</li></ul></div>
           </div>
           <div className="footer__legal">
-            <span>&copy; 2026 Dononman</span>
-            {/* TODO(client): confirm this credit for the restyled photographs */}<span className="credits">Some photographs are created or restyled with AI.</span>
+            <span>&copy; 2026 Dononman &nbsp; <a href="/privacy-return-policy/">Privacy and returns</a> &nbsp; <a href="/terms-and-conditions/">Terms</a></span>
+            <div className="socials" />
+            {/* TODO(client): confirm this credit for the restyled photographs */}<span className="credits">Garments by Dononman. Some photographs are restyled from our own with AI.</span>
           </div>
         </div>
       </div>

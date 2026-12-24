@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { HeroFull } from "@/components/HeroFull";
 import { Nav } from "@/components/kit";
-import { Reviews } from "@/components/Sections";
-import { GOOGLE_REVIEWS, PHOTO } from "@/lib/site";
+import { GOOGLE_REVIEWS, PHOTO, REVIEWS } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Client reviews of Dononman on Google",
@@ -16,10 +15,16 @@ export default function ClientStoriesPage() {
     <>
       <Nav current="/client-stories/" />
       <main id="top">
-        <HeroFull compact title="Client Stories" line="Measured at home, tried on at home, delivered when promised, in our clients' words on Google." photos={[PHOTO.redJacket, PHOTO.greySuit]} cta={{ href: GOOGLE_REVIEWS, label: "Read Reviews on Google" }} />
-                {/* TODO(client): verified Google rating and count, client photographs with permission, video testimonials,
-            and client stories (name, occasion, garment, fabric, requirement, final photograph, feedback): question 9 */}
-        <Reviews id="stories" />
+        <HeroFull title="Client reviews" line="Measured at home, tried on at home, delivered when promised: three Google reviews in our clients' words." photos={[PHOTO.redJacket, PHOTO.greySuit]} cta={{ href: GOOGLE_REVIEWS, label: "Read them on Google" }} />
+        {/* TODO(client): permission to show client photos and to quote the newer Google and LinkedIn reviews (question 9) */}
+        <section className="section lux-reviews" id="reviews" aria-labelledby="reviews-h">
+          <div className="wrap">
+            <div className="lux-head lux-head--center"><h2 id="reviews-h">In our clients&rsquo; words</h2></div>
+            <div className="lux-quotes">
+              {REVIEWS.map((r) => <figure key={r.name}><img src="/logo/bowtie-brass.png" alt="" width={36} height={22} /><blockquote>&ldquo;{r.quote}&rdquo;</blockquote><figcaption>{r.name}</figcaption></figure>)}
+            </div>
+          </div>
+        </section>
       </main>
     </>
   );

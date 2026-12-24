@@ -67,3 +67,7 @@ next-env.d.ts
 
 # the opening film as Sahil dropped it in (the site uses public/intro/skeleton.mp4)
 /skeleton.MP4
+
+# client feedback documents (private)
+/feedback/
+/Dononman_Website_Feedback.docx
