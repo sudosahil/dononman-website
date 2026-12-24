@@ -12,14 +12,6 @@ import { GOOGLE_REVIEWS, PHONE_DISPLAY, PHONE_TEL, PHOTO, RATES, REVIEWS, WHATSA
 export const metadata: Metadata = { title: "Design demo: home | Dononman" };
 
 const TRUST = ["Personal doorstep consultation", "Premium fabric selection", "Made to your measurements", "In-house tailoring workshop", "Trial and fitting assistance", "Doorstep delivery"];
-const WHY = [
-  ["Doorstep convenience", "Fabric, measurements and trials happen where you are."],
-  ["Personal styling help", "The master tailor advises on cloth, cut and colour."],
-  ["Individual measurements", "Every garment is cut for one person."],
-  ["In-house craftsmanship", "Cut and stitched in our own workshop in Sewri."],
-  ["Trial and alterations", "Fitted before it is finished, altered free for 7 days after delivery."],
-  ["Published prices", "Stitching charges are on the rate card, GST included."],
-];
 const DETAILS = ["Lapel styles", "Button options", "Pocket styles", "Inner lining", "Personal initials", "Collar styles", "Sleeve finishing", "Trouser details"];
 const PRICED = ["Shirt", "Blazer", "Two-piece suit", "Three-piece suit", "Jodhpuri or Prince suit"];
 
@@ -51,13 +43,6 @@ export default function DemoHome() {
 
       <section className="band band--ivory experience" aria-labelledby="steps-h">
         <div className="wrap"><h2 id="steps-h">The Dononman Experience</h2><PinnedSteps steps={EXPERIENCE} /></div>
-      </section>
-
-      <section className="band" aria-labelledby="why-h">
-        <div className="wrap split split--text">
-          <h2 id="why-h">Why Choose Dononman</h2>
-          <ul className="why">{WHY.map(([t, l]) => <li key={t}><h3>{t}</h3><p>{l}</p></li>)}</ul>
-        </div>
       </section>
 
       <section className="detail" aria-labelledby="detail-h">
