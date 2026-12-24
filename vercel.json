@@ -3,11 +3,10 @@
   "trailingSlash": true,
   "redirects": [
     { "source": "/:path(.*)", "has": [{ "type": "host", "value": "www.dononman.com" }], "destination": "https://dononman.com/:path", "permanent": true },
-    { "source": "/client-transformations/", "destination": "/client-stories/", "permanent": true },
+    { "source": "/client-stories/", "destination": "/client-transformations/", "permanent": true },
     { "source": "/custom-tailoring/", "destination": "/tailoring/", "permanent": true },
-    { "source": "/get-in-touch/", "destination": "/book/", "permanent": true },
     { "source": "/3-day-express-custom-tailoring-service/", "destination": "/how-it-works/", "permanent": true },
-    { "source": "/sustainability/", "destination": "/about-dononman/", "permanent": true },
-    { "source": "/blog/", "destination": "/", "permanent": true }
+    { "source": "/blog/", "destination": "/", "permanent": true },
+    { "source": "/demo/", "destination": "/demo/home/", "permanent": false }
   ]
 }

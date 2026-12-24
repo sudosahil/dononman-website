@@ -15,8 +15,8 @@ function Stitch() {
 }
 
 export function HeroFull({
-  title = "Custom suits, tailored at your door",
-  line = "Measured at your home, hotel or office. Delivered in 7 to 10 days.",
+  title = "Premium tailoring, brought to your doorstep",
+  line = "From business suits to wedding tuxedos, tailored to you in the comfort of your home, hotel or office.",
   photos = [PHOTO.hero],
   cta = { href: "/book/", label: MAIN_ACTION },
   second,
@@ -37,7 +37,7 @@ export function HeroFull({
     <section className={`hero hfull hfull--${photos.length}`} data-enter aria-labelledby="hero-h">
       <motion.div className={`hfull__media hfull__media--${photos.length}`} aria-hidden="true" {...(still ? {} : { initial: { scale: 1.08 }, animate: ready ? { scale: 1 } : { scale: 1.08 }, transition: { duration: 2.2, ease } })}>
         {photos.map((ph, i) => (
-          <img key={ph.src} src={ph.src} srcSet={`${ph.src.replace(/\.webp$/, "")}-800.webp 800w, ${ph.src.replace(/\.webp$/, "")}-1200.webp 1200w, ${ph.src} ${ph.w}w`} sizes={`${Math.round(100 / photos.length)}vw`} alt="" width={ph.w} height={ph.h} fetchPriority={i === 0 ? "high" : undefined} style={{ objectPosition: ph.pos }} />
+          <img key={ph.src} src={ph.src} srcSet={[...[800, 1200].filter((w) => w < ph.w).map((w) => `${ph.src.replace(/\.webp$/, "")}-${w}.webp ${w}w`), `${ph.src} ${ph.w}w`].join(", ")} sizes={`${Math.round(100 / photos.length)}vw`} alt="" width={ph.w} height={ph.h} fetchPriority={i === 0 ? "high" : undefined} style={{ objectPosition: ph.pos }} />
         ))}
       </motion.div>
       <div className="wrap hfull__text">

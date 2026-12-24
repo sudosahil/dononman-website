@@ -726,3 +726,59 @@ main > section.lux-steps { margin: clamp(56px, 9vh, 104px) 8px; padding-block: c
   .ctile--left .ctile__text { justify-items: start; text-align: left; right: auto; width: 34%; padding: 0 0 0 clamp(40px, 5vw, 96px); }
   .ctile--left .ctile__shade { background: linear-gradient(90deg, rgb(0 0 0 / 0.74) 0%, rgb(0 0 0 / 0.5) 30%, transparent 58%); }
 }
+
+/* ================================================================ 24 Dec 2026: parts for the new pages of the team's
+   plan (breadcrumbs, short menus, sitemap), in the design as it stands. */
+.nav__item--drop { position: relative; }
+@media (min-width: 1024px) {
+  .nav__item--drop > .nav__menu--drop { left: -24px; right: auto; min-width: 250px; padding: 16px 0 20px; border: 1px solid var(--line); }
+  .nav__menu--drop > .wrap { width: 100%; padding-inline: 24px; margin: 0; }
+}
+@media (min-width: 1024px) { header.nav .nav__links { gap: 10px !important; } }
+@media (min-width: 1024px) and (max-width: 1399px) {
+  header.nav .nav__links { gap: 0 !important; }
+  header.nav .nav__link { font-size: 12px; letter-spacing: 0.3px; padding-inline: 9px; }
+  header.nav .nav__actions .btn { font-size: 12px; padding-inline: 12px; letter-spacing: 0.3px; }
+}
+@media (min-width: 1024px) and (max-width: 1159px) {
+  header.nav .nav__link { padding-inline: 4px; letter-spacing: 0; font-size: 11.5px; }
+  header.nav .nav__bar { gap: 20px; }
+  header.nav .nav__actions .btn svg { display: none; }
+}
+.crumbs { border-bottom: 1px solid var(--line); font-size: 14px; }
+.crumbs ol { list-style: none; display: flex; flex-wrap: wrap; gap: 0 10px; padding-block: 6px; margin-block: 0; }
+.crumbs li { display: flex; gap: 10px; align-items: center; min-width: 0; min-height: 32px; }
+.crumbs li + li::before { content: "/"; color: var(--muted); }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--ink); text-decoration: underline; }
+.crumbs:has(+ .page-head), main > .page-head:first-child { margin-top: var(--nav); }
+main > section.section.page-head { padding-block: clamp(48px, 8vh, 88px) clamp(16px, 3vh, 32px) !important; }
+main > section.section.section--tight { padding-block: clamp(28px, 5vh, 56px) !important; }
+main > section.section.section--tight:last-child { padding-bottom: clamp(72px, 10vh, 128px) !important; }
+main > section.section.promise { padding-block: clamp(28px, 4vh, 44px); }
+main > section > ul.wrap.promise__list { list-style: none; display: grid !important; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 24px; padding-block: 0; margin-block: 0; text-align: center; }
+.promise__list li { font-size: 16px; line-height: 1.4; text-wrap: balance; }
+@media (max-width: 1023px) { main > section > ul.wrap.promise__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639px) { main > section > ul.wrap.promise__list { grid-template-columns: 1fr 1fr; } }
+.rows__name a { color: inherit; overflow-wrap: anywhere; }
+.rows li, .garments__list li { scroll-margin-top: calc(var(--nav) + 24px); }
+.footer__contact { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; max-width: 32ch; }
+.footer__contact a { color: inherit; text-decoration: none; }
+.footer__contact a:hover { text-decoration: underline; }
+.footer__lists { display: flex; flex-wrap: wrap; gap: 12px 48px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.footer__lists p { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; }
+.footer__lists span { color: var(--muted); }
+.footer__lists a { color: inherit; text-decoration: none; }
+.footer__lists a:hover { text-decoration: underline; }
+.form__more summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.form__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); padding-top: var(--s-3); }
+.form a { text-decoration: underline; }
+@media (max-width: 639px) { .form__grid { grid-template-columns: minmax(0, 1fr); } }
+main > section.garments + section.garments { padding-top: 0; }
+main > section > .wrap.sitemap { display: block !important; columns: 2 260px; column-gap: 48px; }
+.sitemap > div { break-inside: avoid; margin-bottom: 40px; }
+.sitemap ul { list-style: none; padding: 0; margin: 12px 0 0; }
+.sitemap li { padding-block: 5px; line-height: 1.45; }
+.sitemap a { color: inherit; text-decoration: none; }
+.sitemap a:hover { text-decoration: underline; }
+.textlink { color: inherit; text-decoration: underline; text-underline-offset: 3px; }

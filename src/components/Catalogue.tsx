@@ -41,20 +41,20 @@ export function CatalogueSection({ label, title, rows }: { label: string; title?
 
 // Garments without a photograph of their own: a quiet list of names, a line and a price, so the page needs no
 // more pictures than it has good ones. Each row can carry an anchor id for links from the nav.
-export type GarmentRow = { name: string; line: string; price: string; href: string; id?: string };
+export type GarmentRow = { name: string; line: string; price?: string; href: string; id?: string };
 
-export function GarmentList({ title, rows, note }: { title: string; rows: GarmentRow[]; note?: string }) {
+export function GarmentList({ title, rows, note, id = "garments" }: { title: string; rows: GarmentRow[]; note?: string; id?: string }) {
   return (
-    <section className="section garments" aria-labelledby="garments-h">
+    <section className="section garments" id={id} aria-labelledby={`${id}-h`}>
       <div className="wrap">
-        <h2 id="garments-h" className="garments__title">{title}</h2>
+        <h2 id={`${id}-h`} className="garments__title">{title}</h2>
         <ul className="garments__list">
           {rows.map((r) => (
             <li key={r.name} id={r.id}>
               <a href={r.href}>
                 <span className="garments__name">{r.name}</span>
                 <span className="garments__line">{r.line}</span>
-                <span className="garments__price">{r.price}</span>
+                <span className="garments__price">{r.price ?? <span aria-hidden="true">&rarr;</span>}</span>
               </a>
             </li>
           ))}

@@ -1,10 +1,9 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
+import { PAGE_GROUPS } from "@/lib/pages";
 
 export const dynamic = "force-static";
 
-const PATHS = ["/", "/tailoring/", "/how-it-works/", "/fabrics-craft/", "/pricing/", "/client-stories/", "/about-dononman/", "/book/", "/privacy-return-policy/", "/terms-and-conditions/"];
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PATHS.map((p) => ({ url: `${SITE_URL}${p}` }));
+  return PAGE_GROUPS.flatMap((g) => g.pages.map(([href]) => ({ url: `${SITE_URL}${href}` })));
 }

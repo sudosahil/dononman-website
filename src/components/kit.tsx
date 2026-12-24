@@ -2,8 +2,9 @@
 // system.css, motion and layout files style them; KitScripts runs system.js, motion.js and layout.js.
 import { Pic } from "./Pic";
 import {
-  ADDRESS_LINE, EMAIL, MAIN_ACTION, NAV, PHONE_DISPLAY, PHONE_TEL, PHOTO, SISTER_SITES, VISIT_CHARGE, WHATSAPP, type Photo,
+  EMAIL, HOURS, MAIN_ACTION, MAPS_WORKSHOP, NAV, PHONE_DISPLAY, PHONE_TEL, PHOTO, SISTER_SITES, SOCIALS, STREET_ADDRESS, VISIT_CHARGE, WHATSAPP, type Photo,
 } from "@/lib/site";
+import { PLACES } from "@/lib/locations";
 
 export function MArrow() {
   return (
@@ -31,43 +32,55 @@ const Chev = () => (
   <svg className="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
 );
 
-// nav-mega: one word (Tailoring) opens a panel of link columns and one picture card
+type MenuLink = [href: string, label: string];
+const COLLECTION_MENU: { title: string; links: MenuLink[] }[] = [
+  { title: "Suits", links: [["/tailoring/suits/#two-piece", "Two-piece suits"], ["/tailoring/suits/#three-piece", "Three-piece suits"], ["/occasions/business-suits/", "Business suits"], ["/occasions/wedding-suits/", "Wedding suits"]] },
+  { title: "Western wear", links: [["/tailoring/tuxedos/", "Tuxedos"], ["/tailoring/blazers/", "Blazers"], ["/tailoring/blazers/#sport-jackets", "Sport jackets"], ["/tailoring/shirts/", "Formal shirts"], ["/tailoring/trousers/", "Trousers"], ["/tailoring/waistcoats/", "Waistcoats"]] },
+  { title: "Indian occasionwear", links: [["/tailoring/jodhpuri-suits/", "Jodhpuri suits"], ["/tailoring/nehru-jackets/", "Nehru jackets"]] },
+  { title: "Explore", links: [["/tailoring/", "View all collections"], ["/fabrics-craft/", "Explore fabrics"], ["/pricing/", "View pricing"], ["/book/", "Request a home fitting"]] },
+];
+const OCCASIONS_MENU: MenuLink[] = [["/occasions/business-suits/", "Business and corporate"], ["/occasions/wedding-suits/", "Weddings"], ["/tailoring/tuxedos/", "Evening and black tie"], ["/tailoring/blazers/", "Smart casual"]];
+const ABOUT_MENU: MenuLink[] = [["/about-dononman/", "About Dononman"], ["/about-dononman/#workshop", "Our workshop"], ["/client-transformations/", "Client stories"], ["/sustainability/", "Sustainability"], ["/get-in-touch/", "Contact us"]];
+
+// A short menu under one word of the nav, as wide as its links.
+function DropMenu({ links }: { links: MenuLink[] }) {
+  return <div className="nav__menu nav__menu--drop"><div className="wrap menu-col">{links.map(([href, label]) => <a key={label} href={href}>{label}</a>)}</div></div>;
+}
+
+function CollectionMenu() {
+  return (
+    <div className="nav__menu">
+      <div className="wrap grid">
+        {COLLECTION_MENU.map((c) => (
+          <div className="menu-col span-2" key={c.title}>
+            <p className="t-label">{c.title}</p>
+            {c.links.map(([href, label]) => <a key={label} href={href}>{label}</a>)}
+          </div>
+        ))}
+        <a className="menu-card span-3 start-10" href="/tailoring/blazers/">
+          <div className="panel"><img className="frame__img" src="/photos/tile-green-blazer-400.webp" alt={PHOTO.greenBlazer.alt} loading="lazy" /></div>
+          <span className="t-card">Blazers from ₹6,500</span>
+          <span className="t-small muted">Stitching charge, fabric extra</span>
+        </a>
+      </div>
+    </div>
+  );
+}
+
+const MENUS: Record<string, React.ReactNode> = { "Our collection": <CollectionMenu />, Occasions: <DropMenu links={OCCASIONS_MENU} />, "About us": <DropMenu links={ABOUT_MENU} /> };
+
+// nav-mega: Our collection opens a panel of link columns; Occasions and About us open a short list (plan, section 4)
 export function Nav({ current }: { current?: string }) {
-  const [tailoring, ...rest] = NAV;
   return (
     <header className="nav">
       <div className="wrap nav__bar">
         <a className="skip-link" href="#top">Skip to content</a>
         <Logo />
         <nav className="nav__links" aria-label="Main">
-          <div className="nav__item">
-            <a className="nav__link" href={tailoring.href} aria-current={current === tailoring.href ? "page" : undefined}>{tailoring.label} <Chev /></a>
-            <div className="nav__menu">
-              <div className="wrap grid">
-                <div className="menu-col span-3">
-                  <p className="t-label">Garments</p>
-                  <a href="/tailoring/#suits">Suits<span>Two-piece and three-piece</span></a>
-                  <a href="/tailoring/#tuxedos">Tuxedos<span>For evenings and weddings</span></a>
-                  <a href="/tailoring/#blazers">Blazers<span>Half or full canvas</span></a>
-                  <a href="/tailoring/#shirts">Shirts<span>Your fabric or ours</span></a>
-                </div>
-                <div className="menu-col span-3">
-                  <p className="t-label">Occasions and more</p>
-                  <a href="/tailoring/#occasionwear">Occasionwear<span>Jodhpuri, Prince, Nehru</span></a>
-                  <a href="/tailoring/#trousers">Trousers and waistcoats<span>Made to go with a jacket</span></a>
-                  <a href="/fabrics-craft/">Fabrics and construction<span>Four ways a jacket is built</span></a>
-                </div>
-                <a className="menu-card span-3 start-10" href="/tailoring/#blazers">
-                  <div className="panel"><img className="frame__img" src="/photos/tile-green-blazer-400.webp" alt={PHOTO.greenBlazer.alt} loading="lazy" /></div>
-                  <span className="t-card">Blazers from ₹6,500</span>
-                  <span className="t-small muted">Stitching charge, fabric extra</span>
-                </a>
-              </div>
-            </div>
-          </div>
-          {rest.map((item) => (
-            <div className="nav__item" key={item.href}>
-              <a className="nav__link" href={item.href} aria-current={current === item.href ? "page" : undefined}>{item.label}</a>
+          {NAV.map((item) => (
+            <div className={`nav__item${item.label === "Our collection" ? "" : " nav__item--drop"}`} key={item.href}>
+              <a className="nav__link" href={item.href} aria-current={current === item.href ? "page" : undefined}>{item.label}{MENUS[item.label] ? <> <Chev /></> : null}</a>
+              {MENUS[item.label] ?? null}
             </div>
           ))}
         </nav>
@@ -82,6 +95,14 @@ export function Nav({ current }: { current?: string }) {
   );
 }
 
+// The footer's four columns (plan, section 20)
+const FOOTER: { title: string; links: MenuLink[] }[] = [
+  { title: "Our collection", links: [["/tailoring/suits/", "Suits"], ["/tailoring/tuxedos/", "Tuxedos"], ["/tailoring/blazers/", "Blazers"], ["/tailoring/shirts/", "Shirts"], ["/tailoring/trousers/", "Trousers"], ["/tailoring/waistcoats/", "Waistcoats"], ["/tailoring/jodhpuri-suits/", "Jodhpuri suits"], ["/tailoring/nehru-jackets/", "Nehru jackets"]] },
+  { title: "Experience", links: [["/how-it-works/", "How it works"], ["/fabrics-craft/", "Fabrics & craft"], ["/international-clients/", "International clients"], ["/locations/", "Service locations"], ["/book/", "Home fitting"]] },
+  { title: "Company", links: [["/about-dononman/", "About us"], ["/about-dononman/#workshop", "Our workshop"], ["/client-transformations/", "Client stories"], ["/sustainability/", "Sustainability"]] },
+  { title: "Support", links: [["/get-in-touch/", "Contact us"], ["/faqs/", "FAQs"], ["/pricing/", "Pricing"], ["/privacy-return-policy/", "Privacy and returns"], ["/terms-and-conditions/", "Terms and conditions"], ["/cancellation-refund-policy/", "Cancellation policy"], ["/sitemap/", "Sitemap"]] },
+];
+
 // footer.closing: close-type (row 1) and footer-columns (row 2)
 export function Footer() {
   return (
@@ -89,8 +110,8 @@ export function Footer() {
       <div className="wrap">
         <div className="closing__cta close--type">
           <div className="section-head">
-            <h2 id="close-h">Bespoke tailoring, at your door</h2>
-            <p>{VISIT_CHARGE}</p>
+            <h2 id="close-h">Personal tailoring, at your door</h2>
+            <p>Meet our master tailor and choose fabrics and styles at your convenience. {VISIT_CHARGE}</p>
           </div>
           <a className="btn btn--primary btn--xl" href="/book/">{MAIN_ACTION}<MArrow /></a>
         </div>
@@ -98,25 +119,26 @@ export function Footer() {
           <div className="grid">
             <div className="span-4 stack-4">
               <Logo full />
-              <p className="footer__lede">Custom suits made at your door.</p>
+              <ul className="footer__contact">
+                <li><a href={PHONE_TEL}>{PHONE_DISPLAY}</a></li>
+                <li><a href={WHATSAPP}>WhatsApp</a></li>
+                <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
+                <li><a href={MAPS_WORKSHOP}>Workshop: {STREET_ADDRESS}, Mumbai 400015</a></li>
+                <li>Visits {HOURS}</li>
+              </ul>
             </div>
-            <div className="span-2 footer__col"><h3>Tailoring</h3><ul>
-              <li><a href="/tailoring/#suits">Suits</a></li><li><a href="/tailoring/#tuxedos">Tuxedos</a></li>
-              <li><a href="/tailoring/#blazers">Blazers</a></li><li><a href="/tailoring/#shirts">Shirts</a></li></ul></div>
-            <div className="span-2 footer__col"><h3>Process</h3><ul>
-              <li><a href="/how-it-works/">How it works</a></li><li><a href="/how-it-works/#visitors">International clients</a></li>
-              <li><a href="/fabrics-craft/">Fabrics</a></li><li><a href="/about-dononman/">About</a></li></ul></div>
-            <div className="span-2 footer__col"><h3>Pricing</h3><ul>
-              <li><a href="/pricing/">Rate card</a></li><li><a href="/client-stories/">Reviews</a></li>
-              {SISTER_SITES.map((s) => <li key={s.href}><a href={s.href}>{s.label}</a></li>)}</ul></div>
-            <div className="span-2 footer__col"><h3>Contact</h3><ul>
-              <li><a href={PHONE_TEL}>{PHONE_DISPLAY}</a></li><li><a href={WHATSAPP}>WhatsApp</a></li>
-              <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li><li>{ADDRESS_LINE}</li></ul></div>
+            {FOOTER.map((c) => (
+              <div className="span-2 footer__col" key={c.title}><h3>{c.title}</h3><ul>{c.links.map(([href, label]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></div>
+            ))}
+          </div>
+          <div className="footer__lists">
+            <p><span>We visit</span>{PLACES.map((p) => <a key={p.slug} href={`/locations/${p.slug}/`}>{p.name}</a>)}</p>
+            <p><span>Our group</span>{SISTER_SITES.map((s) => <a key={s.href} href={s.href}>{s.label}</a>)}</p>
+            <p><span>Follow us</span>{SOCIALS.map((s) => <a key={s.href} href={s.href}>{s.label}</a>)}</p>
           </div>
           <div className="footer__legal">
-            <span>&copy; 2026 Dononman &nbsp; <a href="/privacy-return-policy/">Privacy and returns</a> &nbsp; <a href="/terms-and-conditions/">Terms</a></span>
-            <div className="socials" />
-            {/* TODO(client): confirm this credit for the restyled photographs */}<span className="credits">Garments by Dononman. Some photographs are restyled from our own with AI.</span>
+            <span>&copy; 2026 Dononman</span>
+            {/* TODO(client): confirm this credit for the restyled and generated photographs */}<span className="credits">Some photographs are created or restyled with AI.</span>
           </div>
         </div>
       </div>
