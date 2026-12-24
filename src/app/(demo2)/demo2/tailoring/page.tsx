@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { HeroFull } from "@/components/HeroFull";
 import { Pic } from "@/components/Pic";
 import { DemoFaqs } from "@/components/demo/DemoParts";
 import { INDIAN, SUITS, WESTERN, tile } from "@/components/demo2/items";
-import { Hero, Tiles } from "@/components/demo2/Original";
+import { Tiles } from "@/components/demo2/Original";
 import { IndexList, Rail } from "@/components/demo2/Pickers";
 import { FAQ_FABRIC } from "@/lib/faqs";
 import { PHOTO } from "@/lib/site";
@@ -20,7 +21,7 @@ const TIERS = [
 export default function Demo2Tailoring() {
   return (
     <>
-      <Hero title="Our Collection" line="Suits, blazers, shirts and occasionwear, cut to measurements a tailor takes at your home, hotel or office." action="/demo2/home/#fitting" second={{ href: "/pricing/", label: "View Pricing" }} />
+      <HeroFull title="Our collection" line="Suits, blazers, shirts and occasionwear, cut to measurements a tailor takes at your home, hotel or office." cta={{ href: "/demo2/home/#fitting", label: "Request a home fitting" }} second={{ href: "/pricing/", label: "View pricing" }} />
 
       <section className="band" aria-labelledby="all-h">
         <div className="wrap"><div className="head"><h2 id="all-h">Everything We Make</h2><p>Prices are for stitching, with GST. Fabric is extra.</p></div><IndexList items={INDEX} /></div>

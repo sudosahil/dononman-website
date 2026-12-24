@@ -10,7 +10,7 @@ import { SITE_URL } from "@/lib/site";
 import "../../(demo)/demo/demo.css";
 import "./demo2.css";
 
-// Sahil's version (24 Dec 2026): Sahil's own site (hero, film, tiles, teal band, black on white) carrying the client's plan
+// Sahil's version (24 Dec 2026): Sahil's own site (hero, film, tiles, black on white) carrying the client's plan
 // (menu, text, prices, form), with a new typeface, a dark mode and a few ideas from 21st.dev. demo.css holds the shared base.
 const text = Hanken_Grotesk({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font", display: "swap" });
 const display = Marcellus({ subsets: ["latin"], weight: "400", variable: "--serif", display: "swap" });

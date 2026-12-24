@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { BookingForm } from "@/components/BookingForm";
+import { HeroFull } from "@/components/HeroFull";
 import { Pic } from "@/components/Pic";
 import { DemoFaqs } from "@/components/demo/DemoParts";
 import { COLLECTION, OCCASIONS, tile } from "@/components/demo2/items";
-import { Hero, Steps, Tiles } from "@/components/demo2/Original";
+import { Tiles } from "@/components/demo2/Original";
+import { PinnedSteps, type Step } from "@/components/demo2/PinnedSteps";
 import { IndexList, JacketPoints, Panels, Quotes } from "@/components/demo2/Pickers";
 import { FAQ_HOME } from "@/lib/faqs";
 import { PLACES } from "@/lib/locations";
@@ -12,18 +14,18 @@ import { GOOGLE_REVIEWS, PHONE_DISPLAY, PHONE_TEL, PHOTO, RATES, REVIEWS, WHATSA
 export const metadata: Metadata = { title: "Design demo 2: home | Dononman" };
 
 const TRUST = ["Consultation at your door", "Fabric samples brought to you", "Made to your measurements", "Our own workshop", "A trial before delivery", "Delivered to your door"];
-const STEPS = [
-  { title: "Request a Home Fitting", line: "Share what you need and where you are. We confirm a day and a time." },
-  { title: "Consultation & Measurements", line: "Our master tailor visits with fabric samples, measures you and agrees the design." },
-  { title: "Tailoring & Trial", line: "Your garment is cut and stitched in our workshop, then fitted on you." },
-  { title: "Final Delivery", line: "It comes to your door in 7 to 10 days. Alterations are free for 7 days after." },
+const STEPS: Step[] = [
+  { title: "Request a Home Fitting", line: "Share what you need and where you are. We confirm a day and a time.", photo: PHOTO.samples },
+  { title: "Consultation & Measurements", line: "Our master tailor visits with fabric samples, measures you and agrees the design.", photo: PHOTO.measureShoulder },
+  { title: "Tailoring & Trial", line: "Your garment is cut and stitched in our workshop, then fitted on you.", photo: PHOTO.fitting },
+  { title: "Final Delivery", line: "It comes to your door in 7 to 10 days. Alterations are free for 7 days after.", photo: PHOTO.greySuit },
 ];
 const PRICED = ["Shirt", "Blazer", "Two-piece suit", "Three-piece suit", "Jodhpuri or Prince suit"];
 
 export default function Demo2Home() {
   return (
     <>
-      <Hero title="Premium Tailoring, Brought to Your Doorstep" line="From business suits to wedding tuxedos, tailored to you in the comfort of your home, hotel or office." action="#fitting" second={{ href: "/demo2/tailoring/", label: "Explore Our Collection" }} />
+      <HeroFull cta={{ href: "#fitting", label: "Request a home fitting" }} second={{ href: "/demo2/tailoring/", label: "Explore our collection" }} />
 
       <section className="promise" aria-label="What you get"><ul className="wrap">{TRUST.map((t) => <li key={t}>{t}</li>)}</ul></section>
 
@@ -40,7 +42,9 @@ export default function Demo2Home() {
         <Panels items={OCCASIONS} />
       </section>
 
-      <Steps title="The Dononman Experience" steps={STEPS} />
+      <section className="band band--ivory" aria-labelledby="steps-h">
+        <div className="wrap"><h2 id="steps-h">The Dononman Experience</h2><PinnedSteps steps={STEPS} /></div>
+      </section>
 
       <section aria-labelledby="detail-h"><JacketPoints /></section>
 
