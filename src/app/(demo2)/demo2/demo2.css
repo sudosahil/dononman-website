@@ -327,3 +327,9 @@ a.top__cta.button::after { width: 14px; height: 10px; }
 @media (max-width: 639px) { .hero.hfull::after { background: rgb(10 10 12 / 0.46); } .hfull__btns { flex-direction: column; } }
 .band--reviews .head { margin-bottom: 24px; }
 .band.band--reviews { padding-block: clamp(44px, 5vw, 68px); }
+/* the questions, as compact as the reviews */
+.band:has(> .wrap > div > #faq-h) { padding-block: clamp(44px, 5vw, 68px); }
+.band:has(> .wrap > div > #faq-h) .split { gap: 24px; }
+.qa { width: 100%; max-width: 720px; margin-inline: auto; }
+.qa summary { min-height: 48px; padding-block: 10px; font-size: 16px; }
+.qa details p { font-size: 15px; }
