@@ -3,7 +3,7 @@ import { BookingForm } from "@/components/BookingForm";
 import { HeroFull } from "@/components/HeroFull";
 import { Pic } from "@/components/Pic";
 import { DemoFaqs } from "@/components/demo/DemoParts";
-import { COLLECTION, tile } from "@/components/demo2/items";
+import { COLLECTION } from "@/components/demo2/items";
 import { Tiles } from "@/components/demo2/Original";
 import { PinnedSteps, type Step } from "@/components/demo2/PinnedSteps";
 import { JacketPoints, Panels, Quotes } from "@/components/demo2/Pickers";
@@ -29,10 +29,6 @@ export default function Demo2Home() {
 
       <section className="promise" aria-label="What you get"><ul className="wrap">{TRUST.map((t) => <li key={t}>{t}</li>)}</ul></section>
 
-      <section aria-label="Suits and blazers"><Tiles items={[COLLECTION[0], COLLECTION[2]].map((g) => tile(g))} /></section>
-
-      <section aria-label="The home fitting"><Tiles wide items={[{ name: "The Home Fitting", line: "The tailor comes to you with fabric samples, and checks the fit on you before the suit is finished.", cta: "See How It Works", href: "/how-it-works/", photo: PHOTO.fittingWide }]} /></section>
-
       <section className="band band--flush" id="collection" aria-labelledby="occasions-h">
         <div className="wrap head"><h2 id="occasions-h">Tailored for Every Occasion</h2><a className="more" href="/demo2/tailoring/">View All Collections</a></div>
         <Panels items={COLLECTION} />
@@ -44,7 +40,7 @@ export default function Demo2Home() {
 
       <section aria-labelledby="detail-h"><JacketPoints /></section>
 
-      <section className="band" aria-labelledby="stories-h">
+      <section className="band band--reviews" aria-labelledby="stories-h">
         <div className="wrap"><div className="head"><h2 id="stories-h">What Our Clients Say</h2><a className="more" href={GOOGLE_REVIEWS}>Read Google Reviews</a></div><Quotes reviews={REVIEWS} /></div>
       </section>
 
