@@ -19,7 +19,7 @@ for (const [url, h] of html) {
   const n = (body.match(/<h1[\s>]/g) ?? []).length;
   if (n !== 1) bad.add(`${url}: ${n} h1`);
   const title = h.match(/<title>([^<]*)/)?.[1];
-  const demo = url.startsWith("/demo/");
+  const demo = /^\/demo2?\//.test(url);
   if (!title) bad.add(`${url}: no title`);
   else if (titles.has(title)) bad.add(`${url}: same title as ${titles.get(title)}`);
   titles.set(title, url);

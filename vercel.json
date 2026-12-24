@@ -7,6 +7,7 @@
     { "source": "/custom-tailoring/", "destination": "/tailoring/", "permanent": true },
     { "source": "/3-day-express-custom-tailoring-service/", "destination": "/how-it-works/", "permanent": true },
     { "source": "/blog/", "destination": "/", "permanent": true },
-    { "source": "/demo/", "destination": "/demo/home/", "permanent": false }
+    { "source": "/demo/", "destination": "/demo/home/", "permanent": false },
+    { "source": "/demo2/", "destination": "/demo2/home/", "permanent": false }
   ]
 }

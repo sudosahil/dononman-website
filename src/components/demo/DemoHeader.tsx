@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ABOUT, COLLECTION, OCCASIONS, type DemoLink } from "./menu";
+import { ABOUT, collection, occasions, type DemoBase, type DemoLink } from "./menu";
 
 const Links = ({ links }: { links: readonly DemoLink[] }) => <ul>{links.map(([href, label]) => <li key={label}><a href={href}>{label}</a></li>)}</ul>;
 
 // Sticky header. Panels open on hover or on a press of their button; Escape, a link or a press outside closes them.
-export function DemoHeader() {
+export function DemoHeader({ base = "/demo" }: { base?: DemoBase }) {
+  const COLLECTION = collection(base);
+  const OCCASIONS = occasions(base);
+  const FITTING = `${base}/home/#fitting`;
   const [open, setOpen] = useState<string | null>(null);
   const root = useRef<HTMLElement>(null);
 
@@ -35,13 +38,13 @@ export function DemoHeader() {
   return (
     <header className="top" ref={root} onClick={(e: React.MouseEvent<HTMLElement>) => { if ((e.target as Element).closest("a")) setOpen(null); }}>
       <div className="wrap top__bar">
-        <a className="top__logo" href="/demo/home/"><img src="/logo/dononman-wordmark.png" alt="Dononman, home" width={640} height={89} /></a>
+        <a className="top__logo" href={`${base}/home/`}><img src="/logo/dononman-wordmark.png" alt="Dononman, home" width={640} height={89} /></a>
         <nav className="top__nav" aria-label="Main">
           <ul>
             {panel("collection", "Our Collection", (
               <div className="wrap mega">
                 {COLLECTION.map((c) => <div key={c.title}><p>{c.title}</p><Links links={c.links} /></div>)}
-                <a className="mega__photo" href="/demo/tailoring/#three-piece-suits"><img src="/photos/tile-three-piece-400.webp" alt="" width={400} height={533} fetchPriority="low" /><span>Three-Piece Suits</span></a>
+                <a className="mega__photo" href={`${base}/tailoring/#three-piece-suits`}><img src="/photos/tile-three-piece-400.webp" alt="" width={400} height={533} fetchPriority="low" /><span>Three-Piece Suits</span></a>
               </div>
             ), true)}
             {panel("occasions", "Occasions", <Links links={OCCASIONS} />)}
@@ -51,7 +54,7 @@ export function DemoHeader() {
             {panel("about", "About Us", <Links links={ABOUT} />)}
           </ul>
         </nav>
-        <a className="button top__cta" href="/demo/home/#fitting">Request a Home Fitting</a>
+        <a className="button top__cta" href={FITTING}>Request a Home Fitting</a>
         <button className="top__toggle" type="button" aria-expanded={menu} aria-controls="menu-phone" onClick={() => setOpen(menu ? null : "menu")}>{menu ? "Close" : "Menu"}</button>
       </div>
       <nav className="sheet" id="menu-phone" aria-label="Menu" hidden={!menu}>
@@ -61,7 +64,7 @@ export function DemoHeader() {
         <a href="/fabrics-craft/">Fabrics &amp; Craft</a>
         <a href="/pricing/">Pricing</a>
         <details><summary>About Us</summary><Links links={ABOUT} /></details>
-        <a className="button" href="/demo/home/#fitting">Request a Home Fitting</a>
+        <a className="button" href={FITTING}>Request a Home Fitting</a>
       </nav>
     </header>
   );

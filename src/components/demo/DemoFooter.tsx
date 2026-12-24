@@ -1,16 +1,15 @@
 import { EMAIL, HOURS, MAPS_WORKSHOP, PHONE_DISPLAY, PHONE_TEL, SISTER_SITES, SOCIALS, STREET_ADDRESS, WHATSAPP } from "@/lib/site";
 import { PLACES } from "@/lib/locations";
-import type { DemoLink } from "./menu";
+import type { DemoBase, DemoLink } from "./menu";
 
-const C = "/demo/tailoring/";
-const COLUMNS: { title: string; links: DemoLink[] }[] = [
+const columns = (base: DemoBase, C = `${base}/tailoring/`): { title: string; links: DemoLink[] }[] => [
   { title: "Our Collection", links: [[`${C}#suits`, "Suits"], [`${C}#tuxedos`, "Tuxedos"], [`${C}#blazers`, "Blazers"], [`${C}#shirts`, "Shirts"], [`${C}#trousers`, "Trousers"], [`${C}#waistcoats`, "Waistcoats"], [`${C}#indian-occasionwear`, "Indian Occasionwear"]] },
-  { title: "Experience", links: [["/how-it-works/", "How It Works"], ["/fabrics-craft/", "Fabrics & Craft"], ["/international-clients/", "International Clients"], ["/locations/", "Service Locations"], ["/demo/home/#fitting", "Home Fitting"]] },
+  { title: "Experience", links: [["/how-it-works/", "How It Works"], ["/fabrics-craft/", "Fabrics & Craft"], ["/international-clients/", "International Clients"], ["/locations/", "Service Locations"], [`${base}/home/#fitting`, "Home Fitting"]] },
   { title: "Company", links: [["/about-dononman/", "About Us"], ["/about-dononman/#workshop", "Our Workshop"], ["/client-transformations/", "Client Stories"], ["/sustainability/", "Sustainability"]] },
   { title: "Support", links: [["/get-in-touch/", "Contact Us"], ["/faqs/", "FAQs"], ["/pricing/", "Pricing"], ["/privacy-return-policy/", "Privacy Policy"], ["/terms-and-conditions/", "Terms & Conditions"], ["/cancellation-refund-policy/", "Cancellation Policy"], ["/sitemap/", "Sitemap"]] },
 ];
 
-export function DemoFooter() {
+export function DemoFooter({ base = "/demo" }: { base?: DemoBase }) {
   return (
     <footer className="foot">
       <div className="wrap">
@@ -25,7 +24,7 @@ export function DemoFooter() {
               <li>Visits {HOURS}</li>
             </ul>
           </div>
-          {COLUMNS.map((c) => <nav key={c.title} aria-label={c.title}><h2>{c.title}</h2><ul>{c.links.map(([href, label]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></nav>)}
+          {columns(base).map((c) => <nav key={c.title} aria-label={c.title}><h2>{c.title}</h2><ul>{c.links.map(([href, label]) => <li key={label}><a href={href}>{label}</a></li>)}</ul></nav>)}
         </div>
         <div className="foot__lists">
           <p><span>We visit</span>{PLACES.map((p) => <a key={p.slug} href={`/locations/${p.slug}/`}>{p.name}</a>)}</p>
