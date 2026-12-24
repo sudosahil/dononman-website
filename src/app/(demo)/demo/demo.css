@@ -148,7 +148,7 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; le
 
 /* occasions: one full screen that holds still while its photographs fade into each other; the first lies on top and fades
    away to show the next behind it */
-.fade { position: relative; height: calc(100svh - var(--bar) + var(--last) * 90svh); min-height: calc(480px + var(--last) * 90svh); }
+.fade { position: relative; height: calc(100svh - var(--bar) + var(--steps) * 90svh); min-height: calc(480px + var(--steps) * 90svh); }
 .fade__stage { position: sticky; top: var(--bar); display: flex; align-items: center; height: calc(100svh - var(--bar)); min-height: 480px; overflow: hidden; isolation: isolate; background: #b0a391; }
 .fade__stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% 0; transition: opacity 0.9s ease-in-out; }
 .fade__stage > img.is-past { opacity: 0; }
@@ -310,6 +310,11 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; le
 /* the experience, as on the second demo */
 .experience { text-align: center; }
 .experience h2 { font-size: clamp(32px, 3.9vw, 60px); line-height: 1.08; }
+/* the last step stops level with its photograph and both stay a while before the page moves on */
+@media (min-width: 900px) {
+  .experience .pin__steps li:last-child { position: sticky; top: calc(var(--bar) + 32px); min-height: min(100svh - var(--bar) - 64px, 760px); }
+  .experience .pin__steps::after { content: ""; display: block; height: 65svh; }
+}
 
 /* three compact sections: fabrics, reviews, prices */
 .band.band--slim { padding-block: clamp(44px, 4.6vw, 68px); }

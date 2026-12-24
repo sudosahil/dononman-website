@@ -10,6 +10,7 @@ const OCCASIONS: { name: string; line: string; cta: string; href: string; photo:
   { name: "Smart Casual", line: "Blazers, sport jackets and trousers", cta: "Explore Blazers", href: "/demo/tailoring/#blazers", photo: PHOTO.occasionCasual },
 ];
 const LAST = OCCASIONS.length - 1;
+const HOLD = 0.8; // extra scroll on the last photograph, as a share of one step, so it is seen before the page moves on
 
 // One screen that stays in place while the page scrolls: each photograph fades away to show the next one behind it.
 // Scrolling only decides which one is on; the fade then finishes by itself, so it never rests on two faces at once.
@@ -18,11 +19,11 @@ export function OccasionFade() {
   const stage = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(0);
 
-  // where the section starts to hold still, and how far it scrolls while it does
+  // how far the section has scrolled since it began to hold still, and how far it is to the last photograph
   const measure = () => {
     if (!wrap.current || !stage.current) return null;
     const box = wrap.current.getBoundingClientRect();
-    return { passed: parseFloat(getComputedStyle(stage.current).top) - box.top, length: box.height - stage.current.offsetHeight };
+    return { passed: parseFloat(getComputedStyle(stage.current).top) - box.top, length: (box.height - stage.current.offsetHeight) * (LAST / (LAST + HOLD)) };
   };
 
   useEffect(() => {
@@ -46,7 +47,7 @@ export function OccasionFade() {
   };
 
   return (
-    <section className="fade" ref={wrap} aria-labelledby="occasions-h" style={vars({ "--last": LAST })}>
+    <section className="fade" ref={wrap} aria-labelledby="occasions-h" style={vars({ "--steps": LAST + HOLD })}>
       <div className="fade__stage" ref={stage}>
         {OCCASIONS.map((o, i) => {
           const file = o.photo.src.replace(".webp", "");
