@@ -72,7 +72,7 @@ export default function DemoTailoring() {
         </div>
       </section>
 
-      <DemoFaqs items={FAQ_FABRIC} />
+      <DemoFaqs items={FAQ_FABRIC} slim />
 
       <section className="band band--ivory closing" aria-labelledby="close-h">
         <div className="wrap"><h2 id="close-h">See the Fabrics at Your Door</h2><p>Our master tailor brings samples, takes your measurements and agrees every detail with you.</p><a className="button" href="/demo/home/#fitting">Request a Home Fitting</a></div>

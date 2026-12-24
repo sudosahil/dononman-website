@@ -19,12 +19,15 @@ export function GarmentCard({ card, sizes, level = 3 }: { card: CardData; sizes:
   );
 }
 
-export function DemoFaqs({ items }: { items: Faq[] }) {
+// slim: two separate columns, so opening a question moves only the ones below it
+export function DemoFaqs({ items, slim = false }: { items: Faq[]; slim?: boolean }) {
+  const list = items.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>);
+  const half = Math.ceil(list.length / 2);
   return (
-    <section className="band" aria-labelledby="faq-h">
-      <div className="wrap split split--text">
-        <div><h2 id="faq-h">Common Questions</h2><a className="more" href="/faqs/">See All Questions</a></div>
-        <div className="qa">{items.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    <section className={slim ? "band band--slim" : "band"} aria-labelledby="faq-h">
+      <div className={slim ? "wrap" : "wrap split split--text"}>
+        <div className={slim ? "head" : undefined}><h2 id="faq-h">Common Questions</h2><a className="more" href="/faqs/">See All Questions</a></div>
+        <div className="qa">{slim ? <><div>{list.slice(0, half)}</div><div>{list.slice(half)}</div></> : list}</div>
       </div>
     </section>
   );

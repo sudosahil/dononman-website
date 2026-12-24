@@ -99,9 +99,9 @@ export default function DemoHome() {
         </div>
       </section>
 
-      <DemoFaqs items={FAQ_HOME} />
+      <DemoFaqs items={FAQ_HOME} slim />
 
-      <section className="band band--ivory" id="fitting" aria-labelledby="fitting-h">
+      <section className="band band--ivory band--slim" id="fitting" aria-labelledby="fitting-h">
         <div className="wrap split split--text">
           <div>
             <h2 id="fitting-h">Experience Personalised Tailoring at Your Doorstep</h2>
