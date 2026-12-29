@@ -62,3 +62,17 @@ Generated from scratch (not from Dononman's garments) at gemini.google.com/image
   kurta; midnight navy Jodhpuri bandhgala. Gemini first kept one model for all six; at Sahil's request five were
   redone in separate chats with different men (older man with glasses, East African, European, Sikh, East Asian);
   the three-piece suit keeps the first model.
+
+## Round 5 (25 Dec 2026): the client's demo, one matching series
+Generated from scratch (not Dononman's garments, not real people) at gemini.google.com/image, one chat a picture.
+Originals: `images/generated/` (not in git); web copies in `public/photos/`, the corner mark patched, every man brought to the
+same height and place in the frame. Shared direction (3:4): full length, body and face turned to the left,
+warm beige-grey seamless backdrop, soft window-like light, natural skin, no text.
+- Second pass the same day, at Sahil's request: every man in his own natural pose (buttoning the jacket, straightening the bow
+  tie, walking, fastening a cuff, hands in pockets, hands behind the back, arms folded), all still turned to the left.
+- Home panels `home-*`: mid-blue suit, black shawl-collar tuxedo, camel blazer, white shirt, olive-brown pleated trousers
+  with a cream sweater, navy waistcoat, maroon Jodhpuri suit, dusty blue Nehru jacket.
+- Collection page `coll-*`: light grey suit, charcoal three-piece, midnight-blue tuxedo, green chalk-stripe blazer, rust sport
+  jacket, light blue shirt, grey flannel trousers, burgundy waistcoat, black Jodhpuri suit, bottle-green Nehru jacket.
+- Occasions (16:9, the man on the right turned to the left, a calm darker left side for the words): `occasion-office`,
+  `occasion-courtyard`, `occasion-hall`, `occasion-terrace`.
