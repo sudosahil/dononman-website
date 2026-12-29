@@ -61,6 +61,7 @@ next-env.d.ts
 /images/*.mp4
 /images/dononman-drive/
 /images/dononman-site/
+/images/generated/
 /updates/sources/
 
 .env*

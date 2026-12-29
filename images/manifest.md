@@ -128,3 +128,16 @@ Good spares in B: 161414 (shoulders), 172110 (jacket going on), 172147 (cuff), 1
 The footage has no shot of the master tailor himself stitching. TODO(client): send one (phone, landscape, by a window,
 eyes on the cloth). TODO(client): the tailor, the consultant and the client in the March 2025 film agree to be on the
 website; confirm the machine in `stitching` is in Dononman's workshop.
+
+## 25 Dec 2026: the client's demo shows every photograph once
+Real, from the two Drive folders; only cropped, nothing generated or retouched. Generated pictures: Round 5 in
+`updates/nano-banana-prompts.md`.
+| File | Source | Slot |
+|---|---|---|
+| `public/video/final-delivery.mp4`, poster `delivery-suit` | 20250313_173036.mp4 (1080p, 8.7 s), cropped to 1000 x 1080, silent, the end faded into the start | Home, Final Delivery |
+| `visit-notes` | 20250313_161701.mp4 (4K), frame at 2.1 s | Home, Request a Home Fitting |
+| `canvas-chest` | CEVR6340.jpg | Collection page, Four Ways a Jacket Is Built |
+| `lining-label` | WhatsApp Image 2026-12-09 at 4.10.44 PM (2) | Home, Every Detail, Tailored to You (replaces the generated `craft-lining`) |
+
+Sharpened with Gemini on 25 December, the content unchanged (compared side by side): `lining-label` and `stitching` (now also
+sharper on the main site and /demo2). Neither shows a face. Photographs with faces are never put through this.
