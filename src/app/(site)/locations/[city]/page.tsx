@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { HeroFull } from "@/components/HeroFull";
 import { GarmentList } from "@/components/Catalogue";
-import { Nav, SplitSection } from "@/components/kit";
+import { Closing, Nav, PageHero, SplitSection } from "@/components/kit";
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs, Faqs, Rows, StepsBand } from "@/components/Parts";
 import { FABRIC_NOTE, PHOTO, SITE_URL } from "@/lib/site";
@@ -27,17 +26,18 @@ export default async function CityPage({ params }: Props) {
       <Nav />
       <JsonLd data={{ "@context": "https://schema.org", "@type": "Service", name: p.seoTitle, serviceType: "Doorstep tailoring", areaServed: { "@type": "City", name: p.name }, url: `${SITE_URL}/locations/${p.slug}/`, provider: { "@id": `${SITE_URL}/#business` } }} />
       <main id="top">
-        <HeroFull title={p.title} line={p.line} photos={p.hero} second={{ href: "/pricing/", label: "View pricing" }} />
-        <Crumbs trail={[["/locations/", "Service locations"], [`/locations/${p.slug}/`, p.name]]} />
-        <SplitSection id="visit" title={`The visit in ${p.name}`} photo={PHOTO.fitting}>
+        <PageHero title={p.title} line={p.line} photos={p.hero} second={{ href: "/pricing/", label: "View Pricing" }} />
+        <Crumbs trail={[["/locations/", "Service Locations"], [`/locations/${p.slug}/`, p.name]]} />
+        <SplitSection id="visit" title={`The Visit in ${p.name}`} photo={PHOTO.visitNotes}>
           <p>{p.intro}</p>
           {/* TODO(client): the areas covered in this city, and a review from a client here */}
           <Rows rows={[{ name: "Where", value: "Home, hotel or office" }, { name: "Visit hours", value: "10 AM to 9 PM, 7 days" }, { name: "Home visit", line: "Adjusted against your final invoice", value: "₹700" }, { name: "Standard orders", value: "7 to 10 days" }]} />
-          <a className="link" href="/how-it-works/">See how it works</a>
+          <a className="more" href="/how-it-works/">See How It Works</a>
         </SplitSection>
-        <GarmentList title={`Made to measure in ${p.name}`} note={`Prices are stitching charges with GST. ${FABRIC_NOTE}`} rows={GARMENTS.map((g) => ({ name: g.name, line: g.line, price: `from ${g.from}`, href: `/tailoring/${g.slug}/` }))} />
+        <GarmentList title={`Made to Measure in ${p.name}`} note={`Prices are stitching charges with GST. ${FABRIC_NOTE}`} rows={GARMENTS.map((g) => ({ name: g.name, line: g.line, price: `from ${g.from}`, href: `/tailoring/${g.slug}/` }))} />
         <StepsBand />
         <Faqs items={[{ q: `How do I book a visit in ${p.name}?`, a: `Send your name, area and what you need by form, call or WhatsApp. We confirm a day and a time for the visit in ${p.name}.` }, ...FAQ_VISIT.slice(0, 4)]} />
+        <Closing />
       </main>
     </>
   );

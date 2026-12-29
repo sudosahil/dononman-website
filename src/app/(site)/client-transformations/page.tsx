@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { HeroFull } from "@/components/HeroFull";
-import { Nav } from "@/components/kit";
+import { Closing, Nav, PageHero } from "@/components/kit";
 import { Crumbs, Reviews } from "@/components/Parts";
 import { GOOGLE_REVIEWS, PHOTO } from "@/lib/site";
 
@@ -16,10 +15,11 @@ export default function ClientStoriesPage() {
     <>
       <Nav current="/about-dononman/" />
       <main id="top">
-        <HeroFull title="Client stories" line="Measured at home, tried on at home, delivered when promised: three Google reviews in our clients' words." photos={[PHOTO.redJacket, PHOTO.greySuit]} cta={{ href: GOOGLE_REVIEWS, label: "Read them on Google" }} />
-        <Crumbs trail={[["/about-dononman/", "About us"], ["/client-transformations/", "Client stories"]]} />
+        <PageHero title="Client Stories" line="Measured at home, tried on at home, delivered when promised: three Google reviews in our clients' words." photos={[PHOTO.redJacket, PHOTO.greySuit]} cta={{ href: GOOGLE_REVIEWS, label: "Read Them on Google" }} />
+        <Crumbs trail={[["/about-dononman/", "About Us"], ["/client-transformations/", "Client Stories"]]} />
         {/* TODO(client): permission to show client photos and to quote the newer Google and LinkedIn reviews (question 9) */}
-        <Reviews title="In our clients’ words" more={false} />
+        <Reviews title="In Our Clients’ Words" />
+        <Closing />
       </main>
     </>
   );

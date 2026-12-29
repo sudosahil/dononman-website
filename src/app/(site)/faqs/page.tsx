@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nav } from "@/components/kit";
+import { Closing, Nav, PageHead } from "@/components/kit";
 import { JsonLd } from "@/components/JsonLd";
 import { Crumbs, faqSchema } from "@/components/Parts";
 import { FAQ_GROUPS } from "@/lib/faqs";
@@ -17,15 +17,16 @@ export default function FaqsPage() {
       <JsonLd data={faqSchema(FAQ_GROUPS.flatMap((g) => g.items))} />
       <main id="top">
         <Crumbs trail={[["/faqs/", "FAQs"]]} />
-        <section className="section page-head" aria-labelledby="page-h"><div className="wrap stack-4"><h1 id="page-h">Frequently asked questions</h1></div></section>
+        <PageHead title="Frequently Asked Questions" />
         {FAQ_GROUPS.map((g) => (
-          <section className="section section--tight" key={g.id} id={g.id} aria-labelledby={`${g.id}-h`}>
-            <div className="wrap grid grid--top">
-              <div className="span-5"><h2 id={`${g.id}-h`}>{g.title}</h2></div>
-              <div className="faq span-6 start-7">{g.items.map((f) => <div className="faq__item" key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>)}</div>
+          <section className="band band--slim" key={g.id} id={g.id} aria-labelledby={`${g.id}-h`}>
+            <div className="wrap">
+              <div className="head"><h2 id={`${g.id}-h`}>{g.title}</h2></div>
+              <div className="qa">{[g.items.slice(0, Math.ceil(g.items.length / 2)), g.items.slice(Math.ceil(g.items.length / 2))].map((half, i) => <div key={i}>{half.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>)}</div>
             </div>
           </section>
         ))}
+        <Closing />
       </main>
     </>
   );

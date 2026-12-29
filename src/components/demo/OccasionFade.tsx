@@ -2,52 +2,80 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PHOTO, vars, type Photo } from "@/lib/site";
+import { placeOf, type DemoBase } from "./menu";
 
-const OCCASIONS: { name: string; line: string; cta: string; href: string; photo: Photo }[] = [
+const OCCASIONS: { name: string; line: string; cta: string; href?: string; garment?: string; photo: Photo }[] = [
   { name: "Business & Corporate", line: "Business suits, formal shirts and trousers", cta: "Explore Business Suits", href: "/occasions/business-suits/", photo: PHOTO.occasionBusiness },
   { name: "Weddings", line: "Tuxedos, three-piece suits and Jodhpuri suits", cta: "Explore Wedding Suits", href: "/occasions/wedding-suits/", photo: PHOTO.occasionWeddings },
-  { name: "Evening & Black Tie", line: "Tuxedos and dinner jackets", cta: "Explore Tuxedos", href: "/demo/tailoring/#tuxedos", photo: PHOTO.occasionEvening },
-  { name: "Smart Casual", line: "Blazers, sport jackets and trousers", cta: "Explore Blazers", href: "/demo/tailoring/#blazers", photo: PHOTO.occasionCasual },
+  { name: "Evening & Black Tie", line: "Tuxedos and dinner jackets", cta: "Explore Tuxedos", garment: "tuxedos", photo: PHOTO.occasionEvening },
+  { name: "Smart Casual", line: "Blazers, sport jackets and trousers", cta: "Explore Blazers", garment: "blazers", photo: PHOTO.occasionCasual },
 ];
 const LAST = OCCASIONS.length - 1;
-const HOLD = 0.8; // extra scroll on the last photograph, as a share of one step, so it is seen before the page moves on
+const STAY = 1300; // ms each photograph stays at least, however fast the page is scrolled
 
 // One screen that stays in place while the page scrolls: each photograph fades away to show the next one behind it.
-// Scrolling only decides which one is on; the fade then finishes by itself, so it never rests on two faces at once.
-export function OccasionFade() {
+// Every occasion has the same stretch of scroll. Scrolling only decides which one is due; the photographs then follow one
+// at a time, each staying a while, so a quick flick does not skip any and the fade never rests on two faces at once.
+export function OccasionFade({ base = "/demo" }: { base?: DemoBase }) {
   const wrap = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(0);
+  const shown = useRef(0);
+  const since = useRef(0);
+  const chosen = useRef<number | null>(null); // picked on the bars: go straight there, not past the ones between
 
-  // how far the section has scrolled since it began to hold still, and how far it is to the last photograph
+  const show = (i: number) => { shown.current = i; since.current = performance.now(); setOn(i); };
+
+  // how far the section has scrolled since it began to hold still, and the stretch each occasion has
   const measure = () => {
     if (!wrap.current || !stage.current) return null;
     const box = wrap.current.getBoundingClientRect();
-    return { passed: parseFloat(getComputedStyle(stage.current).top) - box.top, length: (box.height - stage.current.offsetHeight) * (LAST / (LAST + HOLD)) };
+    return { passed: parseFloat(getComputedStyle(stage.current).top) - box.top, step: (box.height - stage.current.offsetHeight) / OCCASIONS.length, seen: box.bottom > 0 && box.top < innerHeight };
   };
 
   useEffect(() => {
     let frame = 0;
+    let timer = 0;
     const update = () => {
       frame = 0;
+      clearTimeout(timer);
       const m = measure();
       if (!m) return;
-      setOn(Math.round(Math.min(1, Math.max(0, m.passed / m.length)) * LAST));
+      const due = Math.min(LAST, Math.max(0, Math.floor(m.passed / m.step)));
+      if (chosen.current !== null) { if (due === chosen.current) chosen.current = null; return; }
+      if (due === shown.current) return;
+      if (!m.seen) { show(due); return; }
+      const wait = since.current + STAY - performance.now();
+      if (wait <= 0) show(shown.current + Math.sign(due - shown.current));
+      timer = window.setTimeout(update, wait > 0 ? wait : STAY);
     };
     const ask = () => { frame ||= requestAnimationFrame(update); };
+    const free = () => { chosen.current = null; };
     ask();
     window.addEventListener("scroll", ask, { passive: true });
     window.addEventListener("resize", ask);
-    return () => { cancelAnimationFrame(frame); window.removeEventListener("scroll", ask); window.removeEventListener("resize", ask); };
+    window.addEventListener("wheel", free, { passive: true });
+    window.addEventListener("touchmove", free, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      window.removeEventListener("scroll", ask);
+      window.removeEventListener("resize", ask);
+      window.removeEventListener("wheel", free);
+      window.removeEventListener("touchmove", free);
+    };
   }, []);
 
   const goTo = (i: number) => {
     const m = measure();
-    if (m) window.scrollBy({ top: (i / LAST) * m.length - m.passed, behavior: "smooth" });
+    if (!m || i === shown.current) return;
+    chosen.current = i;
+    show(i);
+    window.scrollBy({ top: (i + 0.3) * m.step - m.passed, behavior: "smooth" });
   };
 
   return (
-    <section className="fade" ref={wrap} aria-labelledby="occasions-h" style={vars({ "--steps": LAST + HOLD })}>
+    <section className="fade" ref={wrap} aria-labelledby="occasions-h" style={vars({ "--steps": OCCASIONS.length })}>
       <div className="fade__stage" ref={stage}>
         {OCCASIONS.map((o, i) => {
           const file = o.photo.src.replace(".webp", "");
@@ -58,7 +86,7 @@ export function OccasionFade() {
           <ul className="fade__texts">
             {OCCASIONS.map((o, i) => (
               <li key={o.name} className={i === on ? "is-on" : undefined}>
-                <h3>{o.name}</h3><p>{o.line}</p><a className="more" href={o.href}>{o.cta}</a>
+                <h3>{o.name}</h3><p>{o.line}</p><a className="more" href={o.href ?? placeOf(base, o.garment ?? "")}>{o.cta}</a>
               </li>
             ))}
           </ul>

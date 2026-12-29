@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Hero, Nav } from "@/components/kit";
+import { Nav, PageHero } from "@/components/kit";
 import { SiteShell, siteMetadata } from "@/components/SiteShell";
 import { PHOTO } from "@/lib/site";
 
@@ -10,7 +10,7 @@ export default function GlobalNotFound() {
     <SiteShell>
       <Nav />
       <main id="top">
-        <Hero title="This page does not exist" lead="The link may be from our old website. Start from the home page, or request a home fitting." photo={PHOTO.greenBlazer} secondary={{ href: "/", label: "See the home page" }} />
+        <PageHero title="This Page Does Not Exist" line="The link may be from our old website. Start from the home page, or request a home fitting." photos={[PHOTO.greenBlazer]} second={{ href: "/", label: "See the Home Page" }} />
       </main>
     </SiteShell>
   );

@@ -10,7 +10,7 @@ import { animate } from "motion";
 // a returning visit skip it entirely (the head script decides before the first paint: html.intro).
 const KEY = "dn-intro-seen";
 
-export function Intro({ logoAt = "header.nav .logo-img .logo-ink" }: { logoAt?: string }) {
+export function Intro({ logoAt, ink = "/logo/dononman-wordmark-black.png" }: { logoAt: string; ink?: string }) {
   const [on, setOn] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -86,8 +86,8 @@ export function Intro({ logoAt = "header.nav .logo-img .logo-ink" }: { logoAt?: 
       <video ref={ambient} className="intro__ambient" src="/intro/skeleton.mp4" muted playsInline preload="auto" aria-hidden="true" />
       <video ref={video} className="intro__film" src="/intro/skeleton.mp4" muted playsInline preload="auto" aria-hidden="true" />
       <div ref={logo} className="intro__logo" aria-hidden="true">
-        {/* black underneath, white on top: the white fades away to reveal the black once the page has lightened */}
-        <img className="intro__black" src="/logo/dononman-wordmark-black.png" alt="" />
+        {/* the nav's own colour underneath, white on top: the white fades away to reveal it once the page has lightened */}
+        <img className="intro__black" src={ink} alt="" />
         <img className="intro__white" src="/logo/dononman-wordmark-white.png" alt="" />
       </div>
     </div>

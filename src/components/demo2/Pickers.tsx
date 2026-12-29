@@ -3,10 +3,10 @@
 import { useRef, useState } from "react";
 import { PHOTO, type Photo } from "@/lib/site";
 
-export type Item = { id?: string; name: string; line: string; from?: string; href: string; photo: Photo };
+export type Item = { id?: string; name: string; line: string; from?: string; href: string; photo: Photo; closer?: boolean };
 const small = (p: Photo, w: 400 | 800 | 1200) => p.src.replace(".webp", `-${w}.webp`);
 
-// 21st.dev "Interactive image accordion": the panel pointed at or focused opens. On phones it is a row to swipe.
+// 21st.dev "Interactive image accordion": the panel pointed at or focused opens; "closer" also moves in on the trousers. On phones it is a row to swipe.
 export function Panels({ items }: { items: Item[] }) {
   const [on, setOn] = useState(0);
   return (
@@ -14,7 +14,7 @@ export function Panels({ items }: { items: Item[] }) {
       {items.map((g, i) => (
         <li key={g.name} className={i === on ? "is-on" : undefined}>
           <a href={g.href} onPointerEnter={() => setOn(i)} onFocus={() => setOn(i)}>
-            <img src={small(g.photo, 800)} alt={g.photo.alt} width={g.photo.w} height={g.photo.h} loading="lazy" style={{ objectPosition: g.photo.pos }} />
+            <img className={g.closer ? "is-closer" : undefined} src={g.closer ? g.photo.src : small(g.photo, g.photo.w > g.photo.h ? 1200 : 800)} alt={g.photo.alt} width={g.photo.w} height={g.photo.h} loading="lazy" style={{ objectPosition: g.photo.pos }} />
             <span className="panels__text"><strong>{g.name}</strong><span>Stitching from {g.from}</span></span>
           </a>
         </li>

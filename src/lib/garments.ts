@@ -12,7 +12,7 @@ export type Garment = {
 
 export const GARMENTS: Garment[] = [
   {
-    slug: "suits", name: "Suits", from: "₹8,000", title: "Custom suits, made to your measurements",
+    slug: "suits", name: "Suits", from: "₹8,000", title: "Custom Suits, Made to Your Measurements",
     line: "Two-piece and three-piece suits for work, weddings and travel. Measured at your door.",
     seoTitle: "Custom suits and made-to-measure suits", description: "Two-piece and three-piece suits made to your measurements. A tailor visits your home, hotel or office. Stitching from ₹8,000, fabric extra.",
     photo: PHOTO.greySuit, hero: [PHOTO.hero], second: PHOTO.threePiece,
@@ -26,7 +26,7 @@ export const GARMENTS: Garment[] = [
     related: ["waistcoats", "shirts", "tuxedos"],
   },
   {
-    slug: "tuxedos", name: "Tuxedos", from: "₹9,999", title: "Bespoke tuxedos for evenings and weddings",
+    slug: "tuxedos", name: "Tuxedos", from: "₹9,999", title: "Bespoke Tuxedos for Evenings and Weddings",
     line: "Two-piece and three-piece tuxedos, fitted on you before they are finished.",
     seoTitle: "Bespoke tuxedos", description: "Two-piece and three-piece tuxedos made to your measurements, with a trial at your door. Stitching from ₹9,999, fabric extra.",
     photo: PHOTO.tuxedo, hero: [PHOTO.tuxedo, PHOTO.fitting], second: PHOTO.fitting,
@@ -40,7 +40,7 @@ export const GARMENTS: Garment[] = [
     related: ["suits", "waistcoats", "shirts"],
   },
   {
-    slug: "blazers", name: "Blazers", from: "₹6,500", title: "Custom blazers and sport jackets",
+    slug: "blazers", name: "Blazers", from: "₹6,500", title: "Custom Blazers and Sport Jackets",
     line: "Wool, tweed and colour, to wear with trousers or denim.",
     seoTitle: "Custom blazer stitching and sport jackets", description: "Blazers and sport jackets made to your measurements, from Classic to full bespoke. Stitching from ₹6,500, fabric extra.",
     photo: PHOTO.greenBlazer, hero: [PHOTO.greenBlazer, PHOTO.redJacket], second: PHOTO.redJacket,
@@ -56,7 +56,7 @@ export const GARMENTS: Garment[] = [
     related: ["trousers", "shirts", "suits"],
   },
   {
-    slug: "shirts", name: "Shirts", from: "₹1,250", title: "Shirts tailored to you",
+    slug: "shirts", name: "Shirts", from: "₹1,250", title: "Shirts Tailored to You",
     line: "Formal shirts with the collar, cuffs and fit you choose.",
     seoTitle: "Custom-tailored shirts", description: "Formal shirts made to your measurements from your own fabric or ours. Stitching from ₹1,250, fabric extra.",
     photo: PHOTO.measureCollar, hero: [PHOTO.measureCollar], second: PHOTO.trousers,
@@ -70,7 +70,7 @@ export const GARMENTS: Garment[] = [
     related: ["trousers", "suits", "blazers"],
   },
   {
-    slug: "trousers", name: "Trousers", from: "₹1,500", title: "Formal trousers, cut to fit",
+    slug: "trousers", name: "Trousers", from: "₹1,500", title: "Formal Trousers, Cut to Fit",
     line: "Made alone or to go with a jacket you already own.",
     seoTitle: "Custom formal trousers", description: "Formal trousers made to your measurements, on their own or to go with a jacket. Stitching from ₹1,500, fabric extra.",
     photo: PHOTO.trousers, hero: [PHOTO.trousers, PHOTO.stitching], second: PHOTO.stitching,
@@ -84,7 +84,7 @@ export const GARMENTS: Garment[] = [
     related: ["blazers", "shirts", "suits"],
   },
   {
-    slug: "waistcoats", name: "Waistcoats", from: "₹4,000", title: "Waistcoats made to measure",
+    slug: "waistcoats", name: "Waistcoats", from: "₹4,000", title: "Waistcoats Made to Measure",
     line: "To complete a suit, or to wear on their own.",
     seoTitle: "Custom waistcoats", description: "Waistcoats made to your measurements, to match a suit or to wear alone. Stitching from ₹4,000, fabric extra.",
     photo: PHOTO.waistcoat, hero: [PHOTO.waistcoat, PHOTO.craft], second: PHOTO.threePiece,
@@ -98,7 +98,7 @@ export const GARMENTS: Garment[] = [
     related: ["suits", "nehru-jackets", "trousers"],
   },
   {
-    slug: "jodhpuri-suits", name: "Jodhpuri suits", from: "₹9,000", title: "Jodhpuri suits for ceremonies",
+    slug: "jodhpuri-suits", name: "Jodhpuri Suits", from: "₹9,000", title: "Jodhpuri Suits for Ceremonies",
     line: "Closed-collar Jodhpuri and Prince suits for weddings and formal days.",
     seoTitle: "Jodhpuri suit tailor", description: "Jodhpuri and Prince suits made to your measurements for weddings and ceremonies. Stitching from ₹9,000, fabric extra.",
     photo: PHOTO.jodhpuri, hero: [PHOTO.jodhpuri, PHOTO.measureShoulder], second: PHOTO.nehru,
@@ -112,7 +112,7 @@ export const GARMENTS: Garment[] = [
     related: ["nehru-jackets", "tuxedos", "suits"],
   },
   {
-    slug: "nehru-jackets", name: "Nehru jackets", from: "₹4,000", title: "Nehru jackets, made to measure",
+    slug: "nehru-jackets", name: "Nehru Jackets", from: "₹4,000", title: "Nehru Jackets, Made to Measure",
     line: "A band collar, over a kurta or a shirt.",
     seoTitle: "Custom Nehru jackets", description: "Nehru jackets made to your measurements, to wear over a kurta or a shirt. Stitching from ₹4,000, fabric extra.",
     photo: PHOTO.nehru, hero: [PHOTO.nehru, PHOTO.samples], second: PHOTO.jodhpuri,
@@ -140,20 +140,20 @@ export type Occasion = {
 };
 export const OCCASIONS: Occasion[] = [
   {
-    slug: "business-suits", name: "Business and corporate", title: "Business suits, fitted at your office",
+    slug: "business-suits", name: "Business and Corporate", title: "Business Suits, Fitted at Your Office",
     line: "Suits, shirts and trousers for working days, measured between meetings.",
     seoTitle: "Custom business suits", description: "Business suits, formal shirts and trousers made to your measurements. The tailor comes to your office. Suit stitching from ₹8,000, fabric extra.",
-    hero: [PHOTO.greySuit, PHOTO.threePiece], second: PHOTO.greySuit,
+    hero: [PHOTO.greySuit, PHOTO.threePiece], second: PHOTO.occasionBusiness,
     intro: "Workwear earns its place by being worn often. Start with one suit you can wear every week, then add shirts and trousers that go with it.",
     outfits: [{ garment: "suits", line: "One navy or grey suit covers most working days" }, { garment: "shirts", line: "White and pale blue go with every suit" }, { garment: "trousers", line: "A second pair to wear with a blazer" }],
     advice: [{ name: "Colour", line: "Navy, charcoal and mid grey" }, { name: "Cloth", line: "Lighter wool blends for hot months and air-conditioned offices" }, { name: "Details", line: "Notch lapels, two buttons, a plain lining" }],
     faqs: [{ q: "Can the tailor come to my office?", a: "Yes. Tell us the address and a time that works, and we confirm the visit." }, { q: "Can you take orders for a team?", a: "Yes. Tell us how many people and the date you need them by. Bulk orders may need a partial advance." }],
   },
   {
-    slug: "wedding-suits", name: "Weddings", title: "Wedding suits for the groom and guests",
+    slug: "wedding-suits", name: "Weddings", title: "Wedding Suits for the Groom and Guests",
     line: "Tuxedos, three-piece suits and Jodhpuri suits, tried on before the day.",
     seoTitle: "Wedding suits for men", description: "Wedding tuxedos, three-piece suits and Jodhpuri suits made to your measurements, with a trial at your door. Stitching from ₹9,000, fabric extra.",
-    hero: [PHOTO.jodhpuri, PHOTO.tuxedo], second: PHOTO.jodhpuri,
+    hero: [PHOTO.jodhpuri, PHOTO.tuxedo], second: PHOTO.occasionWeddings,
     intro: "Most weddings mean more than one outfit. Start from the ceremony, then choose what you will wear in the evening. Tell us the date first, so there is time for a trial.",
     outfits: [{ garment: "jodhpuri-suits", line: "For the ceremony" }, { garment: "tuxedos", line: "For the reception" }, { garment: "suits", line: "A three-piece for the groom or close family" }],
     advice: [{ name: "Colour", line: "Ivory and navy for the day, black or midnight blue for the evening" }, { name: "Cloth", line: "Lighter cloth for outdoor and summer events" }, { name: "Timing", line: "Order early enough for a trial and any adjustment" }],

@@ -1,10 +1,10 @@
+import { DemoFaqs, GarmentCard } from "./demo/DemoParts";
+import { cardOf } from "./demo/cards";
 import { JsonLd } from "./JsonLd";
-import { CatalogueSection, type TileData } from "./Catalogue";
 import { GOOGLE_REVIEWS, REVIEWS, SITE_URL, STEPS } from "@/lib/site";
-import { garment } from "@/lib/garments";
 import type { Faq } from "@/lib/faqs";
 
-// Sections shared by the inner pages, in the site's existing styles.
+// Sections shared by the pages of the site.
 
 export function Crumbs({ trail }: { trail: [href: string, label: string][] }) {
   const all: [string, string][] = [["/", "Home"], ...trail];
@@ -18,28 +18,23 @@ export function Crumbs({ trail }: { trail: [href: string, label: string][] }) {
   );
 }
 
-export function StepsBand({ title = "The Dononman experience" }: { title?: string }) {
+export function StepsBand({ title = "The Dononman Experience" }: { title?: string }) {
   return (
-    <section className="section lux-navy lux-steps" id="steps" aria-labelledby="steps-h">
+    <section className="band band--navy" id="steps" aria-labelledby="steps-h">
       <div className="wrap">
-        <h2 id="steps-h">{title}</h2>
-        <ol className="lux-steps__list">
-          {STEPS.map((s, i) => <li key={s.title}><span className="lux-steps__n">{String(i + 1).padStart(2, "0")}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
-        </ol>
+        <div className="head"><h2 id="steps-h">{title}</h2><a className="more" href="/how-it-works/">See How It Works</a></div>
+        <ol className="four">{STEPS.map((s) => <li key={s.title}><h3>{s.title}</h3><p>{s.text}</p></li>)}</ol>
       </div>
     </section>
   );
 }
 
-export function Reviews({ title = "What clients wrote on Google", more = true }: { title?: string; more?: boolean }) {
+export function Reviews({ title = "What Our Clients Say" }: { title?: string }) {
   return (
-    <section className="section lux-reviews" id="reviews" aria-labelledby="reviews-h">
+    <section className="band band--ivory band--slim" id="reviews" aria-labelledby="reviews-h">
       <div className="wrap">
-        <div className="lux-head lux-head--center"><h2 id="reviews-h">{title}</h2></div>
-        <div className="lux-quotes">
-          {REVIEWS.map((r) => <figure key={r.name}><blockquote>&ldquo;{r.quote}&rdquo;</blockquote><figcaption>{r.name}</figcaption></figure>)}
-        </div>
-        <p className="lux-center">{more ? <a className="link" href="/client-transformations/">Read client stories</a> : <a className="link" href={GOOGLE_REVIEWS}>Read the reviews on Google</a>}</p>
+        <div className="head"><h2 id="reviews-h">{title}</h2><a className="more" href={GOOGLE_REVIEWS}>Read Google Reviews</a></div>
+        <ul className="says">{REVIEWS.map((r) => <li key={r.name}><blockquote>&ldquo;{r.quote}&rdquo;</blockquote><p>{r.name}</p></li>)}</ul>
       </div>
     </section>
   );
@@ -47,21 +42,8 @@ export function Reviews({ title = "What clients wrote on Google", more = true }:
 
 export const faqSchema = (items: Faq[]) => ({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: items.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) });
 
-export function Faqs({ items, title = "Common questions", line, all = true }: { items: Faq[]; title?: string; line?: string; all?: boolean }) {
-  return (
-    <section className="section" id="questions" aria-labelledby="questions-h">
-      <JsonLd data={faqSchema(items)} />
-      <div className="wrap grid grid--top">
-        <div className="span-5 stack-6">
-          <div className="section-head"><h2 id="questions-h">{title}</h2>{line ? <p>{line}</p> : null}</div>
-          {all ? <a className="link" href="/faqs/">See all questions</a> : null}
-        </div>
-        <div className="faq span-6 start-7">
-          {items.map((f) => <div className="faq__item" key={f.q}><h3>{f.q}</h3><p>{f.a}</p></div>)}
-        </div>
-      </div>
-    </section>
-  );
+export function Faqs({ items, title }: { items: Faq[]; title?: string }) {
+  return <><JsonLd data={faqSchema(items)} /><DemoFaqs items={items} title={title} slim /></>;
 }
 
 export type Row = { name: string; line?: string; value?: string; href?: string; id?: string };
@@ -78,11 +60,13 @@ export function Rows({ rows }: { rows: Row[] }) {
   );
 }
 
-export const garmentTile = (slug: string): TileData => {
-  const g = garment(slug);
-  return { title: g.name, href: `/tailoring/${g.slug}/`, cta: `See ${g.name.toLowerCase()}`, line: `Stitching from ${g.from}`, photos: [g.photo] };
-};
-
-export function RelatedGarments({ slugs, title = "Goes well with" }: { slugs: string[]; title?: string }) {
-  return <CatalogueSection label={title} title={title} rows={[{ kind: "two", tiles: slugs.slice(0, 2).map(garmentTile) }]} />;
+export function RelatedGarments({ slugs, title = "Goes Well With" }: { slugs: string[]; title?: string }) {
+  return (
+    <section className="band" id="related" aria-labelledby="related-h">
+      <div className="wrap">
+        <div className="head"><h2 id="related-h">{title}</h2><a className="more" href="/tailoring/">View All Collections</a></div>
+        <ul className="cards cards--three">{slugs.map((s) => <GarmentCard key={s} card={cardOf(s)} sizes="(max-width: 899px) 50vw, 33vw" />)}</ul>
+      </div>
+    </section>
+  );
 }

@@ -1,18 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Jost } from "next/font/google";
-import { Footer } from "@/components/kit";
-import { KitScripts } from "@/components/KitScripts";
+import { Montserrat } from "next/font/google";
+import { DemoFooter } from "@/components/demo/DemoFooter";
+import { StickyCta } from "@/components/demo/StickyCta";
 import { Intro } from "@/components/Intro";
 import { Track } from "@/components/Track";
 import { JsonLd } from "@/components/JsonLd";
 import { EMAIL, SITE_NAME, SITE_URL, SOCIALS, STREET_ADDRESS } from "@/lib/site";
 import { PLACES } from "@/lib/locations";
+import "@/app/(demo)/demo/demo.css";
+import "./inner.css";
 
 // The html, head and frame of every page of the site; the 404 page uses it too, as it sits outside the site's layout.
-// The dealt pairing (start.mjs brand, instrument-serif), self-hosted by next/font as brief 4.3 asks.
-// Canali's type (Sahil's pick, 11 Dec 2026): Bodoni Moda at its regular weight for headings, Jost for text.
-const display = Bodoni_Moda({ subsets: ["latin"], weight: ["400", "500"], style: ["normal", "italic"], variable: "--nf-display", display: "swap", adjustFontFallback: false });
-const text = Jost({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--nf-text", display: "swap", adjustFontFallback: false });
+// Its design is the client's demo (Sahil, 28 Dec 2026): navy, ivory and gold, Montserrat. latin-ext carries the rupee sign.
+const montserrat = Montserrat({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font", display: "swap" });
 
 const TITLE = "Dononman: bespoke suit tailor in Mumbai, at your door";
 const DESCRIPTION =
@@ -34,7 +34,7 @@ export const siteMetadata: Metadata = {
   // TODO(client): Search Console and Bing verification codes
 };
 
-export const siteViewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#ffffff" };
+export const siteViewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#14224f" };
 
 const SCHEMA = {
   "@context": "https://schema.org",
@@ -60,52 +60,19 @@ const SCHEMA = {
   ],
 };
 
-// The kit's palette as start.mjs brand printed it (the logo's navy as the one accent, an ivory ground),
-// the faces pointed at next/font's self-hosted files.
-const ROOT = `:root {
-  --p-bg: #ffffff; --p-surface: #f2f1ee; --p-ink: #111111; --p-muted: #555555;
-  --p-accent: #111111; --p-accent-ink: #ffffff; --p-action: #111111; --p-action-ink: #ffffff;
-  --p-inv-bg: #14161d; --p-inv-surface: #212229; --p-inv-ink: #f5f2eb; --p-inv-muted: #969695;
-  --p-inv-accent: #f5f2eb; --p-inv-accent-ink: #14161d; --p-inv-action: #f5f2eb; --p-inv-action-ink: #14161d;
-  --font-display: var(--nf-display), "Bodoni Moda", Georgia, serif;
-  --font-text: var(--nf-text), "Jost", system-ui, sans-serif;
-  --display-weight: 400;
-  --display-tracking: -0.012em;
-  --display-tracking-xl: -0.016em;
-  --ly-scale: 1.12;
-}`;
-
 // The opening film plays on the first page of a visit only, and never under reduced motion (components/Intro.tsx).
 const INTRO = "try{if(!sessionStorage.getItem('dn-intro-seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('intro')}}catch(e){}";
-const ENTER = "document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);document.documentElement.classList.add('mo-js');setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500);";
 
 export function SiteShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" data-type="service" data-radius="sharp" data-buttons="arrow" data-motion="" className={`${display.variable} ${text.variable}`} suppressHydrationWarning>
-      <head>
-        <link rel="stylesheet" href="/assets/system.css" />
-        <link rel="stylesheet" href="/assets/ui/cards.css" />
-        <link rel="stylesheet" href="/assets/motion/motion.css" />
-        <link rel="stylesheet" href="/assets/layout/layout.css" />
-        <link rel="stylesheet" href="/assets/icons/icon.css" />
-        {/* the page CSS loads after the kit, so it wins over the kit where it says so */}
-        <link rel="stylesheet" href="/site.css" />
-        <style dangerouslySetInnerHTML={{ __html: ROOT }} />
-        <script dangerouslySetInnerHTML={{ __html: INTRO + ENTER }} />
-        <link rel="preload" href="/intro/skeleton.mp4" as="video" type="video/mp4" />
-        <link rel="modulepreload" href="/assets/moments/moments.js" />
-        <link rel="modulepreload" href="/assets/moments/lib.js" />
-      </head>
-      <body suppressHydrationWarning>
-        {/* type: service · deal: hero split (re-dealt from photo: the client's photographs are 1200px wide at most),
-            nav nav-mega, close close-type, footer footer-columns (re-dealt from footer-visit: there is no shop door),
-            rhythm space, buttons arrow, mark: the client's own logo · moments: pinned-chapters (home #process),
-            picture-develops (home #prices) */}
+    <html lang="en-IN" className={montserrat.variable} suppressHydrationWarning>
+      <body>
+        <script dangerouslySetInnerHTML={{ __html: INTRO }} />
+        <a className="skip" href="#top">Skip to content</a>
         {children}
-        <Footer />
-        <nav className="actionbar" aria-label="Quick actions"><a className="btn btn--primary" href="/book/">Request a home fitting</a></nav>
-        <Intro />
-        <KitScripts />
+        <DemoFooter base="" />
+        <StickyCta base="" />
+        <Intro logoAt=".top__logo img" ink="/logo/dononman-wordmark.png" />
         <Track />
         <JsonLd data={SCHEMA} />
       </body>

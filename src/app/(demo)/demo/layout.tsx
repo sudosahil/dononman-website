@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import { DemoFooter } from "@/components/demo/DemoFooter";
 import { DemoHeader } from "@/components/demo/DemoHeader";
-import { Social } from "@/components/demo/Social";
 import { StickyCta } from "@/components/demo/StickyCta";
 import { SITE_URL } from "@/lib/site";
 import "./demo.css";
@@ -24,7 +23,6 @@ export default function DemoLayout({ children }: { children: React.ReactNode }) 
         <main id="top">{children}</main>
         <DemoFooter />
         <StickyCta />
-        <Social float />
       </body>
     </html>
   );

@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { HeroFull } from "@/components/HeroFull";
-import { CatalogueSection } from "@/components/Catalogue";
-import { Nav, SplitSection } from "@/components/kit";
-import { Crumbs, Faqs, Rows, StepsBand } from "@/components/Parts";
-import { Reveal } from "@/components/Reveal";
+import { EXPERIENCE } from "@/components/demo/items";
+import { PinnedSteps } from "@/components/demo2/PinnedSteps";
+import { Closing, Nav, PageHero, SplitSection } from "@/components/kit";
+import { Crumbs, Faqs, Rows } from "@/components/Parts";
 import { PHOTO } from "@/lib/site";
 import { FAQ_VISIT } from "@/lib/faqs";
 
@@ -19,17 +18,12 @@ export default function HowItWorksPage() {
     <>
       <Nav current="/how-it-works/" />
       <main id="top">
-        <HeroFull title="How a home fitting works" line="A tailor comes to your home, hotel or office with fabric samples. Your garment is back at your door in 7 to 10 days." photos={[PHOTO.measureShoulder]} second={{ href: "/pricing/", label: "View pricing" }} />
-        <Crumbs trail={[["/how-it-works/", "How it works"]]} />
-        <CatalogueSection label="From the fitting to the finished suit" title="From the fitting to the finished suit" rows={[{ kind: "two", tiles: [{ title: "The trial fitting", href: "/book/", cta: "Request a home fitting", photos: [PHOTO.fitting], line: "Tried on at your door before it is finished" }, { title: "The finished suit", href: "/tailoring/suits/", cta: "See suits", photos: [PHOTO.greySuit], line: "Altered free if the fit needs it" }] }]} />
-        <StepsBand title="A home fitting in 4 steps" />
-        <section className="section lux-band" id="visit" aria-labelledby="band-h" data-reveal>
-          <div className="wrap lux-band__text">
-            <h2 id="band-h">No store visit. We come to you.</h2>
-            <a className="lux-btn" href="/book/">Request a home fitting</a>
-          </div>
+        <PageHero title="How a Home Fitting Works" line="A tailor comes to your home, hotel or office with fabric samples. Your garment is back at your door in 7 to 10 days." photos={[PHOTO.measureShoulder]} second={{ href: "/pricing/", label: "View Pricing" }} />
+        <Crumbs trail={[["/how-it-works/", "How It Works"]]} />
+        <section className="band band--ivory experience" id="steps" aria-labelledby="steps-h">
+          <div className="wrap"><h2 id="steps-h">A Home Fitting in 4 Steps</h2><PinnedSteps steps={EXPERIENCE} /></div>
         </section>
-        <SplitSection id="charges" title="What to expect" photo={PHOTO.measureShoulder}>
+        <SplitSection id="charges" title="What to Expect" photo={PHOTO.measureCollar}>
           <Rows rows={[
             { name: "Where", value: "Home, hotel or office" },
             { name: "Home visit", line: "Adjusted against your final invoice", value: "₹700" },
@@ -37,16 +31,16 @@ export default function HowItWorksPage() {
             { name: "Express", line: "Select garments, depending on fabric and design", value: "3 days" },
             { name: "Alterations", line: "For 7 days after delivery", value: "Free" },
           ]} />
-          <a className="link" href="/cancellation-refund-policy/">Cancelling or moving a visit</a>
+          <a className="more" href="/cancellation-refund-policy/">Cancelling or Moving a Visit</a>
         </SplitSection>
-        <Faqs items={FAQ_VISIT} title="Questions before the first visit" />
-        <SplitSection id="visitors" title="For international clients" photo={PHOTO.craft} ground="surface">
+        <Faqs items={FAQ_VISIT} title="Questions Before the First Visit" />
+        <SplitSection id="visitors" title="For International Clients" photo={PHOTO.craft}>
           <p>In town for a few days? Tell us your dates and where you are staying when you request a fitting, and we plan the measuring and the trial around them.</p>
-          <a className="link" href="/international-clients/">Read more for international clients</a>
+          <a className="more" href="/international-clients/">Read More for International Clients</a>
           {/* TODO(client): hotel fittings, shipping abroad, express details, payment for foreign clients (questions 1, 2, 5) */}
         </SplitSection>
+        <Closing title="No Store Visit. We Come to You" />
       </main>
-      <Reveal />
     </>
   );
 }
