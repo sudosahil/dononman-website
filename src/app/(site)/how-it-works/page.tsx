@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { EXPERIENCE } from "@/components/demo/items";
 import { PinnedSteps } from "@/components/demo2/PinnedSteps";
 import { Closing, Nav, PageHero, SplitSection } from "@/components/kit";
-import { Crumbs, Faqs, Rows } from "@/components/Parts";
+import { Crumbs, Faqs, Points, Rows } from "@/components/Parts";
 import { PHOTO } from "@/lib/site";
 import { FAQ_VISIT } from "@/lib/faqs";
 
@@ -18,17 +18,24 @@ export default function HowItWorksPage() {
     <>
       <Nav current="/how-it-works/" />
       <main id="top">
-        <PageHero title="How a Home Fitting Works" line="A tailor comes to your home, hotel or office with fabric samples. Your garment is back at your door in 7 to 10 days." photos={[PHOTO.measureShoulder]} second={{ href: "/pricing/", label: "View Pricing" }} />
+        <PageHero title="How a Home Fitting Works" line="A tailor comes to your home, hotel or office with fabric samples. Your garment is back at your door in 7 to 10 days." photos={[PHOTO.fitting]} second={{ href: "/pricing/", label: "View Pricing" }} />
         <Crumbs trail={[["/how-it-works/", "How It Works"]]} />
         <section className="band band--ivory experience" id="steps" aria-labelledby="steps-h">
           <div className="wrap"><h2 id="steps-h">A Home Fitting in 4 Steps</h2><PinnedSteps steps={EXPERIENCE} /></div>
         </section>
+        <Points id="visit" title="What Happens at the First Visit" ground="white" items={[
+          { name: "Fabric", line: "You go through the sample books, or show the tailor your own cloth." },
+          { name: "Design", line: "Lapels, buttons, pockets, lining and fit are agreed one by one." },
+          { name: "Measurements", line: "The tailor measures you and notes how you like clothes to sit." },
+          { name: "Quotation", line: "Stitching, fabric and extras are added up before you confirm." },
+        ]} />
         <SplitSection id="charges" title="What to Expect" photo={PHOTO.measureCollar}>
           <Rows rows={[
             { name: "Where", value: "Home, hotel or office" },
             { name: "Home visit", line: "Adjusted against your final invoice", value: "₹700" },
             { name: "Standard orders", value: "7 to 10 days" },
-            { name: "Express", line: "Select garments, depending on fabric and design", value: "3 days" },
+            { name: "Trial", line: "The garment is fitted on you before it is finished", value: "At your door" },
+            { name: "Express", line: "Select garments. Adds 10% to the total bill", value: "3 days" },
             { name: "Alterations", line: "For 7 days after delivery", value: "Free" },
           ]} />
           <a className="more" href="/cancellation-refund-policy/">Cancelling or Moving a Visit</a>

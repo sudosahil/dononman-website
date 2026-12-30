@@ -17,7 +17,7 @@ export default function LocationsPage() {
     <>
       <Nav />
       <main id="top">
-        <PageHero title="Where Our Tailor Visits" line="Homes, hotels and offices in Mumbai, Navi Mumbai, Thane and Pune." photos={[PHOTO.fittingWide]} />
+        <PageHero title="Where Our Tailor Visits" line="Homes, hotels and offices in Mumbai, Navi Mumbai, Thane and Pune." photos={[PHOTO.clientShirt, PHOTO.clientBlueJacket]} />
         <Crumbs trail={[["/locations/", "Service Locations"]]} />
         <GarmentList title="Service Locations" id="cities" note="Not sure we reach you? Send your PIN code on WhatsApp and we will tell you." rows={PLACES.map((p) => ({ name: p.name, line: p.line, href: `/locations/${p.slug}/` }))} />
         <StepsBand />

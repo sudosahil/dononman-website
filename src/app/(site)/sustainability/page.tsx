@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Closing, Nav, PageHero, SplitSection } from "@/components/kit";
-import { Crumbs, Rows } from "@/components/Parts";
+import { Crumbs, Points, Rows } from "@/components/Parts";
 import { PHOTO } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -26,6 +26,12 @@ export default function SustainabilityPage() {
           ]} />
           <a className="more" href="https://alterdry.com">Visit Alterdry</a>
         </SplitSection>
+        <Points ground="white" id="longer" title="Make a Garment Last Longer" items={[
+          { name: "Rest it", line: "Give a jacket a day on a broad hanger between two wears." },
+          { name: "Brush it", line: "A soft brush takes off dust, and saves a trip to the dry cleaner." },
+          { name: "Ask for spare cloth", line: "Cloth left in the seams lets a garment be let out later." },
+          { name: "Order a second pair", line: "Trousers wear out first. Two pairs keep one jacket in use for longer." },
+        ]} />
         <Closing />
       </main>
     </>

@@ -1,7 +1,9 @@
 import { DemoFaqs, GarmentCard } from "./demo/DemoParts";
 import { cardOf } from "./demo/cards";
 import { JsonLd } from "./JsonLd";
-import { GOOGLE_REVIEWS, REVIEWS, SITE_URL, STEPS } from "@/lib/site";
+import { Pic } from "./Pic";
+import { GOOGLE_REVIEWS, REVIEWS, SITE_URL, STEPS, type Photo } from "@/lib/site";
+import type { Post } from "@/lib/journal";
 import type { Faq } from "@/lib/faqs";
 
 // Sections shared by the pages of the site.
@@ -66,6 +68,46 @@ export function RelatedGarments({ slugs, title = "Goes Well With" }: { slugs: st
       <div className="wrap">
         <div className="head"><h2 id="related-h">{title}</h2><a className="more" href="/tailoring/">View All Collections</a></div>
         <ul className="cards cards--three">{slugs.map((s) => <GarmentCard key={s} card={cardOf(s)} sizes="(max-width: 899px) 50vw, 33vw" />)}</ul>
+      </div>
+    </section>
+  );
+}
+
+// Short points side by side: options, reasons, stages of the work.
+export function Points({ id, title, items, more, ground = "ivory", children }: { id: string; title: string; items: readonly { name: string; line: string }[]; more?: [href: string, label: string]; ground?: "ivory" | "white"; children?: React.ReactNode }) {
+  return (
+    <section className={ground === "ivory" ? "band band--ivory band--slim" : "band band--slim"} id={id} aria-labelledby={`${id}-h`}>
+      <div className="wrap">
+        <div className="head"><h2 id={`${id}-h`}>{title}</h2>{more ? <a className="more" href={more[0]}>{more[1]}</a> : null}</div>
+        {children}
+        <ul className={items.length % 3 === 0 ? "points points--three" : "points"}>{items.map((o) => <li key={o.name}><h3>{o.name}</h3><p>{o.line}</p></li>)}</ul>
+      </div>
+    </section>
+  );
+}
+
+export function Gallery({ photos, title = "A Closer Look" }: { photos: Photo[]; title?: string }) {
+  return (
+    <section className="band band--slim" id="gallery" aria-labelledby="gallery-h">
+      <div className="wrap">
+        <div className="head"><h2 id="gallery-h">{title}</h2></div>
+        <ul className="shots">{photos.map((p) => <li key={p.src}><Pic photo={p} sizes={p.w > p.h ? "(max-width: 899px) 90vw, 60vw" : "(max-width: 899px) 50vw, 33vw"} /></li>)}</ul>
+      </div>
+    </section>
+  );
+}
+
+const LONG_LIST = 12;
+const PostLinks = ({ posts }: { posts: Post[] }) => <ul className="links links--posts">{posts.map((p) => <li key={p.slug}><a href={`/${p.slug}/`}><strong>{p.title}</strong><b>{p.minutes} min</b></a></li>)}</ul>;
+
+// A long list shows its first articles; the rest are in the page, folded.
+export function PostList({ posts, title, id }: { posts: Post[]; title: string; id: string }) {
+  return (
+    <section className="band band--slim posts" id={id} aria-labelledby={`${id}-h`}>
+      <div className="wrap">
+        <div className="head"><h2 id={`${id}-h`}>{title}</h2></div>
+        <PostLinks posts={posts.slice(0, LONG_LIST)} />
+        {posts.length > LONG_LIST ? <details><summary>Show {posts.length - LONG_LIST} More</summary><PostLinks posts={posts.slice(LONG_LIST)} /></details> : null}
       </div>
     </section>
   );

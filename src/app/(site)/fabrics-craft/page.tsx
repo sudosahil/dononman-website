@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Closing, Nav, PageHero, SplitSection } from "@/components/kit";
-import { Crumbs, Faqs, Rows } from "@/components/Parts";
-import { CONSTRUCTION, FABRIC_BRANDS, PHOTO } from "@/lib/site";
+import { FabricBrands } from "@/components/demo/DemoParts";
+import { Crumbs, Faqs, Points, Rows } from "@/components/Parts";
+import { CONSTRUCTION, PHOTO } from "@/lib/site";
 import { FAQ_FABRIC } from "@/lib/faqs";
 
 export const metadata: Metadata = {
@@ -16,7 +17,7 @@ export default function FabricsCraftPage() {
     <>
       <Nav current="/fabrics-craft/" />
       <main id="top">
-        <PageHero title="Fabrics and Craft" line="Choose how the jacket is built, then the cloth. Suiting from ₹1,200 a metre, or bring your own." photos={[PHOTO.samples]} second={{ href: "/pricing/", label: "View Pricing" }} />
+        <PageHero title="Fabrics and Craft" line="Choose how the jacket is built, then the cloth. Suiting from ₹1,200 a metre, or bring your own." photos={[PHOTO.liningLabel]} second={{ href: "/pricing/", label: "View Pricing" }} />
         <Crumbs trail={[["/fabrics-craft/", "Fabrics & Craft"]]} />
         <SplitSection id="construction" title="Four Ways a Jacket Is Built" photo={PHOTO.greenBlazer}>
           <p>Prices are blazer stitching charges, including GST.</p>
@@ -35,17 +36,21 @@ export default function FabricsCraftPage() {
           </ul>
           <a className="more" href="/pricing/">See the Full Rate Card</a>
         </SplitSection>
-        <SplitSection id="brands" title="Premium Fabric Brands We Use" photo={PHOTO.liningLabel}>
-          <Rows rows={FABRIC_BRANDS.map((b) => ({ name: b.name, value: b.est ? `Est. ${b.est}` : undefined }))} />
-        </SplitSection>
+        <section className="band band--slim" id="brands" aria-label="Premium fabric brands"><div className="wrap"><FabricBrands /></div></section>
+        <Points ground="white" id="choosing" title="How You Choose the Cloth" more={["/fabrics/", "See Our Fabrics"]} items={[
+          { name: "Say where you will wear it", line: "An office, a wedding hall and a flight ask for different cloth." },
+          { name: "Hold the samples", line: "The tailor brings sample books, so you feel the weight and see the colour in your own light." },
+          { name: "Agree the price per metre", line: "You know what the cloth costs before you confirm the order." },
+        ]} />
         <SplitSection id="canvas" title="Half Canvas or Full Canvas" photo={PHOTO.fitting} ground="surface">
           {/* TODO(client): production to confirm what each tier includes before launch (plan, section 10.3) */}
           <p>Canvas is the layer between the cloth and the lining. It lets the front of a jacket hold its shape and move with you.</p>
           <Rows rows={[{ name: "Half canvas", line: "Canvas through the chest and lapel. Used in Semi-bespoke." }, { name: "Full canvas", line: "Canvas down the whole front, worked by hand. Used in Full bespoke." }]} />
+        <a className="more" href="/bespoke-tailoring/">Read About Bespoke Tailoring</a>
         </SplitSection>
         <SplitSection id="details" title="Details You Choose" photo={PHOTO.stitching}>
           <Rows rows={[{ name: "Jackets", line: "Lapels, buttons, vents, pockets and lining" }, { name: "Shirts", line: "Collar, cuffs, placket and monogram" }, { name: "Trousers", line: "Pleats, waistband, pockets and bottom finish" }]} />
-          <a className="more" href="/tailoring/">See Our Collection</a>
+          <a className="more" href="/our-workshop/">See Our Workshop</a>
         </SplitSection>
         <Faqs items={FAQ_FABRIC} />
         <Closing />

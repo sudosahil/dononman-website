@@ -13,7 +13,7 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 // The page events of the plan (section 26.2), by address.
 const VIEWS: [RegExp, string][] = [
   [/^\/tailoring\/.+/, "view_product"], [/^\/(tailoring|occasions)\//, "view_collection"], [/^\/pricing\//, "view_pricing"],
-  [/^\/fabrics-craft\//, "view_fabrics"], [/^\/locations\//, "view_location"],
+  [/^\/fabrics(-craft)?\//, "view_fabrics"], [/^\/locations\//, "view_location"],
 ];
 
 export function sendEvent(name: string, params: Record<string, string> = {}) {

@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import { GarmentList } from "@/components/Catalogue";
 import { Closing, Nav, PageHero, SplitSection } from "@/components/kit";
 import { JsonLd } from "@/components/JsonLd";
-import { Crumbs, Faqs, Rows, StepsBand } from "@/components/Parts";
+import { Crumbs, Faqs, Points, Reviews, Rows, StepsBand } from "@/components/Parts";
 import { FABRIC_NOTE, PHOTO, SITE_URL } from "@/lib/site";
 import { PLACES } from "@/lib/locations";
-import { GARMENTS } from "@/lib/garments";
+import { garment } from "@/lib/garments";
 import { FAQ_VISIT } from "@/lib/faqs";
 
 export const dynamicParams = false;
@@ -16,7 +16,7 @@ const find = async (params: Props["params"]) => { const { city } = await params;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await find(params);
-  return { title: p.seoTitle, description: p.description, alternates: { canonical: `/locations/${p.slug}/` }, openGraph: { title: `${p.seoTitle} | Dononman`, description: p.description } };
+  return { title: p.seoTitle, description: p.description, alternates: { canonical: `/locations/${p.slug}/` }, openGraph: { title: `${p.seoTitle} | Dononman`, description: p.description, images: [p.hero[0].src] } };
 }
 
 export default async function CityPage({ params }: Props) {
@@ -34,9 +34,12 @@ export default async function CityPage({ params }: Props) {
           <Rows rows={[{ name: "Where", value: "Home, hotel or office" }, { name: "Visit hours", value: "10 AM to 9 PM, 7 days" }, { name: "Home visit", line: "Adjusted against your final invoice", value: "₹700" }, { name: "Standard orders", value: "7 to 10 days" }]} />
           <a className="more" href="/how-it-works/">See How It Works</a>
         </SplitSection>
-        <GarmentList title={`Made to Measure in ${p.name}`} note={`Prices are stitching charges with GST. ${FABRIC_NOTE}`} rows={GARMENTS.map((g) => ({ name: g.name, line: g.line, price: `from ${g.from}`, href: `/tailoring/${g.slug}/` }))} />
+        <Points id="where" title={`Where We Measure You in ${p.name}`} items={p.for} more={["/book/", "Request a Home Fitting"]} />
+        <GarmentList title={`Made to Measure in ${p.name}`} note={`Prices are stitching charges with GST. ${FABRIC_NOTE}`} rows={p.garments.map((x) => { const g = garment(x); return { name: g.name, line: g.line, price: `from ${g.from}`, href: `/tailoring/${g.slug}/` }; })} />
         <StepsBand />
-        <Faqs items={[{ q: `How do I book a visit in ${p.name}?`, a: `Send your name, area and what you need by form, call or WhatsApp. We confirm a day and a time for the visit in ${p.name}.` }, ...FAQ_VISIT.slice(0, 4)]} />
+        <Reviews />
+        <Faqs items={[{ q: `How do I book a visit in ${p.name}?`, a: `Send your name, area and what you need by form, call or WhatsApp. We confirm a day and a time for the visit in ${p.name}.` }, ...p.faqs, ...FAQ_VISIT.slice(2, 4)]} />
+        <GarmentList title="Other Cities We Visit" id="others" rows={PLACES.filter((x) => x.slug !== p.slug).map((x) => ({ name: x.name, line: x.line, href: `/locations/${x.slug}/` }))} />
         <Closing />
       </main>
     </>

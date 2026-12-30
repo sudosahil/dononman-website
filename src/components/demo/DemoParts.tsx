@@ -1,6 +1,6 @@
 import { Pic } from "@/components/Pic";
 import type { Faq } from "@/lib/faqs";
-import type { Photo } from "@/lib/site";
+import { FABRIC_BRANDS, type Photo } from "@/lib/site";
 
 export type CardData = { id?: string; name: string; line?: string; from: string; href: string; photo: Photo; options?: string };
 
@@ -30,5 +30,19 @@ export function DemoFaqs({ items, slim = false, title = "Common Questions" }: { 
         <div className="qa">{slim ? <><div>{list.slice(0, half)}</div><div>{list.slice(half)}</div></> : list}</div>
       </div>
     </section>
+  );
+}
+
+// Each brand's name in its own lettering; a brand without a logo yet is set in the site's type.
+export function FabricBrands({ title = "Premium Fabric Brands We Use" }: { title?: string | null }) {
+  return (
+    <div className="brands">
+      {title ? <h3>{title}</h3> : null}
+      <ul>
+        {FABRIC_BRANDS.map(({ name, logo }) => (
+          <li key={name}>{logo ? <img src={logo.src} alt={name} width={Math.round((logo.w / logo.h) * logo.show)} height={logo.show} loading="lazy" decoding="async" /> : <strong>{name}</strong>}</li>
+        ))}
+      </ul>
+    </div>
   );
 }

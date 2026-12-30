@@ -1,16 +1,23 @@
 import { BookingForm } from "@/components/BookingForm";
 import { Pic } from "@/components/Pic";
-import { DemoFaqs } from "@/components/demo/DemoParts";
+import { DemoFaqs, FabricBrands } from "@/components/demo/DemoParts";
 import { OccasionFade } from "@/components/demo/OccasionFade";
 import { EXPERIENCE, panels } from "@/components/demo/items";
 import type { DemoBase } from "@/components/demo/menu";
 import { Panels } from "@/components/demo2/Pickers";
 import { PinnedSteps } from "@/components/demo2/PinnedSteps";
 import { FAQ_HOME } from "@/lib/faqs";
-import { FABRIC_BRANDS, GOOGLE_REVIEWS, PHONE_DISPLAY, PHONE_TEL, PHOTO, RATES, REVIEWS, WHATSAPP } from "@/lib/site";
+import { PLACES } from "@/lib/locations";
+import { CLIENT_PHOTOS, GOOGLE_REVIEWS, PHONE_DISPLAY, PHONE_TEL, PHOTO, RATES, REVIEWS, WHATSAPP } from "@/lib/site";
 
 const TRUST = ["Personal doorstep consultation", "Premium fabric selection", "Made to your measurements", "In-house tailoring workshop", "Trial and fitting assistance", "Doorstep delivery"];
 const DETAILS = ["Lapel styles", "Button options", "Pocket styles", "Inner lining", "Personal initials", "Collar styles", "Sleeve finishing", "Trouser details"];
+const WHY = [
+  ["No store visits", "The consultation, the trial and the delivery all happen at your address."],
+  ["Help with style", "The tailor advises on cloth, colour and cut for where you will wear it."],
+  ["Cut for one person", "Each garment starts from your measurements, never from a stock size."],
+  ["Our own workshop", "Your garment is cut and stitched by our tailors in Sewri."],
+] as const;
 const PRICED = ["Shirt", "Blazer", "Two-piece suit", "Three-piece suit", "Jodhpuri or Prince suit"];
 
 // The home page, on the site itself (base "") and on the client's demo it was approved on.
@@ -38,11 +45,20 @@ export function HomeView({ base }: { base: DemoBase }) {
         <Panels items={panels(base)} />
       </section>
 
-      <OccasionFade base={base} />
+      <OccasionFade />
 
       <section className="band band--ivory experience" aria-labelledby="steps-h">
         <div className="wrap"><h2 id="steps-h">The Dononman Experience</h2><PinnedSteps steps={EXPERIENCE} /></div>
       </section>
+
+      {base ? null : (
+        <section className="band band--slim" aria-labelledby="why-h">
+          <div className="wrap">
+            <div className="head"><h2 id="why-h">Why Choose Dononman</h2><a className="more" href="/about-dononman/">About Dononman</a></div>
+            <ul className="why">{WHY.map(([name, line]) => <li key={name}><h3>{name}</h3><p>{line}</p></li>)}</ul>
+          </div>
+        </section>
+      )}
 
       <section className="detail" aria-labelledby="detail-h">
         <Pic className="detail__photo" photo={PHOTO.liningLabel} sizes="(max-width: 899px) 100vw, 50vw" />
@@ -70,14 +86,21 @@ export function HomeView({ base }: { base: DemoBase }) {
             <figure><Pic photo={PHOTO.samples} sizes="(max-width: 899px) 100vw, 60vw" /><figcaption>Samples at your door</figcaption></figure>
             <figure><Pic photo={PHOTO.stitching} sizes="(max-width: 899px) 50vw, 40vw" /><figcaption>Stitched in our workshop</figcaption></figure>
           </div>
-          <div className="brands">
-            <h3>Premium Fabric Brands We Use</h3>
-            <ul>{FABRIC_BRANDS.map((b) => <li key={b.name}><strong>{b.name}</strong>{b.est ? <span>Est. {b.est}</span> : null}</li>)}</ul>
-          </div>
+          <FabricBrands />
         </div>
       </section>
 
-      {/* TODO(client): photographs of finished garments on clients, with permission, garment and occasion (plan, 6.9) */}
+      {base ? null : (
+        <section className="band band--slim" aria-labelledby="clients-h">
+          <div className="wrap">
+            <div className="head"><h2 id="clients-h">Client Transformations</h2><a className="more" href="/client-transformations/">See All Client Stories</a></div>
+            <ul className="cards cards--four worn">
+              {CLIENT_PHOTOS.slice(0, 4).map((c) => <li className="card" key={c.garment}><a href={c.href}><span className="card__photo"><Pic photo={c.photo} sizes="(max-width: 899px) 50vw, 25vw" /></span><h3>{c.garment}</h3><p>{c.line}</p></a></li>)}
+            </ul>
+          </div>
+        </section>
+      )}
+
       <section className="band band--ivory band--slim" aria-labelledby="stories-h">
         <div className="wrap">
           <div className="head"><h2 id="stories-h">What Our Clients Say</h2><a className="more" href={GOOGLE_REVIEWS}>Read Google Reviews</a></div>
@@ -101,6 +124,15 @@ export function HomeView({ base }: { base: DemoBase }) {
           <a className="button button--gold" href="/international-clients/">For International Clients</a>
         </div>
       </section>
+
+      {base ? null : (
+        <section className="band band--slim" aria-labelledby="places-h">
+          <div className="wrap">
+            <div className="head"><h2 id="places-h">Where Our Tailor Visits</h2><a className="more" href="/locations/">All Service Locations</a></div>
+            <ul className="places">{PLACES.map((p) => <li key={p.slug}><a href={`/locations/${p.slug}/`}><strong>{p.name}</strong><span>Homes, hotels and offices</span></a></li>)}</ul>
+          </div>
+        </section>
+      )}
 
       <DemoFaqs items={FAQ_HOME} slim />
 

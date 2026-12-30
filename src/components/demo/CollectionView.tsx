@@ -7,18 +7,18 @@ import { PHOTO } from "@/lib/site";
 
 const card = (id: string, name: string, slug: string, over: Partial<CardData> = {}): CardData => {
   const g = garment(slug);
-  return { id, name, line: g.line, from: g.from, href: `/tailoring/${slug}/`, photo: g.photo, options: g.options.join(", ").toLowerCase(), ...over };
+  return { id, name, line: g.line, from: g.from, href: `/tailoring/${slug}/`, photo: g.photo, options: g.options.map((o) => o.name).join(", ").toLowerCase(), ...over };
 };
 
 const GROUPS: { id: string; name: string; line: string; cards: CardData[]; kind: "two" | "three" }[] = [
   { id: "suits", name: "Suits", line: "For work, weddings and travel.", kind: "two", cards: [
-    card("two-piece-suits", "Two-Piece Suits", "suits", { line: "Jacket and trousers, cut from one cloth.", photo: PHOTO.collSuit }),
-    card("three-piece-suits", "Three-Piece Suits", "suits", { line: "With a matching waistcoat, for formal days.", from: "₹9,999", photo: PHOTO.collThreePiece }),
+    card("two-piece-suits", "Two-Piece Suits", "two-piece-suits", { line: "Jacket and trousers, cut from one cloth.", photo: PHOTO.collSuit }),
+    card("three-piece-suits", "Three-Piece Suits", "three-piece-suits", { line: "With a matching waistcoat, for formal days.", from: "₹9,999", photo: PHOTO.collThreePiece }),
   ] },
   { id: "western-wear", name: "Western Wear", line: "Jackets, shirts and trousers that work together.", kind: "three", cards: [
     card("tuxedos", "Tuxedos", "tuxedos", { line: "Two-piece and three-piece, for evenings.", photo: PHOTO.collTuxedo }),
     card("blazers", "Blazers", "blazers", { line: "To wear with trousers or denim.", photo: PHOTO.collBlazer }),
-    card("sport-jackets", "Sport Jackets", "blazers", { line: "Tweed, wool and colour.", photo: PHOTO.collSportJacket }),
+    card("sport-jackets", "Sport Jackets", "sport-jackets", { line: "Tweed, wool and colour.", photo: PHOTO.collSportJacket }),
     card("shirts", "Formal Shirts", "shirts", { photo: PHOTO.collShirt }), card("trousers", "Trousers", "trousers", { photo: PHOTO.collTrousers }), card("waistcoats", "Waistcoats", "waistcoats", { photo: PHOTO.collWaistcoat }),
   ] },
   { id: "indian-occasionwear", name: "Indian Occasionwear", line: "Closed collars for weddings and ceremonies.", kind: "two", cards: [

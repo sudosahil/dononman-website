@@ -2,13 +2,12 @@
 
 import { useEffect, useRef, useState } from "react";
 import { PHOTO, vars, type Photo } from "@/lib/site";
-import { placeOf, type DemoBase } from "./menu";
 
-const OCCASIONS: { name: string; line: string; cta: string; href?: string; garment?: string; photo: Photo }[] = [
+const OCCASIONS: { name: string; line: string; cta: string; href: string; photo: Photo }[] = [
   { name: "Business & Corporate", line: "Business suits, formal shirts and trousers", cta: "Explore Business Suits", href: "/occasions/business-suits/", photo: PHOTO.occasionBusiness },
   { name: "Weddings", line: "Tuxedos, three-piece suits and Jodhpuri suits", cta: "Explore Wedding Suits", href: "/occasions/wedding-suits/", photo: PHOTO.occasionWeddings },
-  { name: "Evening & Black Tie", line: "Tuxedos and dinner jackets", cta: "Explore Tuxedos", garment: "tuxedos", photo: PHOTO.occasionEvening },
-  { name: "Smart Casual", line: "Blazers, sport jackets and trousers", cta: "Explore Blazers", garment: "blazers", photo: PHOTO.occasionCasual },
+  { name: "Evening & Black Tie", line: "Tuxedos and dinner jackets", cta: "Explore Evening Wear", href: "/occasions/evening-wear/", photo: PHOTO.occasionEvening },
+  { name: "Smart Casual", line: "Blazers, sport jackets and trousers", cta: "Explore Smart Casual", href: "/occasions/smart-casual/", photo: PHOTO.occasionCasual },
 ];
 const LAST = OCCASIONS.length - 1;
 const STAY = 1300; // ms each photograph stays at least, however fast the page is scrolled
@@ -16,7 +15,7 @@ const STAY = 1300; // ms each photograph stays at least, however fast the page i
 // One screen that stays in place while the page scrolls: each photograph fades away to show the next one behind it.
 // Every occasion has the same stretch of scroll. Scrolling only decides which one is due; the photographs then follow one
 // at a time, each staying a while, so a quick flick does not skip any and the fade never rests on two faces at once.
-export function OccasionFade({ base = "/demo" }: { base?: DemoBase }) {
+export function OccasionFade() {
   const wrap = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(0);
@@ -86,7 +85,7 @@ export function OccasionFade({ base = "/demo" }: { base?: DemoBase }) {
           <ul className="fade__texts">
             {OCCASIONS.map((o, i) => (
               <li key={o.name} className={i === on ? "is-on" : undefined}>
-                <h3>{o.name}</h3><p>{o.line}</p><a className="more" href={o.href ?? placeOf(base, o.garment ?? "")}>{o.cta}</a>
+                <h3>{o.name}</h3><p>{o.line}</p><a className="more" href={o.href}>{o.cta}</a>
               </li>
             ))}
           </ul>

@@ -6,7 +6,7 @@ import { fittingOf, placeOf, type DemoBase, type DemoLink } from "./menu";
 const columns = (base: DemoBase): { title: string; links: DemoLink[] }[] => [
   { title: "Our Collection", links: [[placeOf(base, "suits"), "Suits"], [placeOf(base, "tuxedos"), "Tuxedos"], [placeOf(base, "blazers"), "Blazers"], [placeOf(base, "shirts"), "Shirts"], [placeOf(base, "trousers"), "Trousers"], [placeOf(base, "waistcoats"), "Waistcoats"], [placeOf(base, "indian-occasionwear"), "Indian Occasionwear"]] },
   { title: "Experience", links: [["/how-it-works/", "How It Works"], ["/fabrics-craft/", "Fabrics & Craft"], ["/international-clients/", "International Clients"], ["/locations/", "Service Locations"], [fittingOf(base), "Home Fitting"]] },
-  { title: "Company", links: [["/about-dononman/", "About Us"], ["/about-dononman/#workshop", "Our Workshop"], ["/client-transformations/", "Client Stories"], ["/sustainability/", "Sustainability"]] },
+  { title: "Company", links: [["/about-dononman/", "About Us"], ["/our-workshop/", "Our Workshop"], ["/client-transformations/", "Client Stories"], ["/sustainability/", "Sustainability"], ["/blog/", "Journal"]] },
   { title: "Support", links: [["/get-in-touch/", "Contact Us"], ["/faqs/", "FAQs"], ["/pricing/", "Pricing"], ["/privacy-return-policy/", "Privacy Policy"], ["/terms-and-conditions/", "Terms & Conditions"], ["/cancellation-refund-policy/", "Cancellation Policy"], ["/sitemap/", "Sitemap"]] },
 ];
 

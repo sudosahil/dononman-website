@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ABOUT, collection, fittingOf, homeOf, occasions, placeOf, type DemoBase, type DemoLink } from "./menu";
+import { ABOUT, OCCASION_MENU as OCCASIONS, collection, fittingOf, homeOf, placeOf, type DemoBase, type DemoLink } from "./menu";
 
 const Links = ({ links }: { links: readonly DemoLink[] }) => <ul>{links.map(([href, label]) => <li key={label}><a href={href}>{label}</a></li>)}</ul>;
 
 // Sticky header. Panels open on hover or on a press of their button; Escape, a link or a press outside closes them.
 export function DemoHeader({ base = "/demo", logo = "/logo/dononman-wordmark.png", tools, current }: { base?: DemoBase; logo?: string; current?: string; tools?: React.ReactNode }) {
   const COLLECTION = collection(base);
-  const OCCASIONS = occasions(base);
   const here = (href: string) => (current === href ? "page" as const : undefined);
   // the client's demo shows every photograph once, so its menu has one of its own
   const feature = base !== "/demo2"

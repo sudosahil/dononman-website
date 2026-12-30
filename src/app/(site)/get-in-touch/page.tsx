@@ -15,7 +15,7 @@ export default function ContactPage() {
     <>
       <Nav />
       <main id="top">
-        <PageHero title="Contact Us" line={`Call or write, ${HOURS}.`} photos={[PHOTO.stitching, PHOTO.craft]} cta={{ href: WHATSAPP, label: "Message on WhatsApp" }} second={{ href: PHONE_TEL, label: PHONE_DISPLAY }} />
+        <PageHero title="Contact Us" line={`Call or write, ${HOURS}.`} photos={[PHOTO.craft]} cta={{ href: WHATSAPP, label: "Message on WhatsApp" }} second={{ href: PHONE_TEL, label: PHONE_DISPLAY }} />
         <Crumbs trail={[["/get-in-touch/", "Contact Us"]]} />
         <section className="band" id="enquiry" aria-labelledby="enquiry-h">
           <div className="wrap split split--text">

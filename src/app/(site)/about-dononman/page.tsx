@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Closing, Nav, PageHero, SplitSection } from "@/components/kit";
-import { Crumbs, Rows } from "@/components/Parts";
+import { Crumbs, Points, Reviews, Rows } from "@/components/Parts";
 import { PENDING, PHOTO } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -33,12 +33,18 @@ export default function AboutPage() {
           ) : null}
           <a className="more" href="/how-it-works/">See How a Home Fitting Works</a>
         </SplitSection>
-        <SplitSection id="workshop" title="Our Workshop in Sewri" photo={PHOTO.stitching} ground="surface">
-          {/* TODO(client): workshop photographs, a video and the team, for the page of its own in phase 2 */}
+        <Points id="values" title="How We Work" items={[
+          { name: "We come to you", line: "The consultation, the trial and the delivery happen at your address." },
+          { name: "One person, one garment", line: "Nothing is cut before you have been measured." },
+          { name: "Prices in the open", line: "The rate card is on this website, with GST." },
+          { name: "We put it right", line: "Alterations are free for 7 days after delivery." },
+        ]} />
+        <SplitSection id="workshop" title="Our Workshop in Sewri" photo={PHOTO.stitching}>
           <p>Every order is cut and stitched here by our own tailors.</p>
           <Rows rows={[{ name: "Cut", line: "From the measurements taken at your door" }, { name: "Stitched", line: "By our own tailors" }, { name: "Tried on", line: "At your door, before the garment is finished" }]} />
-          <a className="more" href="/sustainability/">How We Try to Waste Less</a>
+          <a className="more" href="/our-workshop/">See Our Workshop</a>
         </SplitSection>
+        <Reviews />
         <SplitSection id="international" title="Dononman International" photo={PHOTO.samples}>
           <p>Our group also runs Dononman International, Uniform Weavers and Alterdry, which alters clothes.</p>
           <a className="more" href="https://dononmaninternational.com">Visit Dononman International</a>

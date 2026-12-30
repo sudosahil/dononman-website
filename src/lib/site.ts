@@ -104,6 +104,18 @@ export const PHOTO = {
   delivered: { src: "/photos/delivery-suit.webp", alt: "A client buttons the cuff of his finished grey-green suit at home", w: 1000, h: 1080, pos: "50% 10%" },
   liningLabel: { src: "/photos/lining-label.webp", alt: "Inside a tan Dononman jacket: a cream and gold paisley lining, hand-finished edge stitching and the Dononman label", w: 1770, h: 1858, pos: "50% 45%" },
   canvasChest: { src: "/photos/canvas-chest.webp", alt: "A dinner jacket in the making on a dress form, its canvas and hand stitching still open to view", w: 1600, h: 1632, pos: "50% 30%" },
+  // Real photographs of clients in their own garments at a hotel or office fitting (WhatsApp album, 9 Dec 2026), only cropped.
+  // Sahil confirmed on 25 Dec 2026 that the clients shown agree to be on the website.
+  clientBlueSuit: { src: "/photos/client-blue-suit.webp", alt: "A Dononman client in his royal blue two-piece suit and yellow tie in a hotel room", w: 768, h: 1024, pos: "50% 30%" },
+  clientBlueJacket: { src: "/photos/client-blue-jacket.webp", alt: "A Dononman client in his blue textured jacket over dark trousers in a hotel room", w: 744, h: 992, pos: "50% 30%" },
+  clientTweed: { src: "/photos/client-tweed-jacket.webp", alt: "A Dononman client in his charcoal jacket with a red pocket square", w: 744, h: 992, pos: "50% 30%" },
+  clientShirt: { src: "/photos/client-white-shirt.webp", alt: "A Dononman client in his white formal shirt and navy trousers at the office", w: 840, h: 1120, pos: "50% 30%" },
+  clientRedJacket: { src: "/photos/client-red-jacket.webp", alt: "A Dononman client in his rust-red jacket and dark trousers in a hotel room", w: 864, h: 1152, pos: "50% 30%" },
+  hotelFitting: { src: "/photos/hotel-fitting.webp", alt: "Dononman's tailor marks the front of a dark jacket on a client in a hotel room", w: 899, h: 1599, pos: "50% 30%" },
+  measureSleeve: { src: "/photos/measuring-sleeve.webp", alt: "Dononman's tailor measures a client's waist and sleeve in the client's living room", w: 1600, h: 1201, pos: "50% 30%" },
+  measureChest: { src: "/photos/measuring-chest.webp", alt: "Dononman's tailor takes a client's chest measurement at home", w: 1600, h: 1201, pos: "50% 30%" },
+  swatchBook: { src: "/photos/swatch-book.webp", alt: "Hands turn the pages of fabric sample books on a client's table", w: 2400, h: 1350, pos: "60% 50%" },
+  cutPieces: { src: "/photos/cut-pieces.webp", alt: "Navy jacket pieces cut and marked with white thread on the workshop table", w: 2400, h: 3200, pos: "50% 50%" },
   craft: { src: "/photos/craft-lining.webp", alt: "A navy tweed jacket laid open on a cutting table to show its lining and the Dononman label, beside shears, chalk and a tape measure", w: 2400, h: 1350, pos: "60% 50%", restyled: true },
 } satisfies Record<string, Photo>;
 
@@ -122,16 +134,20 @@ export const CONSTRUCTION = [
   { name: "Full bespoke", line: "Handmade with a full canvas. The highest tier we make.", price: "₹35,000" },
 ] as const;
 
-// The premium fabric brands Dononman uses, in the client's own list and order (27 Dec 2026). Names only: their logos need permission.
-// TODO(client): founding years for Scabal and Roberto Nesta, which came without one.
-export const FABRIC_BRANDS: ReadonlyArray<{ name: string; est?: number }> = [
-  { name: "Vitale Barberis Canonico", est: 1663 },
-  { name: "Reda", est: 1865 },
-  { name: "Dormeuil", est: 1842 },
-  { name: "Drago", est: 1973 },
-  { name: "Loro Piana", est: 1924 },
-  { name: "Holland & Sherry", est: 1836 },
-  { name: "Scabal" },
+// The premium fabric brands Dononman uses, in the client's own list and order (27 Dec 2026). The client asked on 30 Dec
+// for no founding dates and for each name in its own lettering, so these are the brands' own wordmarks in one navy, with
+// "1663", "Est. 1836" and Reda's crown (it has 1865 engraved in it) left out. `h` is the drawn height in px, set by eye so
+// the eight look the same size. TODO(client): the logo of Roberto Nesta (none found online; its name is set in our own
+// type until then), and each brand's or its supplier's consent to show its logo.
+export type FabricBrand = { name: string; logo?: { src: string; w: number; h: number; show: number } };
+export const FABRIC_BRANDS: readonly FabricBrand[] = [
+  { name: "Vitale Barberis Canonico", logo: { src: "/logo/fabrics/vitale-barberis-canonico.webp", w: 1391, h: 420, show: 74 } },
+  { name: "Reda", logo: { src: "/logo/fabrics/reda.svg", w: 371, h: 100, show: 32 } },
+  { name: "Dormeuil", logo: { src: "/logo/fabrics/dormeuil.webp", w: 906, h: 120, show: 20 } },
+  { name: "Drago", logo: { src: "/logo/fabrics/drago.webp", w: 688, h: 120, show: 26 } },
+  { name: "Loro Piana", logo: { src: "/logo/fabrics/loro-piana.svg", w: 410, h: 100, show: 38 } },
+  { name: "Holland & Sherry", logo: { src: "/logo/fabrics/holland-sherry.svg", w: 1740, h: 100, show: 12 } },
+  { name: "Scabal", logo: { src: "/logo/fabrics/scabal.svg", w: 744, h: 100, show: 19 } },
   { name: "Roberto Nesta" },
 ];
 
@@ -154,14 +170,28 @@ export const REVIEWS = [
   { quote: "Trials were arranged on time and the final delivery was exactly as promised.", name: "Akshay Ranalkar" },
 ] as const;
 
-export const NAV = [
-  { href: "/tailoring/", label: "Our collection" },
-  { href: "/occasions/business-suits/", label: "Occasions" },
-  { href: "/how-it-works/", label: "How it works" },
-  { href: "/fabrics-craft/", label: "Fabrics & craft" },
-  { href: "/pricing/", label: "Pricing" },
-  { href: "/about-dononman/", label: "About us" },
+// Longer reviews from the same Google profile, as dononman.com shows them (read 30 Dec 2026), for the Client Stories page.
+// Words are the clients' own, cut short; the garment and the occasion are what each review itself says.
+export const STORIES = [
+  { quote: "The fit is immaculate, tailored close to the body without feeling tight.", name: "Dhanish Mehta", garment: "Black tuxedo suit", occasion: "Long events" },
+  { quote: "Took proper measurements at our office itself.", name: "Akshay Ranalkar", garment: "Suit and shirts", occasion: "Measured at the office" },
+  { quote: "The fit felt perfect and very comfortable.", name: "Aarav Mehta", garment: "Suit with white piping", occasion: "A special occasion" },
+  { quote: "Really loved the fitting. Would definitely go for more in the future.", name: "Sreekanth Agneeaswaran", garment: "Three shirts", occasion: "Own fabric" },
+  { quote: "My bespoke suit in Mumbai fits perfectly.", name: "Yogi Anil Bijalwan", garment: "Bespoke suit", occasion: "Mumbai" },
+  { quote: "The experts came home for measurements and did all the trials at home too.", name: "Rithin Rathnakar", garment: "Suit", occasion: "Measured and tried on at home" },
 ] as const;
+
+export const CLIENT_PHOTOS: { photo: Photo; garment: string; line: string; href: string }[] = [
+  { photo: PHOTO.clientBlueSuit, garment: "Royal Blue Suit", line: "Two-piece", href: "/tailoring/two-piece-suits/" },
+  { photo: PHOTO.clientTweed, garment: "Charcoal Jacket", line: "With a red pocket square", href: "/tailoring/sport-jackets/" },
+  { photo: PHOTO.clientBlueJacket, garment: "Blue Textured Jacket", line: "Worn with dark trousers", href: "/tailoring/blazers/" },
+  { photo: PHOTO.clientShirt, garment: "White Formal Shirt", line: "Worn with navy trousers", href: "/tailoring/shirts/" },
+  { photo: PHOTO.clientRedJacket, garment: "Rust-Red Jacket", line: "Worn with dark trousers", href: "/tailoring/sport-jackets/" },
+  { photo: PHOTO.hotelFitting, garment: "Dark Jacket, at the Trial", line: "Marked by our tailor in a hotel room", href: "/tailoring/sport-jackets/" },
+];
+
+// From the terms and the express page of dononman.com (read 30 Dec 2026). TODO(client): confirm that both still apply.
+export const EXPRESS = "Express adds 10% to the total bill. There is no express charge on orders above ₹30,000.";
 
 // Facts still to come from Dononman (report, open questions). Each is used only when it is filled in;
 // until then the site shows nothing in its place, never a guess.

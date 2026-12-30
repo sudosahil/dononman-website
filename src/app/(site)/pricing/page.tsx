@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Closing, Nav, PageHero, SplitSection } from "@/components/kit";
-import { Crumbs, Faqs, Rows } from "@/components/Parts";
+import { Crumbs, Faqs, Points, Rows } from "@/components/Parts";
 import { FAQ_PRICES } from "@/lib/faqs";
-import { CONSTRUCTION, PHOTO, RATES, VISIT_CHARGE } from "@/lib/site";
+import { CONSTRUCTION, EXPRESS, PHOTO, RATES, VISIT_CHARGE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Custom suit stitching charges and fabric prices",
@@ -18,6 +18,12 @@ export default function PricingPage() {
       <main id="top">
         <PageHero title="Custom Suit Tailoring Prices" line="Shirts from ₹1,250, suits from ₹8,000, prices with GST. The home visit costs ₹700, adjusted against your invoice." photos={[PHOTO.samples]} second={{ href: "#rates", label: "See the Rate Card" }} />
         <Crumbs trail={[["/pricing/", "Pricing"]]} />
+        <Points id="quotation" title="What Your Quotation Includes" ground="white" items={[
+          { name: "Stitching charge", line: "From the rate card, with GST. It covers the making of the garment." },
+          { name: "Fabric", line: "Priced by the metre. Nothing to add if you bring your own." },
+          { name: "Extras", line: "Only what you ask for, priced before you confirm the order." },
+          { name: "After delivery", line: "Alterations are free for 7 days." },
+        ]} />
         <SplitSection id="tiers" title="Prices by Construction Tier" photo={PHOTO.craft}>
           <p>Classic and High-end are the two tiers in the rate card below. The two top tiers are for blazers.</p>
           <Rows rows={[
@@ -25,6 +31,7 @@ export default function PricingPage() {
             { name: "High-end", line: "The higher tier for blazers, suits and tuxedos", value: "Rate card" },
             ...CONSTRUCTION.slice(2).map((t) => ({ name: t.name, line: t.line, value: t.price })),
           ]} />
+          <a className="more" href="/made-to-measure-tailoring/">Compare Made-to-Measure</a>
         </SplitSection>
         <section className="band band--navy" id="rates" aria-labelledby="rates-h">
           <div className="wrap split split--text">
@@ -54,11 +61,12 @@ export default function PricingPage() {
             { name: "Suiting fabric", value: "₹1,200 to ₹13,000 a metre" },
             { name: "Payment", line: "Premium fabrics and bulk orders may need a partial advance", value: "Cash, UPI, transfer" },
           ]} />
-          <p>{VISIT_CHARGE}</p>
-          <a className="more" href="/fabrics-craft/">Explore Fabrics</a>
+          <p>{VISIT_CHARGE} If you do not order, there is no invoice to adjust it against.</p>
+          <p>{EXPRESS}</p>
+          <a className="more" href="/fabrics/">Explore Fabrics</a>
         </SplitSection>
         <Faqs items={FAQ_PRICES} title="Questions About Prices" />
-        <Closing />
+        <Closing title="Request a Quotation at Home" />
       </main>
     </>
   );
