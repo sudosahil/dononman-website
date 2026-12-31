@@ -1,15 +1,11 @@
 "use client";
 
 import { useEffect } from "react";
-import Script from "next/script";
+import { GA_ID, GTM_ID, META_PIXEL_ID } from "@/lib/site";
 import { visit } from "@/lib/visit";
 
-type Gtag = (command: "event", name: string, params: Record<string, string>) => void;
-
-// GA4 is loaded only when NEXT_PUBLIC_GA_ID is set. TODO(client): the GA4 measurement ID.
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-// Google Tag Manager carries Meta Pixel, Google Ads and Clarity when the team sets them up. TODO(client): the GTM ID.
-const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
+type Queue = { (...args: unknown[]): void; queue: unknown[][]; loaded: boolean; version: string; callMethod?: (...args: unknown[]) => void };
+type Tracked = { dataLayer?: unknown[]; gtag?: (...args: unknown[]) => void; fbq?: Queue; _fbq?: Queue };
 
 // The page events of the plan (section 26.2), by address.
 const VIEWS: [RegExp, string][] = [
@@ -17,17 +13,51 @@ const VIEWS: [RegExp, string][] = [
   [/^\/fabrics(-craft)?\//, "view_fabrics"], [/^\/locations\//, "view_location"],
 ];
 
-// Names and pages only: never a detail that a visitor typed. With both IDs set, GTM must not carry the same GA4 property,
-// or each event counts twice.
+// Only the real site counts visits. On staging and on a developer's machine nothing is loaded, so tests never reach the
+// client's reports; opening a page there with ?tracking=on switches it on for that tab, to check it with Tag Assistant.
+function isCounted(): boolean {
+  if (/^(www\.)?dononman\.com$/.test(location.hostname)) return true;
+  try {
+    if (new URLSearchParams(location.search).get("tracking") === "on") sessionStorage.setItem("dn-tracking", "on");
+    return sessionStorage.getItem("dn-tracking") === "on";
+  } catch {
+    return false;
+  }
+}
+
+const addScript = (src: string) => { const s = document.createElement("script"); s.async = true; s.src = src; document.head.appendChild(s); };
+
+// Tag Manager brings GA4 with it, which counts page views, scrolls, outbound clicks and form_start by itself. The Pixel counts only what is named here:
+// autoConfig is off, so it does not also report button clicks and form fields.
+function load() {
+  const w = window as unknown as Tracked;
+  if (w.gtag) return;
+  const layer = (w.dataLayer ??= []);
+  w.gtag = function gtag() { layer.push(arguments); }; // eslint-disable-line prefer-rest-params -- Google reads only an arguments object
+  layer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+  addScript(`https://www.googletagmanager.com/gtm.js?id=${GTM_ID}`);
+
+  const fbq = ((...args: unknown[]) => { if (fbq.callMethod) fbq.callMethod(...args); else fbq.queue.push(args); }) as Queue;
+  Object.assign(fbq, { queue: [], loaded: true, version: "2.0", push: fbq });
+  w.fbq = w._fbq = fbq;
+  addScript("https://connect.facebook.net/en_US/fbevents.js");
+  fbq("set", "autoConfig", false, META_PIXEL_ID);
+  fbq("init", META_PIXEL_ID);
+  fbq("track", "PageView");
+}
+
+// GA4 ignores an event that does not name it (send_to), because Tag Manager loaded it.
+// Names and pages only: never a detail that a visitor typed. A stored enquiry is also a "Lead" for Meta.
 export function sendEvent(name: string, params: Record<string, string> = {}) {
-  const w = window as unknown as { gtag?: Gtag; dataLayer?: unknown[] };
-  if (w.gtag) w.gtag("event", name, params);
-  if (GTM_ID) (w.dataLayer ??= []).push({ event: name, ...params });
+  const w = window as unknown as Tracked;
+  w.gtag?.("event", name, { ...params, send_to: GA_ID });
+  if (name === "generate_lead") w.fbq?.("track", "Lead");
 }
 
 export function Track() {
   useEffect(() => {
     visit();
+    if (isCounted()) load();
     const view = VIEWS.find(([re]) => re.test(location.pathname));
     if (view) sendEvent(view[1], { page_path: location.pathname });
     const onClick = (e: MouseEvent) => {
@@ -41,15 +71,5 @@ export function Track() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  return (
-    <>
-      {GTM_ID ? <Script id="gtm" strategy="afterInteractive">{`(function(w,d,i){w.dataLayer=w.dataLayer||[];w.dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});var s=d.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+i;d.head.appendChild(s)})(window,document,'${GTM_ID}')`}</Script> : null}
-      {GA_ID ? <>
-      <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
-      <Script id="ga4" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
-      </Script>
-      </> : null}
-    </>
-  );
+  return null;
 }

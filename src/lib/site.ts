@@ -9,24 +9,32 @@ export const PHONE_TEL = "tel:+918879121121";
 export const WHATSAPP_NUMBER = "918879121121"; // TODO(client): confirm the WhatsApp business number to use (question 12)
 export const WHATSAPP = `https://wa.me/${WHATSAPP_NUMBER}`;
 export const EMAIL = "info@dononman.com";
-// The workshop address, from Dononman's own contact page (dononman.com/get-in-touch, read 14 Dec 2026). The city
+// The workshop address, matched to the Google Business Profile, the client's reference for it (read 31 Dec 2026). The city
 // is also named on the location pages, as the team's plan of 23 Dec 2026 asks (sections 12 and 23).
-export const STREET_ADDRESS = "116, V. J. Doshi Building, Gala No. 1, Tokersey Jivraj Road, Sewri";
+export const STREET_ADDRESS = "Gala No. 1, 116, V. J. Doshi Building, Tokershi Jivraj Road, next to Jubilee Heights, Block Sector, Sewri";
 export const FULL_ADDRESS = `${STREET_ADDRESS}, Mumbai – 400015`;
 export const ADDRESS_LINE = `Workshop: ${FULL_ADDRESS}`;
 // Dononman's Google Business Profile, as the old site's review widget links it (read 19 Dec 2026).
 export const GOOGLE_REVIEWS = "https://maps.google.com/?cid=14794294592362078263";
 export const MAPS_WORKSHOP = "https://maps.app.goo.gl/jJwdHhK3Tp4ScXT86";
-// From dononman.com's footer and contact page (19 Dec 2026). TODO(client): LinkedIn, if active.
+// Instagram and Facebook from dononman.com (19 Dec 2026); LinkedIn from the client (31 Dec 2026).
 export const SOCIALS = [
   { href: "https://www.instagram.com/donon_man/", label: "Instagram" },
   { href: "https://www.facebook.com/Dononmanmenstailoratdoorstep/", label: "Facebook" },
+  { href: "https://www.linkedin.com/company/dononman-bespoke-tailor-on-door/", label: "LinkedIn" },
 ] as const;
 // The visit hours on dononman.com/get-in-touch and its terms page (19 Dec 2026). TODO(client): confirm.
 export const HOURS = "daily, 10 am–9 pm";
 
+// The client's own tracking properties (31 Dec 2026). GA4 is loaded by their Tag Manager container, so the
+// site must not load it as well. The Meta Pixel is not in the container, so the site loads it (components/Track.tsx).
+export const GTM_ID = "GTM-TZWQVD4N";
+export const GA_ID = "G-F69Z9CX95C";
+export const META_PIXEL_ID = "690011403510384";
+
 // The web app that stores enquiries in Dononman's Google Sheet (integrations/google-sheets/SETUP.md). While it is not set,
-// the form opens WhatsApp instead. TODO(client): management approval and a Google account owned by Dononman.
+// the form opens WhatsApp instead. Approved by the client on 31 Dec 2026; for now it runs
+// in Sahil's Google account. TODO(client): move it to the company account before launch.
 export const ENQUIRY_ENDPOINT = process.env.NEXT_PUBLIC_ENQUIRY_ENDPOINT ?? "";
 export const FABRIC_NOTE = "Fabric is extra and depends on what you choose.";
 
@@ -208,5 +216,4 @@ export const PENDING = {
   expressDetails: null as string | null,    // question 2
   founderStory: null as string | null,      // question 8
   team: [] as { name: string; role: string; photo: string }[], // question 8, portraits with permission
-  gaId: process.env.NEXT_PUBLIC_GA_ID ?? null,
 };

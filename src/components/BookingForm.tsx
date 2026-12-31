@@ -71,14 +71,12 @@ export function BookingForm({ action = MAIN_ACTION }: { action?: string }) {
   const text = useRef<HTMLInputElement>(null);
   const trap = useRef<HTMLInputElement>(null);
   const more = useRef<HTMLDetailsElement>(null);
-  const started = useRef(false);
   const busy = useRef(false);
   const last = useRef({ id: "", body: "" }); // the same words sent again keep their number, so the sheet stores them once
 
   const read = (form: HTMLFormElement) => Object.fromEntries(FIELDS.map((f) => [f.name, (control(form, f)?.value ?? "").trim()]));
 
   const onInput = (e: React.FormEvent<HTMLFormElement>) => {
-    if (!started.current) { started.current = true; sendEvent("form_start", { page_path: location.pathname }); }
     const f = FIELDS.find((x) => x.id === (e.target as Element).id);
     if (f && wrong.has(f.id) && !isWrong(control(e.currentTarget, f), f)) setWrong(new Set([...wrong].filter((id) => id !== f.id)));
   };

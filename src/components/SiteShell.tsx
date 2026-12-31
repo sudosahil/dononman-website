@@ -53,7 +53,8 @@ const SCHEMA = {
       description: "Bespoke and made-to-measure tailoring at the client's door: a tailor measures at home, hotel or office, and garments are made in the Dononman workshop.",
       address: { "@type": "PostalAddress", streetAddress: STREET_ADDRESS, addressLocality: "Mumbai", addressRegion: "Maharashtra", postalCode: "400015", addressCountry: "IN" },
       areaServed: PLACES.map((p) => ({ "@type": "City", name: p.name })),
-      openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "10:00", closes: "21:00" },
+      // the hours of the Google Business Profile; home appointments start at 10 am (HOURS in lib/site.ts)
+      openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "09:00", closes: "21:00" },
       sameAs: SOCIALS.map((s) => s.href),
       // No AggregateRating until Dononman confirms the figure.
     },
