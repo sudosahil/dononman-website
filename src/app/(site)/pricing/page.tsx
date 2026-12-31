@@ -22,13 +22,13 @@ export default function PricingPage() {
           { name: "Stitching charge", line: "From the rate card, with GST. It covers the making of the garment." },
           { name: "Fabric", line: "Priced by the metre. Nothing to add if you bring your own." },
           { name: "Extras", line: "Only what you ask for, priced before you confirm the order." },
-          { name: "After delivery", line: "Alterations are free for 7 days." },
+          { name: "After delivery", line: "Alterations are complimentary for seven days." },
         ]} />
         <SplitSection id="tiers" title="Prices by Construction Tier" photo={PHOTO.craft}>
-          <p>Classic and High-end are the two tiers in the rate card below. The two top tiers are for blazers.</p>
+          <p>Classic and High-End are the two tiers in the rate card below. The two top tiers are for blazers.</p>
           <Rows rows={[
             { name: "Classic", line: "Made to your measurements in our workshop", value: "Rate card" },
-            { name: "High-end", line: "The higher tier for blazers, suits and tuxedos", value: "Rate card" },
+            { name: "High-End", line: "The higher tier for blazers, suits and tuxedos", value: "Rate card" },
             ...CONSTRUCTION.slice(2).map((t) => ({ name: t.name, line: t.line, value: t.price })),
           ]} />
           <a className="more" href="/made-to-measure-tailoring/">Compare Made-to-Measure</a>
@@ -45,7 +45,7 @@ export default function PricingPage() {
             </div>
             <table className="prices rates-table">
               <caption className="sr-only">Stitching charges by garment and tier, including GST</caption>
-              <thead><tr><th scope="col">Garment</th><th scope="col">Classic</th><th scope="col">High-end</th></tr></thead>
+              <thead><tr><th scope="col">Garment</th><th scope="col">Classic</th><th scope="col">High-End</th></tr></thead>
               <tbody>
                 {RATES.map(([g, c, h]) => (
                   <tr key={g}><th scope="row">{g}</th><td>{c ?? <><span aria-hidden="true">—</span><span className="sr-only">Not listed</span></>}</td><td>{h}</td></tr>
@@ -57,8 +57,8 @@ export default function PricingPage() {
         <SplitSection id="fabric" title="Fabric and the Home Visit" photo={PHOTO.redJacket}>
           <p>The stitching charge is not the price of a finished garment. Add the fabric you choose.</p>
           <Rows rows={[
-            { name: "Shirting fabric", value: "₹1,100 to ₹4,500 a metre" },
-            { name: "Suiting fabric", value: "₹1,200 to ₹13,000 a metre" },
+            { name: "Shirting fabric", value: "₹1,100–₹4,500 per metre" },
+            { name: "Suiting fabric", value: "₹1,200–₹13,000 per metre" },
             { name: "Payment", line: "Premium fabrics and bulk orders may need a partial advance", value: "Cash, UPI, transfer" },
           ]} />
           <p>{VISIT_CHARGE} If you do not order, there is no invoice to adjust it against.</p>

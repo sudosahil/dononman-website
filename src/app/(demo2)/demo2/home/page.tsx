@@ -14,7 +14,7 @@ import { GOOGLE_REVIEWS, PHONE_DISPLAY, PHONE_TEL, PHOTO, RATES, REVIEWS, WHATSA
 export const metadata: Metadata = { title: "Design demo 2: home | Dononman" };
 
 const TRUST = ["Consultation at your door", "Fabric samples brought to you", "Made to your measurements", "Our own workshop", "A trial before delivery", "Delivered to your door"];
-const PRICED = ["Shirt", "Blazer", "Two-piece suit", "Three-piece suit", "Jodhpuri or Prince suit"];
+const PRICED = ["Formal Shirt", "Blazer", "Two-Piece Suit", "Three-Piece Suit", "Jodhpuri or Prince Suit"];
 
 export default function Demo2Home() {
   return (
@@ -43,8 +43,8 @@ export default function Demo2Home() {
         <div className="pair__text">
           <h2 id="price-h">Clear Pricing</h2>
           <table className="prices">
-            <caption>Stitching charges, GST included. Fabric is extra: suiting ₹1,200 to ₹13,000 a metre, shirting ₹1,100 to ₹4,500.</caption>
-            <thead><tr><th scope="col">Garment</th><th scope="col">Classic</th><th scope="col">High-end</th></tr></thead>
+            <caption>Stitching charges, GST included. Fabric is extra: suiting ₹1,200–₹13,000 per metre, shirting ₹1,100 to ₹4,500.</caption>
+            <thead><tr><th scope="col">Garment</th><th scope="col">Classic</th><th scope="col">High-End</th></tr></thead>
             <tbody>{RATES.filter(([g]) => PRICED.includes(g)).map(([g, c, h]) => <tr key={g}><th scope="row">{g}</th><td>{c}</td><td>{h}</td></tr>)}</tbody>
           </table>
           <a className="more" href="/pricing/">View Detailed Pricing</a>

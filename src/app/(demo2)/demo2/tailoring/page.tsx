@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Design demo 2: our collection | Dono
 const INDEX = [...SUITS, ...WESTERN, ...INDIAN].map((g) => ({ ...g, href: `#${g.id}` }));
 const TIERS = [
   ["Classic", "Made to your measurements in our workshop.", "₹6,500"],
-  ["High-end", "The higher tier for blazers, suits and tuxedos.", "₹9,500"],
+  ["High-End", "The higher tier for blazers, suits and tuxedos.", "₹9,500"],
   ["Semi-bespoke", "Half canvas through the chest and lapel.", "₹16,000"],
   ["Full bespoke", "Handmade, with a full canvas.", "₹35,000"],
 ];

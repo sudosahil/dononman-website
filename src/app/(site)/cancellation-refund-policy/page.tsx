@@ -26,7 +26,7 @@ export default function CancellationPage() {
             <h2>After You Order</h2>
             <p>Every garment is made to your measurements, so we do not take returns once measurements are taken and the order is confirmed.</p>
             <h2>If the Fit Is Not Right</h2>
-            <p>Alterations are free for 7 days after delivery. Contact us on the number you booked with.</p>
+            <p>Alterations are complimentary for seven days after delivery. Contact us on the number you booked with.</p>
             <p>Questions: <a className="textlink" href={PHONE_TEL}>{PHONE_DISPLAY}</a> or <a className="textlink" href={`mailto:${EMAIL}`}>{EMAIL}</a>.</p>
           </div></div>
         </section>

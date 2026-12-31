@@ -37,7 +37,7 @@ export default function AboutPage() {
           { name: "We come to you", line: "The consultation, the trial and the delivery happen at your address." },
           { name: "One person, one garment", line: "Nothing is cut before you have been measured." },
           { name: "Prices in the open", line: "The rate card is on this website, with GST." },
-          { name: "We put it right", line: "Alterations are free for 7 days after delivery." },
+          { name: "We put it right", line: "Alterations are complimentary for seven days after delivery." },
         ]} />
         <SplitSection id="workshop" title="Our Workshop in Sewri" photo={PHOTO.stitching}>
           <p>Every order is cut and stitched here by our own tailors.</p>

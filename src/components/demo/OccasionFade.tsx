@@ -4,10 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { PHOTO, vars, type Photo } from "@/lib/site";
 
 const OCCASIONS: { name: string; line: string; cta: string; href: string; photo: Photo }[] = [
-  { name: "Business & Corporate", line: "Business suits, formal shirts and trousers", cta: "Explore Business Suits", href: "/occasions/business-suits/", photo: PHOTO.occasionBusiness },
-  { name: "Weddings", line: "Tuxedos, three-piece suits and Jodhpuri suits", cta: "Explore Wedding Suits", href: "/occasions/wedding-suits/", photo: PHOTO.occasionWeddings },
-  { name: "Evening & Black Tie", line: "Tuxedos and dinner jackets", cta: "Explore Evening Wear", href: "/occasions/evening-wear/", photo: PHOTO.occasionEvening },
-  { name: "Smart Casual", line: "Blazers, sport jackets and trousers", cta: "Explore Smart Casual", href: "/occasions/smart-casual/", photo: PHOTO.occasionCasual },
+  { name: "Business & Corporate", line: "Business suits, formal shirts and trousers for the modern professional.", cta: "Explore Business Suits", href: "/occasions/business-suits/", photo: PHOTO.occasionBusiness },
+  { name: "Weddings", line: "Tuxedos, three-piece suits and Jodhpuri suits for your wedding celebrations.", cta: "Explore Wedding Suits", href: "/occasions/wedding-suits/", photo: PHOTO.occasionWeddings },
+  { name: "Evening & Black Tie", line: "Refined tuxedos and dinner jackets for formal evenings and receptions.", cta: "Explore Evening Wear", href: "/occasions/evening-wear/", photo: PHOTO.occasionEvening },
+  { name: "Smart Casual", line: "Blazers, sport jackets and trousers for a relaxed yet refined look.", cta: "Explore Smart Casual", href: "/occasions/smart-casual/", photo: PHOTO.occasionCasual },
 ];
 const LAST = OCCASIONS.length - 1;
 const STAY = 1300; // ms each photograph stays at least, however fast the page is scrolled

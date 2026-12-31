@@ -17,7 +17,7 @@ export default function FabricsCraftPage() {
     <>
       <Nav current="/fabrics-craft/" />
       <main id="top">
-        <PageHero title="Fabrics and Craft" line="Choose how the jacket is built, then the cloth. Suiting from ₹1,200 a metre, or bring your own." photos={[PHOTO.liningLabel]} second={{ href: "/pricing/", label: "View Pricing" }} />
+        <PageHero title="Fabrics and Craft" line="Choose how the jacket is built, then the cloth. Suiting from ₹1,200 per metre, or bring your own." photos={[PHOTO.liningLabel]} second={{ href: "/pricing/", label: "View Pricing" }} />
         <Crumbs trail={[["/fabrics-craft/", "Fabrics & Craft"]]} />
         <SplitSection id="construction" title="Four Ways a Jacket Is Built" photo={PHOTO.greenBlazer}>
           <p>Prices are blazer stitching charges, including GST.</p>
@@ -30,8 +30,8 @@ export default function FabricsCraftPage() {
         <SplitSection id="fabric" title="Fabric, Priced by the Metre" photo={PHOTO.redJacket} ground="surface">
           <p>Fabric is added to the stitching charge. Bring your own or choose ours at the visit.</p>
           <ul className="rows">
-            <li><span className="rows__name">Shirting</span><span className="rows__value">₹1,100 to ₹4,500 a metre</span></li>
-            <li><span className="rows__name">Suiting<small>Trousers, blazers and waistcoats</small></span><span className="rows__value">₹1,200 to ₹13,000 a metre</span></li>
+            <li><span className="rows__name">Shirting</span><span className="rows__value">₹1,100–₹4,500 per metre</span></li>
+            <li><span className="rows__name">Suiting<small>Trousers, blazers and waistcoats</small></span><span className="rows__value">₹1,200–₹13,000 per metre</span></li>
             <li><span className="rows__name">Your own fabric</span><span className="rows__value">Welcome</span></li>
           </ul>
           <a className="more" href="/pricing/">See the Full Rate Card</a>

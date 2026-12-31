@@ -24,11 +24,11 @@ export default function TermsPage() {
           <h2>Home Visit</h2>
           <p>{VISIT_CHARGE}</p>
           <h2>Timing</h2>
-          <p>Standard orders take 7 to 10 days. Express takes 3 days for select garments. Weather, strikes and other events outside our control can cause delays.</p>
+          <p>Standard orders are delivered within 7–10 days of order confirmation. Express takes 3 days for select garments. Weather, strikes and other events outside our control can cause delays.</p>
           <h2>Measurements and Approval</h2>
           <p>You approve the measurements and the design before the garment is cut. Handmade garments can show small variations in stitching.</p>
           <h2>Alterations and Cancellation</h2>
-          <p>Alterations are free for 7 days after delivery. See the <a className="textlink" href="/cancellation-refund-policy/">cancellation and refund policy</a>.</p>
+          <p>Alterations are complimentary for seven days after delivery. See the <a className="textlink" href="/cancellation-refund-policy/">cancellation and refund policy</a>.</p>
           <h2>Photographs</h2>
           <p>We may photograph a garment at the measurement, trial or delivery. Tell us if you do not want your photographs used for promotion.</p>
           <h2>Law</h2>

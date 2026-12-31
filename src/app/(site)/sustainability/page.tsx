@@ -22,7 +22,7 @@ export default function SustainabilityPage() {
           <Rows rows={[
             { name: "Nothing is made before it is ordered", line: "Each garment is cut for one person, so there is no unsold stock." },
             { name: "You can use fabric you already own", line: "Bring your own cloth to the visit." },
-            { name: "Clothes can be altered", line: "Alterations are free for 7 days after delivery, and our sister brand Alterdry alters clothes after that." },
+            { name: "Clothes can be altered", line: "Alterations are complimentary for seven days after delivery, and our sister brand Alterdry alters clothes after that." },
           ]} />
           <a className="more" href="https://alterdry.com">Visit Alterdry</a>
         </SplitSection>

@@ -38,8 +38,8 @@ export default async function GarmentPage({ params }: Props) {
         <SplitSection id="fabric" title={jacket ? "Fabric and Construction" : "Fabric and Making"} photo={g.second}>
           <p>The tailor brings fabric samples to your door. You can also use your own cloth.</p>
           <Rows rows={[
-            g.cloth === "suiting" ? { name: "Suiting fabric", value: "₹1,200 to ₹13,000 a metre" } : { name: "Shirting fabric", value: "₹1,100 to ₹4,500 a metre" },
-            ...(jacket ? CONSTRUCTION.map((c) => ({ name: c.name, line: c.line })) : [{ name: "Classic", line: CONSTRUCTION[0].line }, { name: "High-end", line: "The higher tier in the rate card." }]),
+            g.cloth === "suiting" ? { name: "Suiting fabric", value: "₹1,200–₹13,000 per metre" } : { name: "Shirting fabric", value: "₹1,100–₹4,500 per metre" },
+            ...(jacket ? CONSTRUCTION.map((c) => ({ name: c.name, line: c.line })) : [{ name: "Classic", line: CONSTRUCTION[0].line }, { name: "High-End", line: "The higher tier in the rate card." }]),
           ]} />
           <a className="more" href="/fabrics-craft/">Explore Fabrics</a>
         </SplitSection>

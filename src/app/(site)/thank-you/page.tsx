@@ -12,7 +12,7 @@ export default function ThankYouPage() {
       <Nav />
       <main id="top">
         <PageHead title="Thank You. One Step Left">
-          <p>WhatsApp has opened with your request written out. Press send there and it reaches us.</p>
+          <p>Your enquiry has opened in WhatsApp. Tap Send to share it with our team.</p>
           <div className="actions"><a className="button" href={WHATSAPP}>Open WhatsApp Again</a><a className="button button--line" href={PHONE_TEL}>Call {PHONE_DISPLAY}</a></div>
         </PageHead>
         <section className="band" aria-labelledby="next-h">

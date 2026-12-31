@@ -1,8 +1,8 @@
 import { PHOTO, type Photo } from "./site";
 import type { Faq } from "./faqs";
 
-// The four service areas of the plan (23 Dec 2026, section 12). The plan lists Pune as a primary location; the old site's
-// terms name only Mumbai, Navi Mumbai and Thane. TODO(client): the areas covered in each city, and local reviews.
+// The four service areas of the plan (23 Dec 2026, section 12). Pune is served by the
+// Mumbai team, by appointment (homepage audit, 31 Dec 2026): never suggest a shop, workshop or tailor based there. TODO(client): the areas covered in each city, and local reviews.
 export type Place = { slug: string; name: string; title: string; line: string; seoTitle: string; description: string; hero: Photo[]; intro: string; for: { name: string; line: string }[]; garments: string[]; faqs: Faq[] };
 
 export const PLACES: Place[] = [
@@ -10,7 +10,7 @@ export const PLACES: Place[] = [
     slug: "mumbai", name: "Mumbai", title: "A Tailor at Home in Mumbai", line: "Our master tailor visits homes, offices and hotels across the city with fabric samples.",
     seoTitle: "Tailor at home in Mumbai", description: "Doorstep tailoring in Mumbai: a tailor visits your home, hotel or office with fabric samples. Suits, tuxedos, blazers and shirts from our workshop in Sewri.",
     hero: [PHOTO.measureChest], intro: "Our workshop is in Sewri, so your garment is cut and stitched in the same city you are measured in. You skip the traffic; the tailor travels to you.",
-    for: [{ name: "At home", line: "Evenings and weekends, up to 9 PM" }, { name: "At the office", line: "A meeting room and half an hour are enough to begin" }, { name: "At your hotel", line: "For visitors, with the trial planned around your stay" }],
+    for: [{ name: "At home", line: "Evenings and weekends, up to 9 pm" }, { name: "At the office", line: "A meeting room and half an hour are enough to begin" }, { name: "At your hotel", line: "For visitors, with the trial planned around your stay" }],
     garments: ["suits", "tuxedos", "blazers", "shirts"],
     faqs: [{ q: "Do you have a shop in Mumbai?", a: "No. Our workshop is in Sewri, and the tailor comes to you with the fabric samples." }, { q: "Can you visit my hotel in Mumbai?", a: "Yes. Send us the hotel and your travel dates, and we plan the visit and the trial around them." }],
   },
@@ -33,7 +33,7 @@ export const PLACES: Place[] = [
   {
     slug: "pune", name: "Pune", title: "Bespoke Suits in Pune", line: "Home, hotel and office visits by appointment.",
     seoTitle: "Bespoke suits in Pune", description: "Bespoke suits, tuxedos and blazers in Pune, measured by appointment at your home, hotel or office and made in the Dononman workshop.",
-    hero: [PHOTO.delivered], intro: "Visits in Pune are by appointment. Tell us your area and the date you need the garment, and we confirm when the tailor can come.",
+    hero: [PHOTO.delivered], intro: "Our Mumbai-based tailoring team offers doorstep appointments in Pune. Share your location and preferred date so we can confirm availability.",
     for: [{ name: "At home", line: "By appointment, with fabric samples" }, { name: "At the office", line: "One visit for you or for several colleagues" }, { name: "At your hotel", line: "If you are in the city for work or a wedding" }],
     garments: ["suits", "blazers", "tuxedos", "jodhpuri-suits"],
     faqs: [{ q: "How far ahead should I book a visit in Pune?", a: "As early as you can. Send your area and the date you need the garment, and we confirm when the tailor can come." }, { q: "Where are garments for Pune made?", a: "In our own workshop in Sewri, Mumbai, like every Dononman garment." }],

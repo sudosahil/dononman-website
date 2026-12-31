@@ -30,6 +30,8 @@ const RULES = [
   [new RegExp(`${RANK} (choice)`, "gi"), (_, w) => `${like(w, "preferred")} ${w}`],
   [new RegExp(`\\b(the(?: <[^>]+>)*) ?${RANK} (?=[“"]?(\\w))`, "gi"), (_, the, next) => `${the}${the.endsWith(">") ? "" : " "}${like(next, "right")} `],
   [new RegExp(`${RANK} `, "gi"), ""], [new RegExp(`(\\w) ${RANK}(?=\\W)`, "gi"), "$1"],
+  // Dononman has no shop, in Pune or anywhere
+  [/catering to both in-store visits and home consultations for premium clients/g, "with consultations at your home, hotel or office by appointment"],
   // words
   [/\bluxurious (craftsmanship|tailoring)/gi, "fine $1"],
   [/\bluxurious\b/gi, (m) => like(m, "refined")], [/\bglamorous\b/gi, (m) => like(m, "elegant")],

@@ -19,14 +19,23 @@ export function GarmentCard({ card, sizes, level = 3 }: { card: CardData; sizes:
   );
 }
 
+// An answer; the words named in its link lead to that page.
+export function Answer({ faq }: { faq: Faq }) {
+  if (!faq.link) return <p>{faq.a}</p>;
+  const { on, href } = faq.link;
+  const at = faq.a.indexOf(on);
+  if (at < 0) throw new Error(`"${on}" is not in the answer to: ${faq.q}`);
+  return <p>{faq.a.slice(0, at)}<a className="textlink" href={href}>{on}</a>{faq.a.slice(at + on.length)}</p>;
+}
+
 // slim: two separate columns, so opening a question moves only the ones below it
-export function DemoFaqs({ items, slim = false, title = "Common Questions" }: { items: Faq[]; slim?: boolean; title?: string }) {
-  const list = items.map((f) => <details key={f.q}><summary>{f.q}</summary><p>{f.a}</p></details>);
+export function DemoFaqs({ items, slim = false, title = "Frequently Asked Questions" }: { items: Faq[]; slim?: boolean; title?: string }) {
+  const list = items.map((f) => <details key={f.q}><summary>{f.q}</summary><Answer faq={f} /></details>);
   const half = Math.ceil(list.length / 2);
   return (
     <section className={slim ? "band band--slim" : "band"} aria-labelledby="faq-h">
       <div className={slim ? "wrap" : "wrap split split--text"}>
-        <div className={slim ? "head" : undefined}><h2 id="faq-h">{title}</h2><a className="more" href="/faqs/">See All Questions</a></div>
+        <div className={slim ? "head" : undefined}><h2 id="faq-h">{title}</h2><a className="more" href="/faqs/">View All FAQs</a></div>
         <div className="qa">{slim ? <><div>{list.slice(0, half)}</div><div>{list.slice(half)}</div></> : list}</div>
       </div>
     </section>

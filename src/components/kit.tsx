@@ -53,9 +53,9 @@ export function Closing({ title = "Personal Tailoring, at Your Door" }: { title?
     <section className="band band--ivory closing" aria-labelledby="close-h">
       <div className="wrap">
         <h2 id="close-h">{title}</h2>
-        <p>Meet our master tailor and choose fabrics and styles at your convenience. The home visit costs ₹700, adjusted against your final invoice.</p>
+        <p>Meet our master tailor and choose fabrics and styles at your convenience. The ₹700 home visit fee is adjusted against your final invoice.</p>
         <a className="button" href={FITTING.href}>{FITTING.label}</a>
-        <p>Prefer to talk? <a href={PHONE_TEL}>{PHONE_DISPLAY}</a> or <a href={WHATSAPP}>WhatsApp</a>.</p>
+        <p>Prefer to speak with us? Call <a href={PHONE_TEL}>{PHONE_DISPLAY}</a> or message us on <a href={WHATSAPP}>WhatsApp</a>.</p>
       </div>
     </section>
   );

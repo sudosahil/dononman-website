@@ -8,7 +8,7 @@ import { FAQ_VISIT } from "@/lib/faqs";
 
 export const metadata: Metadata = {
   title: "How our doorstep tailoring service works",
-  description: "Request a fitting, be measured at home, and receive your finished garment at your door. Standard orders take 7 to 10 days. Free alterations.",
+  description: "Request a fitting, be measured at home, and receive your finished garment at your door. Delivery within 7–10 days of order confirmation.",
   alternates: { canonical: "/how-it-works/" },
   openGraph: { title: "How a Dononman home fitting works", description: "Four steps from your message to the garment at your door." },
 };
@@ -18,7 +18,7 @@ export default function HowItWorksPage() {
     <>
       <Nav current="/how-it-works/" />
       <main id="top">
-        <PageHero title="How a Home Fitting Works" line="A tailor comes to your home, hotel or office with fabric samples. Your garment is back at your door in 7 to 10 days." photos={[PHOTO.fitting]} second={{ href: "/pricing/", label: "View Pricing" }} />
+        <PageHero title="How a Home Fitting Works" line="A tailor comes to your home, hotel or office with fabric samples. Your garment is delivered within 7–10 days of order confirmation." photos={[PHOTO.fitting]} second={{ href: "/pricing/", label: "View Pricing" }} />
         <Crumbs trail={[["/how-it-works/", "How It Works"]]} />
         <section className="band band--ivory experience" id="steps" aria-labelledby="steps-h">
           <div className="wrap"><h2 id="steps-h">A Home Fitting in 4 Steps</h2><PinnedSteps steps={EXPERIENCE} /></div>
@@ -33,10 +33,10 @@ export default function HowItWorksPage() {
           <Rows rows={[
             { name: "Where", value: "Home, hotel or office" },
             { name: "Home visit", line: "Adjusted against your final invoice", value: "₹700" },
-            { name: "Standard orders", value: "7 to 10 days" },
+            { name: "Standard orders", line: "From order confirmation", value: "7–10 days" },
             { name: "Trial", line: "The garment is fitted on you before it is finished", value: "At your door" },
             { name: "Express", line: "Select garments. Adds 10% to the total bill", value: "3 days" },
-            { name: "Alterations", line: "For 7 days after delivery", value: "Free" },
+            { name: "Alterations", line: "For seven days after delivery", value: "Complimentary" },
           ]} />
           <a className="more" href="/cancellation-refund-policy/">Cancelling or Moving a Visit</a>
         </SplitSection>

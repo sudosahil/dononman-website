@@ -4,7 +4,7 @@ import { Pic } from "@/components/Pic";
 import { BookingForm } from "@/components/BookingForm";
 import { Crumbs, Faqs, Rows } from "@/components/Parts";
 import { FAQ_VISIT } from "@/lib/faqs";
-import { HOURS, PENDING, PHONE_DISPLAY, PHONE_TEL, PHOTO, WHATSAPP } from "@/lib/site";
+import { PENDING, PHONE_DISPLAY, PHONE_TEL, PHOTO, WHATSAPP } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Request a home fitting",
@@ -24,12 +24,12 @@ export default function BookPage() {
           <div className="wrap split split--text split--form">
             <div>
               <h2 id="request-h">Your Home Fitting Request</h2>
-              <p>Prefer to talk? <a href={PHONE_TEL}>{PHONE_DISPLAY}</a> or <a href={WHATSAPP}>WhatsApp</a>.</p>
+              <p>Prefer to speak with us? Call <a href={PHONE_TEL}>{PHONE_DISPLAY}</a> or message us on <a href={WHATSAPP}>WhatsApp</a>.</p>
               {/* Placeholder: a reply-time promise shows here once Dononman gives it (question 6). */}
               {PENDING.replyTime ? <p>{PENDING.replyTime}</p> : null}
               <Rows rows={[
                 { name: "Home visit", line: "Adjusted against your final invoice", value: "₹700" },
-                { name: "Visit hours", value: HOURS },
+                { name: "Visit hours", value: "Daily, 10 am–9 pm" },
                 { name: "Moving a visit", line: "Call or write on WhatsApp", href: "/cancellation-refund-policy/" },
                 { name: "Your details", line: "Used to arrange the visit and your order", href: "/privacy-return-policy/" },
               ]} />

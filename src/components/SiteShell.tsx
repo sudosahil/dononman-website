@@ -14,9 +14,9 @@ import "./inner.css";
 // Its design is the client's demo (Sahil, 28 Dec 2026): navy, ivory and gold, Montserrat. latin-ext carries the rupee sign.
 const montserrat = Montserrat({ subsets: ["latin", "latin-ext"], weight: ["400", "500", "600"], variable: "--font", display: "swap" });
 
-const TITLE = "Dononman: bespoke suit tailor in Mumbai, at your door";
+const TITLE = "Bespoke Suit Tailor in Mumbai at Your Doorstep | Dononman";
 const DESCRIPTION =
-  "Premium men's tailoring in Mumbai, brought to your doorstep. A master tailor visits your home, hotel or office; your suit, tuxedo or shirt is made in our workshop.";
+  "Discover bespoke and made-to-measure suits, tuxedos and blazers in Mumbai. Our master tailor visits your home, hotel or office. Request a home fitting.";
 
 // Staging stays out of search until launch. Set NEXT_PUBLIC_INDEXABLE=1 for the production build.
 const INDEXABLE = process.env.NEXT_PUBLIC_INDEXABLE === "1";
@@ -50,7 +50,7 @@ const SCHEMA = {
       logo: `${SITE_URL}/logo/dononman-logo.png`,
       telephone: "+918879121121",
       email: EMAIL,
-      description: "Bespoke tailoring at the client's door: a tailor measures at home, hotel or office, and garments are made in the Dononman workshop.",
+      description: "Bespoke and made-to-measure tailoring at the client's door: a tailor measures at home, hotel or office, and garments are made in the Dononman workshop.",
       address: { "@type": "PostalAddress", streetAddress: STREET_ADDRESS, addressLocality: "Mumbai", addressRegion: "Maharashtra", postalCode: "400015", addressCountry: "IN" },
       areaServed: PLACES.map((p) => ({ "@type": "City", name: p.name })),
       openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "10:00", closes: "21:00" },

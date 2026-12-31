@@ -206,7 +206,7 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; le
 .panels strong { font-size: clamp(22px, 1.9vw, 30px); line-height: 1.1; }
 .panels__text > span { opacity: 0; transition: opacity 0.3s; }
 .panels .is-on .panels__text > span { opacity: 1; transition-delay: 0.25s; }
-@media (min-width: 900px) {
+@media (min-width: 900px) and (hover: hover) {
   .panels li:not(.is-on) strong { writing-mode: vertical-rl; transform: rotate(180deg); }
   .panels li:not(.is-on) .panels__text > span { display: none; }
   .panels .is-on strong { font-size: clamp(32px, 3vw, 46px); }
@@ -214,7 +214,8 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; le
   .panels .is-closer { transform-origin: 50% 84%; transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
   .panels .is-on .is-closer { transform: scale(1.75); }
 }
-@media (max-width: 899px) {
+/* phones, and tablets of any width: without a pointer to open a panel, every garment shows its price */
+@media (max-width: 899px), (hover: none) {
   .panels { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .panels { height: auto; padding-inline: var(--gut); scroll-padding-inline: var(--gut); padding-bottom: 64px; }
   .panels li, .panels li.is-on { flex: none; width: min(74vw, 340px); aspect-ratio: 3 / 4.3; scroll-snap-align: start; }
@@ -284,6 +285,14 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; le
 .form__more summary { display: flex; align-items: center; min-height: 44px; color: var(--navy); font-weight: 500; font-size: 15px; cursor: pointer; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .form__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; padding-top: 12px; }
 .form__status:empty { display: none; }
+.form__trap { position: absolute; left: -9999px; }
+.form__thanks { align-self: start; padding: clamp(24px, 3vw, 40px); border-top: 2px solid var(--gold); background: #fff; }
+.form__thanks h3 { font-size: clamp(22px, 2vw, 28px); outline: 0; }
+.form__thanks p { margin-top: 12px; }
+.form__thanks .button { margin-top: 24px; }
+.form .btn[aria-disabled="true"] { cursor: progress; opacity: 0.7; }
+.field :is(input, select)[aria-invalid] { border-color: #a3242b; }
+.field__error { color: #a3242b; font-size: 14px; }
 .t-small { font-size: 15px; }
 @media (max-width: 599px) { .form, .form__grid { grid-template-columns: minmax(0, 1fr); } .form .btn { width: 100%; } }
 
@@ -322,6 +331,12 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; le
 @media (max-width: 1099px) { .foot__main { grid-template-columns: repeat(4, 1fr); } .foot__brand { grid-column: 1 / -1; } }
 @media (max-width: 899px) { .foot__main { grid-template-columns: 1fr 1fr; } .foot li a { padding-block: 9px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+
+/* headings that lead somewhere keep the look of a heading */
+:is(.experience h2, .why h3, .rates h3) a { color: inherit; text-decoration: none; }
+:is(.experience h2, .why h3, .rates h3) a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+.rates li { position: relative; }
+.rates h3 a::after { content: ""; position: absolute; inset: 0; }
 
 /* the experience, as on the second demo */
 .experience { text-align: center; }
@@ -368,7 +383,7 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; le
   :is(.says, .rates) li:hover { background-size: 100% 100%; color: rgb(255 255 255 / 0.88); }
   :is(.says, .rates) li:hover :is(blockquote, h3, strong) { color: #fff; }
 }
-@media (max-width: 1099px) { .rates { grid-template-columns: 1fr; } .rates li { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 14px; align-items: center; padding: 7px 14px; } .rates li + li { border-left: 0; border-top: 1px solid var(--rule); } .rates p { display: block; margin: 0; font-size: 14px; line-height: 1.35; } .rates strong { display: block; } .rates h3 { font-size: 16px; } }
+@media (max-width: 1099px) { .rates { grid-template-columns: 1fr; } .rates li { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 14px; align-items: center; padding: 7px 14px; } .rates li + li { border-left: 0; border-top: 1px solid var(--rule); } .rates p { display: block; margin: 0; font-size: 14px; line-height: 1.35; } .rates strong { display: block; } .rates h3 { font-size: 16px; } }
 @media (max-width: 899px) { .cloth { grid-template-columns: minmax(0, 1fr); } .brands ul { grid-template-columns: 1fr 1fr; } .brands li { min-height: 96px; } .brands strong { font-size: 15px; } .cloth__photos { min-height: 0; height: 170px; } .cloth__photos figcaption { left: 14px; right: 14px; bottom: 12px; font-size: 15px; } .says { grid-template-columns: 1fr; gap: 10px; } .says li { padding: 16px 18px; gap: 6px; } .says blockquote { font-size: 16px; } }
 /* they rise into place as they are scrolled to, where the browser can do that without a script */
 @media (prefers-reduced-motion: no-preference) {
@@ -402,9 +417,9 @@ h3 { font-weight: 500; font-size: clamp(20px, 1.7vw, 24px); line-height: 1.3; le
 }
 @media (max-width: 599px) { .band--slim .form > .field:is(:nth-child(1), :nth-child(2)) { grid-column: 1 / -1; } }
 
-/* social icons; one that is not a link waits for the client's address */
+/* social icons */
 .social { display: flex; flex-wrap: wrap; gap: 10px; }
-.social :is(a, span) { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--navy); transition: background-color 0.25s, color 0.25s; }
+.social a { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #fff; color: var(--navy); transition: background-color 0.25s, color 0.25s; }
 .social a:hover { background: var(--gold); color: var(--navy); }
 .social svg { width: 25px; height: 25px; fill: currentColor; }
 .foot .social { margin-top: 22px; }

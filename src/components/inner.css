@@ -67,7 +67,6 @@
 .sitemap a:hover { color: var(--navy); text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 @media (max-width: 899px) { .sitemap { grid-template-columns: 1fr 1fr; gap: 32px 20px; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.field__error { color: #a3242b; font-size: 14px; }
 @media (max-width: 599px) { .rates-table :is(th, td) { padding-right: 8px; font-size: 15px; } }
 
 /* the opening film (components/Intro.tsx), on the first page of a visit */

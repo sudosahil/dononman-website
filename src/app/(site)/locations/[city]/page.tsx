@@ -31,7 +31,7 @@ export default async function CityPage({ params }: Props) {
         <SplitSection id="visit" title={`The Visit in ${p.name}`} photo={PHOTO.visitNotes}>
           <p>{p.intro}</p>
           {/* TODO(client): the areas covered in this city, and a review from a client here */}
-          <Rows rows={[{ name: "Where", value: "Home, hotel or office" }, { name: "Visit hours", value: "10 AM to 9 PM, 7 days" }, { name: "Home visit", line: "Adjusted against your final invoice", value: "₹700" }, { name: "Standard orders", value: "7 to 10 days" }]} />
+          <Rows rows={[{ name: "Where", value: "Home, hotel or office" }, { name: "Visit hours", value: "Daily, 10 am–9 pm" }, { name: "Home visit", line: "Adjusted against your final invoice", value: "₹700" }, { name: "Standard orders", line: "From order confirmation", value: "7–10 days" }]} />
           <a className="more" href="/how-it-works/">See How It Works</a>
         </SplitSection>
         <Points id="where" title={`Where We Measure You in ${p.name}`} items={p.for} more={["/book/", "Request a Home Fitting"]} />

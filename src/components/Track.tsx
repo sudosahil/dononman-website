@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import Script from "next/script";
+import { visit } from "@/lib/visit";
 
 type Gtag = (command: "event", name: string, params: Record<string, string>) => void;
 
@@ -16,14 +17,17 @@ const VIEWS: [RegExp, string][] = [
   [/^\/fabrics(-craft)?\//, "view_fabrics"], [/^\/locations\//, "view_location"],
 ];
 
+// Names and pages only: never a detail that a visitor typed. With both IDs set, GTM must not carry the same GA4 property,
+// or each event counts twice.
 export function sendEvent(name: string, params: Record<string, string> = {}) {
   const w = window as unknown as { gtag?: Gtag; dataLayer?: unknown[] };
   if (w.gtag) w.gtag("event", name, params);
-  else if (GTM_ID) (w.dataLayer ??= []).push({ event: name, ...params });
+  if (GTM_ID) (w.dataLayer ??= []).push({ event: name, ...params });
 }
 
 export function Track() {
   useEffect(() => {
+    visit();
     const view = VIEWS.find(([re]) => re.test(location.pathname));
     if (view) sendEvent(view[1], { page_path: location.pathname });
     const onClick = (e: MouseEvent) => {

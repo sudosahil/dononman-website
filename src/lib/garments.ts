@@ -47,7 +47,7 @@ export const GARMENTS: Garment[] = [
     photo: PHOTO.greenBlazer, hero: [PHOTO.greenBlazer], second: PHOTO.hotelFitting, gallery: [PHOTO.collBlazer, PHOTO.homeBlazer, PHOTO.clientBlueJacket],
     intro: "A blazer has to work with trousers it was not made with, so cloth and length matter most. Bring the trousers you plan to wear it with to the fitting.",
     styles: [
-      { name: "Blazer", line: "Classic or High-end", price: "from ₹6,500" },
+      { name: "Blazer", line: "Classic or High-End", price: "from ₹6,500" },
       { name: "Sport jacket", line: "Tweed, wool and colour, cut like a blazer", price: "from ₹6,500", id: "sport-jackets", href: "/tailoring/sport-jackets/" },
       { name: "Semi-bespoke blazer", line: "Half-canvas", price: "₹16,000" },
       { name: "Full bespoke blazer", line: "Handmade", price: "₹35,000" },
@@ -64,7 +64,7 @@ export const GARMENTS: Garment[] = [
     intro: "Collar, shoulder and sleeve decide whether a shirt fits. We measure all three on you, then you choose the collar and cuffs.",
     styles: [
       { name: "Classic shirt", line: "Made to your measurements", price: "₹1,250" },
-      { name: "High-end shirt", line: "The higher tier", price: "₹1,850" },
+      { name: "High-End shirt", line: "The higher tier", price: "₹1,850" },
     ],
     options: [{ name: "Collar", line: "Spread, semi-spread, point or band" }, { name: "Cuffs", line: "Button cuffs, or double cuffs for cufflinks" }, { name: "Placket", line: "A stitched front band, or a plain front" }, { name: "Fit", line: "Slim, regular or relaxed" }, { name: "Monogram", line: "Your initials on the cuff, pocket or tail" }], cloth: "shirting",
     faqs: [{ q: "Can you make a shirt from my own fabric?", a: "Yes. Keep it ready for the visit and the tailor checks that there is enough." }],
@@ -78,7 +78,7 @@ export const GARMENTS: Garment[] = [
     intro: "Good trousers sit at the waist without a belt pulling them in, and fall straight to the shoe. Wear the shoes you will use most when you are measured.",
     styles: [
       { name: "Classic trousers", line: "Made to your measurements", price: "₹1,500" },
-      { name: "High-end trousers", line: "The higher tier", price: "₹2,500" },
+      { name: "High-End trousers", line: "The higher tier", price: "₹2,500" },
     ],
     options: [{ name: "Pleats", line: "Flat front, one pleat or two" }, { name: "Waistband", line: "With belt loops, or with side adjusters" }, { name: "Pockets", line: "Slanted or straight at the side" }, { name: "Bottom finish", line: "A plain hem or a turn-up" }], cloth: "suiting",
     faqs: [{ q: "Can you match trousers to a jacket I own?", a: "Show the jacket to the tailor at the visit. An exact match in the same cloth is rare, so a clear contrast often looks better." }],
@@ -92,7 +92,7 @@ export const GARMENTS: Garment[] = [
     intro: "A waistcoat should cover the trouser waistband and lie flat across the chest. We cut it to match your suit, or in a cloth of its own.",
     styles: [
       { name: "Classic waistcoat", line: "Made to your measurements", price: "₹4,000" },
-      { name: "High-end waistcoat", line: "The higher tier", price: "₹6,000" },
+      { name: "High-End waistcoat", line: "The higher tier", price: "₹6,000" },
     ],
     options: [{ name: "Neckline", line: "A V-neck, with or without lapels" }, { name: "Buttons", line: "Five or six, or a double-breasted front" }, { name: "Pockets", line: "Two or four, jetted or with a welt" }, { name: "Back fabric", line: "Lining cloth, or the same cloth as the front" }], cloth: "suiting",
     faqs: [{ q: "Can I add a waistcoat to a suit I already own?", a: "Yes. The same cloth is not always available, so many clients choose one that contrasts with the suit." }],
@@ -106,7 +106,7 @@ export const GARMENTS: Garment[] = [
     intro: "The closed collar is the centre of a Jodhpuri suit, so it is measured with care: close to the neck, never tight. Buttons and finishing set how formal it looks.",
     styles: [
       { name: "Classic Jodhpuri or Prince suit", line: "Made to your measurements", price: "₹9,000" },
-      { name: "High-end Jodhpuri or Prince suit", line: "The higher tier", price: "₹15,000" },
+      { name: "High-End Jodhpuri or Prince suit", line: "The higher tier", price: "₹15,000" },
     ],
     options: [{ name: "Collar", line: "The height and how closely it sits" }, { name: "Buttons", line: "Metal, covered or matched to the cloth" }, { name: "Styling", line: "The front, the length and the chest pocket" }, { name: "Finishing", line: "Piping, lining and the trouser that goes with it" }], cloth: "suiting",
     faqs: [{ q: "Is a Jodhpuri suit only for weddings?", a: "No. In a dark, plain cloth it works for formal dinners and official events too." }],
@@ -120,7 +120,7 @@ export const GARMENTS: Garment[] = [
     intro: "A Nehru jacket goes over a kurta for a festival and over a shirt for the office. Tell the tailor which you will wear more, since the fit differs.",
     styles: [
       { name: "Classic Nehru jacket", line: "Made to your measurements", price: "₹4,000" },
-      { name: "High-end Nehru jacket", line: "The higher tier", price: "₹6,000" },
+      { name: "High-End Nehru jacket", line: "The higher tier", price: "₹6,000" },
     ],
     options: [{ name: "Collar", line: "The height of the band" }, { name: "Pockets", line: "Jetted or patch, with a chest pocket if you like" }, { name: "Buttons", line: "Metal, wood or covered" }, { name: "Fabric", line: "Plain, textured or patterned" }], cloth: "suiting",
     faqs: [{ q: "Can I wear a Nehru jacket with trousers?", a: "Yes, over a plain shirt with tailored trousers." }],
@@ -129,12 +129,12 @@ export const GARMENTS: Garment[] = [
   {
     slug: "two-piece-suits", name: "Two-Piece Suits", from: "₹8,000", title: "Custom Two-Piece Suits",
     line: "A jacket and trousers cut from one cloth, for the office and most occasions after it.",
-    seoTitle: "Custom two-piece suits", description: "Custom two-piece suits measured at your home, hotel or office. Stitching ₹8,000 for Classic and ₹12,000 for High-end with GST, fabric extra.",
+    seoTitle: "Custom two-piece suits", description: "Custom two-piece suits measured at your home, hotel or office. Stitching ₹8,000 for Classic and ₹12,000 for High-End with GST, fabric extra.",
     photo: PHOTO.homeSuit, hero: [PHOTO.hero], second: PHOTO.measureSleeve, gallery: [PHOTO.collSuit, PHOTO.greySuit, PHOTO.clientBlueSuit],
     intro: "This is the suit to start with. In navy or mid grey it works for meetings, dinners and weddings, and the jacket and trousers can also be worn apart.",
     styles: [
       { name: "Classic two-piece suit", line: "Made to your measurements", price: "₹8,000" },
-      { name: "High-end two-piece suit", line: "The higher tier", price: "₹12,000" },
+      { name: "High-End two-piece suit", line: "The higher tier", price: "₹12,000" },
     ],
     options: [{ name: "Lapels", line: "Notch is the usual choice; peak is dressier" }, { name: "Buttons", line: "Two is the standard front, one is sleeker" }, { name: "Vents", line: "Two at the sides move best when you sit" }, { name: "Pockets", line: "Flap for the office, jetted for the evening" }, { name: "Fit", line: "Close, regular or relaxed" }, { name: "Lining", line: "Plain or patterned, full or half" }], cloth: "suiting",
     faqs: [{ q: "Which colour should my first two-piece suit be?", a: "Navy or mid grey. Both go with white and pale blue shirts and with black or brown shoes, so one suit covers most days." }, { q: "Should I order a second pair of trousers?", a: "Trousers wear out before a jacket does, so a second pair in the same cloth keeps the suit in use for longer. Order it with the suit, while the cloth is available." }],
@@ -143,12 +143,12 @@ export const GARMENTS: Garment[] = [
   {
     slug: "three-piece-suits", name: "Three-Piece Suits", from: "₹9,999", title: "Custom Three-Piece Suits",
     line: "Jacket, trousers and a matching waistcoat, for weddings and formal days.",
-    seoTitle: "Custom three-piece suits", description: "Custom three-piece suits with a matching waistcoat, measured at your door. Stitching ₹9,999 for Classic and ₹14,000 for High-end with GST, fabric extra.",
+    seoTitle: "Custom three-piece suits", description: "Custom three-piece suits with a matching waistcoat, measured at your door. Stitching ₹9,999 for Classic and ₹14,000 for High-End with GST, fabric extra.",
     photo: PHOTO.collThreePiece, hero: [PHOTO.threePiece], second: PHOTO.measureChest, gallery: [PHOTO.collThreePiece, PHOTO.homeWaistcoat, PHOTO.collWaistcoat],
     intro: "The waistcoat keeps you looking finished when the jacket comes off. All three pieces are cut from the same cloth and fitted together, so the waistcoat covers the waistband and the jacket still closes cleanly over it.",
     styles: [
       { name: "Classic three-piece suit", line: "Made to your measurements", price: "₹9,999" },
-      { name: "High-end three-piece suit", line: "The higher tier", price: "₹14,000" },
+      { name: "High-End three-piece suit", line: "The higher tier", price: "₹14,000" },
     ],
     options: [{ name: "Waistcoat", line: "Single or double-breasted, with or without lapels" }, { name: "Lapels", line: "Peak lapels suit the formality of three pieces" }, { name: "Buttons", line: "The jacket front and the waistcoat are chosen together" }, { name: "Pockets", line: "Jetted or flap" }, { name: "Fit", line: "The jacket needs room for the waistcoat" }, { name: "Lining", line: "It also shows on the back of the waistcoat" }], cloth: "suiting",
     faqs: [{ q: "Is a three-piece suit too warm for Mumbai?", a: "It can be outdoors. A lighter cloth helps, and so does leaving the waistcoat for the evening. The tailor brings samples in different weights." }, { q: "Can I wear the waistcoat on its own?", a: "Yes, over a shirt with the suit trousers or with trousers in another colour." }],
@@ -162,7 +162,7 @@ export const GARMENTS: Garment[] = [
     intro: "A sport jacket is the relaxed one: softer in the shoulder, with texture or pattern in the cloth. It is made to be worn with trousers that do not match, from flannel to denim.",
     styles: [
       { name: "Classic sport jacket", line: "Made to your measurements", price: "₹6,500" },
-      { name: "High-end sport jacket", line: "The higher tier", price: "₹9,500" },
+      { name: "High-End sport jacket", line: "The higher tier", price: "₹9,500" },
       { name: "Semi-bespoke", line: "Half-canvas", price: "₹16,000" },
       { name: "Full bespoke", line: "Handmade", price: "₹35,000" },
     ],
@@ -204,7 +204,7 @@ export const OCCASIONS: Occasion[] = [
     outfits: [{ garment: "jodhpuri-suits", line: "For the ceremony" }, { garment: "tuxedos", line: "For the reception" }, { garment: "suits", line: "A three-piece for the groom or close family" }],
     advice: [{ name: "Colour", line: "Ivory and navy for the day, black or midnight blue for the evening" }, { name: "Cloth", line: "Lighter cloth for outdoor and summer events" }, { name: "Timing", line: "Order early enough for a trial and any adjustment" }],
     details: [{ name: "Buttons", line: "Metal or covered, to go with the jewellery and the stole" }, { name: "Lining", line: "A pattern or a colour from the wedding" }, { name: "Initials", line: "Ask about your initials or the date inside the jacket" }, { name: "Family", line: "Cloth and pocket squares that go together without matching" }],
-    faqs: [{ q: "How early should I order a wedding suit?", a: "Standard orders take 7 to 10 days. Allow more time if several people or several outfits are involved." }, { q: "Can you make outfits for the family too?", a: "Yes. Everyone can be measured during the same visit." }],
+    faqs: [{ q: "How early should I order a wedding suit?", a: "Standard orders are delivered within 7–10 days of order confirmation. Allow more time if several people or several outfits are involved." }, { q: "Can you make outfits for the family too?", a: "Yes. Everyone can be measured during the same visit." }],
   },
   {
     slug: "evening-wear", name: "Evening & Black Tie", title: "Evening Wear for Black Tie and Receptions",
